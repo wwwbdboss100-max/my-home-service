@@ -1,4 +1,4 @@
-```html
+html
 <!DOCTYPE html>
 <html lang="bn" class="dark">
 <head>
@@ -46,6 +46,35 @@
         .view-section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     </style>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+  const firebaseConfig = {
+    databaseURL: "https://my-home-service-a1831-default-rtdb.asia-southeast1.firebasedatabase.app/"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  // ডাটাবেস সংযোগ যাচাই ও টেস্ট ডেটা পাঠানোর ফাংশন
+  function saveBooking(customerName, serviceName, phone) {
+    const orderId = "order_" + Date.now();
+    return db.ref("bookings/" + orderId).set({
+      customerName: customerName,
+      serviceName: serviceName,
+      phone: phone,
+      status: "pending",
+      createdAt: new Date().toISOString()
+    });
+  }
+
+  // সব বুকিং রিয়েলটাইমে দেখার উদাহরণ
+  function listenBookings(callback) {
+    db.ref("bookings").on("value", (snapshot) => {
+      callback(snapshot.val() || {});
+    });
+  }
+</script>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased">
     <div id="toast-container" class="fixed top-20 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
@@ -459,4 +488,3 @@
     </script>
 </body>
 </html>
-```
