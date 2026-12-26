@@ -855,4 +855,328 @@
     </script>
 </body>
 </html>
+```html
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>my home service | বোচাগঞ্জ</title>
+    <!-- PWA / Mobile App Meta Tags -->
+    <meta name="theme-color" content="#060b14">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+        function saveMistris(list) {
+            try {
+                localStorage.setItem('mhs_mistris', JSON.stringify(list));
+                return true;
+            } catch (e) {
+                const lightweight = list.map(m => ({
+                    ...m,
+                    profileImage: null,
+                    nidFrontImage: null,
+                    nidBackImage: null
+                }));
+                try {
+                    localStorage.setItem('mhs_mistris', JSON.stringify(lightweight));
+                    showToast('ছবির সাইজ বড় হওয়ায় তথ্য সেভ হয়েছে, ছবি বাদ দেওয়া হয়েছে।', 'warning');
+                    return true;
+                } catch (err) {
+                    showToast('ব্রাউজারের স্টোরেজ পূর্ণ! পুরোনো ডেটা ক্লিয়ার করুন।', 'error');
+                    return false;
+                }
+            }
+        }
+
+        function getJobs() {
+            try {
+                const d = localStorage.getItem('mhs_jobs');
+                if (d) return JSON.parse(d);
+            } catch (e) {}
+            localStorage.setItem('mhs_jobs', JSON.stringify(DEFAULT_JOBS));
+            return DEFAULT_JOBS;
+        }
+        function saveJobs(list) { localStorage.setItem('mhs_jobs', JSON.stringify(list)); }
+
+        function getLoggedMistri() { try { return JSON.parse(localStorage.getItem('mhs_logged_mistri')); } catch (e) { return null; } }
+        function setLoggedMistri(m) {
+            if (m) localStorage.setItem('mhs_logged_mistri', JSON.stringify(m));
+            else localStorage.removeItem('mhs_logged_mistri');
+            updateHeaderAuthUI();
+        }
+
+        function showToast(msg, type = 'success') {
+            const colors = { success: 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200', error: 'bg-red-950/90 border-red-500/50 text-red-200', warning: 'bg-amber-950/90 border-amber-500/50 text-amber-200', info: 'bg-blue-950/90 border-blue-500/50 text-blue-200' };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto p-4 rounded-xl border backdrop-blur-md shadow-xl text-sm font-medium ${colors[type] || colors.info}`;
+            el.innerHTML = msg;
+            document.getElementById('toast-container').appendChild(el);
+            setTimeout(() => el.remove(), 3500);
+        }
+
+        function navigateTo(view) {
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+            if (view === 'home') document.getElementById('view-home').classList.add('active');
+            else if (view === 'mistri-signup') { document.getElementById('view-mistri-auth').classList.add('active'); switchAuthTab('signup'); }
+            else if (view === 'mistri-login') { document.getElementById('view-mistri-auth').classList.add('active'); switchAuthTab('login'); }
+            else if (view === 'mistri-dashboard') { if (!getLoggedMistri()) return navigateTo('mistri-login'); document.getElementById('view-mistri-dashboard').classList.add('active'); renderMistriDashboard(); }
+            else if (view === 'admin-panel') { document.getElementById('view-admin-panel').classList.add('active'); renderAdminPanel(); }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToSection(id) {
+            navigateTo('home');
+            setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 100);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+            const icon = document.getElementById('mobile-menu-icon');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        }
+
+        function switchAuthTab(tab) {
+            const sBtn = document.getElementById('tab-btn-signup'), lBtn = document.getElementById('tab-btn-login');
+            const sForm = document.getElementById('auth-form-signup'), lForm = document.getElementById('auth-form-login');
+            document.getElementById('signup-feedback').classList.add('hidden');
+            document.getElementById('login-feedback').classList.add('hidden');
+            if (tab === 'signup') {
+                sBtn.className = 'py-2.5 rounded-xl text-sm font-semibold transition bg-blue-600 text-white shadow';
+                lBtn.className = 'py-2.5 rounded-xl text-sm font-semibold transition text-slate-400 hover:text-white';
+                sForm.classList.remove('hidden'); lForm.classList.add('hidden');
+            } else {
+                lBtn.className = 'py-2.5 rounded-xl text-sm font-semibold transition bg-blue-600 text-white shadow';
+                sBtn.className = 'py-2.5 rounded-xl text-sm font-semibold transition text-slate-400 hover:text-white';
+                lForm.classList.remove('hidden'); sForm.classList.add('hidden');
+            }
+        }
+
+        function updateHeaderAuthUI() {
+            const logged = getLoggedMistri();
+            const d = document.getElementById('header-auth-desktop'), m = document.getElementById('header-auth-mobile');
+            if (logged) {
+                d.innerHTML = `<button onclick="navigateTo('mistri-dashboard')" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold text-white">ড্যাশবোর্ড</button>`;
+                m.innerHTML = `<button onclick="navigateTo('mistri-dashboard'); toggleMobileMenu();" class="col-span-2 btn-primary py-2.5 rounded-xl text-center text-sm font-semibold text-white">মিস্ত্রি ড্যাশবোর্ড</button>`;
+            } else {
+                d.innerHTML = `<button onclick="navigateTo('mistri-signup')" class="px-4 py-2 rounded-xl text-sm font-semibold text-blue-300 border border-blue-500/40">রেজিস্ট্রেশন</button><button onclick="navigateTo('mistri-login')" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold text-white">লগইন</button>`;
+                m.innerHTML = `<button onclick="navigateTo('mistri-signup'); toggleMobileMenu();" class="py-2.5 rounded-xl text-center text-sm font-semibold text-blue-300 border border-blue-500/40 bg-blue-500/10">রেজিস্ট্রেশন</button><button onclick="navigateTo('mistri-login'); toggleMobileMenu();" class="btn-primary py-2.5 rounded-xl text-center text-sm font-semibold text-white">লগইন</button>`;
+            }
+        }
+
+        function handleCustomerJobSubmit(e) {
+            e.preventDefault();
+            const jobs = getJobs();
+            const newId = 'JOB-2026-' + Math.floor(100 + Math.random() * 900);
+            jobs.unshift({
+                id: newId, date: new Date().toISOString().split('T')[0],
+                customerName: document.getElementById('cust-name').value.trim(),
+                customerPhone: document.getElementById('cust-phone').value.trim(),
+                category: document.getElementById('cust-category').value,
+                address: document.getElementById('cust-address').value.trim(),
+                details: document.getElementById('cust-details').value.trim(),
+                status: 'pending', assignedMistriId: null, partsCost: 0, laborCost: 0
+            });
+            saveJobs(jobs);
+            e.target.reset();
+            document.getElementById('confirm-ticket-id').textContent = newId;
+            document.getElementById('job-confirmation-box').classList.remove('hidden');
+            showToast('আপনার আবেদন সফলভাবে জমা হয়েছে!', 'success');
+        }
+
+        let pendingUploads = { profile: null, nidFront: null, nidBack: null };
+        function previewUploadImage(event, key) {
+            const file = event.target.files[0];
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                pendingUploads[key] = ev.target.result;
+                document.getElementById(`${key}-preview-img`).src = ev.target.result;
+                document.getElementById(`${key}-preview-box`).classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleMistriSignup(e) {
+            e.preventDefault();
+            const mistris = getMistris();
+            const phone = document.getElementById('ms-phone').value.trim();
+            const fb = document.getElementById('signup-feedback');
+            if (mistris.some(m => normalizePhone(m.phone) === normalizePhone(phone))) {
+                fb.className = 'mb-5 p-4 rounded-xl text-sm font-medium bg-red-500/15 border border-red-500/40 text-red-200';
+                fb.textContent = 'এই মোবাইল নম্বরটি দিয়ে ইতিমধ্যেই আবেদন করা হয়েছে!';
+                return fb.classList.remove('hidden');
+            }
+            const newMistri = {
+                id: 'M-' + Math.floor(100 + Math.random() * 900),
+                name: document.getElementById('ms-name').value.trim(),
+                phone, address: document.getElementById('ms-address').value.trim(),
+                workType: document.getElementById('ms-worktype').value,
+                password: document.getElementById('ms-password').value,
+                profileImage: pendingUploads.profile, nidFrontImage: pendingUploads.nidFront, nidBackImage: pendingUploads.nidBack, status: 'pending'
+            };
+            mistris.push(newMistri);
+            if (!saveMistris(mistris)) return;
+            renderAdminPanel();
+            e.target.reset();
+            pendingUploads = { profile: null, nidFront: null, nidBack: null };
+            ['profile','nidFront','nidBack'].forEach(k => document.getElementById(`${k}-preview-box`).classList.add('hidden'));
+            fb.className = 'mb-5 p-4 rounded-xl text-sm font-medium bg-amber-500/15 border border-amber-500/40 text-amber-200';
+            fb.textContent = 'রেজিস্ট্রেশন সফল! Admin-এর অনুমোদনের অপেক্ষায় আছে।';
+            fb.classList.remove('hidden');
+            showToast('নতুন মিস্ত্রির আবেদন Admin প্যানেলে যুক্ত হয়েছে!', 'success');
+        }
+
+        function handleMistriLogin(e) {
+            e.preventDefault();
+            const phone = normalizePhone(document.getElementById('ml-phone').value);
+            const password = normalizeDigits(document.getElementById('ml-password').value);
+            const fb = document.getElementById('login-feedback');
+            const user = getMistris().find(m => normalizePhone(m.phone) === phone && normalizeDigits(m.password) === password);
+            if (!user) {
+                fb.className = 'mb-5 p-4 rounded-xl text-sm font-medium bg-red-500/15 border border-red-500/40 text-red-200';
+                fb.textContent = 'মোবাইল নম্বর বা পাসওয়ার্ড সঠিক নয়!';
+                return fb.classList.remove('hidden');
+            }
+            if (user.status === 'pending') {
+                fb.className = 'mb-5 p-4 rounded-xl text-sm font-medium bg-amber-500/15 border border-amber-500/40 text-amber-200';
+                fb.textContent = 'আপনার অ্যাকাউন্টটি এখনো Admin অনুমোদন করেননি।';
+                return fb.classList.remove('hidden');
+            }
+            setLoggedMistri(user);
+            showToast(`স্বাগতম, ${user.name}!`, 'success');
+            navigateTo('mistri-dashboard');
+        }
+
+        function logoutMistri() { setLoggedMistri(null); navigateTo('home'); }
+
+        function renderMistriDashboard() {
+            const mistri = getLoggedMistri(); if (!mistri) return;
+            document.getElementById('dash-name').textContent = mistri.name;
+            document.getElementById('dash-worktype').textContent = mistri.workType;
+            document.getElementById('dash-phone').textContent = mistri.phone;
+            document.getElementById('dash-address').textContent = mistri.address;
+            const jobs = getJobs();
+            const avail = jobs.filter(j => j.status === 'pending');
+            const mine = jobs.filter(j => j.assignedMistriId === mistri.id);
+            document.getElementById('dash-stats').innerHTML = `
+                <div class="glass-card rounded-xl p-3 text-center"><div class="text-xl font-bold text-amber-300">${avail.length}</div><div class="text-xs text-slate-300">নতুন অর্ডার</div></div>
+                <div class="glass-card rounded-xl p-3 text-center"><div class="text-xl font-bold text-cyan-300">${mine.filter(j=>j.status!=='completed').length}</div><div class="text-xs text-slate-300">চলমান কাজ</div></div>
+                <div class="glass-card rounded-xl p-3 text-center"><div class="text-xl font-bold text-emerald-300">${mine.filter(j=>j.status==='completed').length}</div><div class="text-xs text-slate-300">সম্পন্ন কাজ</div></div>`;
+            document.getElementById('dash-available-jobs').innerHTML = avail.length === 0 ? `<div class="glass-card rounded-2xl p-6 text-center text-slate-400 text-sm">নতুন কোনো কাজ নেই।</div>` : avail.map(j => `
+                <div class="glass-card rounded-2xl p-5 border border-amber-500/25">
+                    <div class="flex justify-between mb-2"><span class="text-xs font-bold text-cyan-300">${j.id}</span><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs">নতুন কাজ</span></div>
+                    <h4 class="font-bold text-white">${j.category}</h4><p class="text-sm text-slate-300 mt-1">${j.details}</p>
+                    <button onclick="acceptJob('${j.id}')" class="btn-primary w-full mt-4 py-2.5 rounded-xl text-sm font-semibold text-white">কাজ গ্রহণ করুন</button>
+                </div>`).join('');
+            document.getElementById('dash-my-jobs').innerHTML = mine.length === 0 ? `<div class="glass-card rounded-2xl p-6 text-center text-slate-400 text-sm">আপনি এখনো কোনো কাজ গ্রহণ করেননি।</div>` : mine.map(j => `
+                <div class="glass-card rounded-2xl p-5 border border-cyan-500/35">
+                    <div class="flex justify-between mb-2"><span class="text-xs font-bold text-cyan-300">${j.id}</span>
+                        <select onchange="updateJobStatus('${j.id}', this.value)" class="text-xs rounded-lg px-2 py-1 bg-slate-900 border border-blue-500/30 text-white">
+                            <option value="accepted" ${j.status==='accepted'?'selected':''}>গৃহীত</option>
+                            <option value="in_progress" ${j.status==='in_progress'?'selected':''}>চলছে</option>
+                            <option value="completed" ${j.status==='completed'?'selected':''}>সম্পন্ন</option>
+                        </select>
+                    </div>
+                    <h4 class="font-bold text-white">${j.category}</h4>
+                    <div class="mt-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs space-y-1 text-white">
+                        <div>নাম: ${j.customerName}</div><div>মোবাইল: <a href="tel:${j.customerPhone}" class="text-cyan-300 underline">${j.customerPhone}</a></div><div>ঠিকানা: ${j.address}</div>
+                    </div>
+                    <div class="mt-3 grid grid-cols-2 gap-2">
+                        <input type="number" id="parts-${j.id}" value="${j.partsCost}" placeholder="মালামাল" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-blue-500/30 text-xs text-white">
+                        <input type="number" id="labor-${j.id}" value="${j.laborCost}" placeholder="মজুরি" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-blue-500/30 text-xs text-white">
+                    </div>
+                    <div class="flex items-center justify-between mt-3">
+                        <div class="text-sm font-bold text-white">মোট বিল: <span class="text-cyan-400">৳ ${(Number(j.partsCost)||0)+(Number(j.laborCost)||0)}</span></div>
+                        <button onclick="saveJobBill('${j.id}')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-xs font-semibold text-white">হিসাব সেভ</button>
+                    </div>
+                </div>`).join('');
+        }
+
+        function acceptJob(id) {
+            const jobs = getJobs(), j = jobs.find(x => x.id === id);
+            if (j) { j.status = 'accepted'; j.assignedMistriId = getLoggedMistri().id; saveJobs(jobs); showToast('কাজ গ্রহণ সফল!', 'success'); renderMistriDashboard(); }
+        }
+        function updateJobStatus(id, st) {
+            const jobs = getJobs(), j = jobs.find(x => x.id === id);
+            if (j) { j.status = st; saveJobs(jobs); showToast('স্ট্যাটাস আপডেট হয়েছে।', 'info'); }
+        }
+        function saveJobBill(id) {
+            const jobs = getJobs(), j = jobs.find(x => x.id === id);
+            if (j) { j.partsCost = Number(document.getElementById(`parts-${id}`).value)||0; j.laborCost = Number(document.getElementById(`labor-${id}`).value)||0; saveJobs(jobs); showToast('বিল সেভ হয়েছে!', 'success'); renderMistriDashboard(); }
+        }
+
+        function renderAdminPanel() {
+            const mistris = getMistris();
+            document.getElementById('admin-stats').innerHTML = `
+                <div class="glass-card rounded-xl p-4 text-center"><div class="text-xl font-bold text-white">${mistris.length}</div><div class="text-xs text-slate-400">মোট মিস্ত্রি</div></div>
+                <div class="glass-card rounded-xl p-4 text-center"><div class="text-xl font-bold text-amber-300">${mistris.filter(m=>m.status==='pending').length}</div><div class="text-xs text-slate-400">অপেক্ষমাণ</div></div>
+                <div class="glass-card rounded-xl p-4 text-center"><div class="text-xl font-bold text-emerald-300">${mistris.filter(m=>m.status==='approved').length}</div><div class="text-xs text-slate-400">অনুমোদিত</div></div>`;
+            document.getElementById('admin-mistri-list').innerHTML = [...mistris].reverse().map(m => `
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-blue-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div><div class="font-bold text-white">${m.name} <span class="text-xs text-cyan-300">(${m.workType})</span></div><div class="text-xs text-slate-400">${m.phone} • ${m.address}</div></div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="viewMistriNid('${m.id}')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-cyan-300 text-xs font-semibold">NID দেখুন</button>
+                        ${m.status==='approved' ? `<span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold">অনুমোদিত</span>` : `<button onclick="approveMistri('${m.id}')" class="px-4 py-1.5 rounded-xl bg-cyan-600 text-white text-xs font-semibold">অনুমোদন করুন</button>`}
+                    </div>
+                </div>`).join('');
+            renderAdminJobsReport();
+        }
+
+        function renderAdminJobsReport() {
+            const jobs = getJobs(), mistris = getMistris();
+            const fd = document.getElementById('admin-date-filter')?.value || '';
+            const list = fd ? jobs.filter(j => j.date === fd) : jobs;
+            let tp = 0, tl = 0; list.forEach(j => { tp += Number(j.partsCost)||0; tl += Number(j.laborCost)||0; });
+            document.getElementById('admin-report-totals').innerHTML = `
+                <div class="rounded-xl p-3 bg-slate-900/80 text-center"><div class="text-lg font-bold text-white">${list.length}</div><div class="text-[11px] text-slate-400">মোট কাজ</div></div>
+                <div class="rounded-xl p-3 bg-slate-900/80 text-center"><div class="text-lg font-bold text-cyan-300">৳ ${tp}</div><div class="text-[11px] text-slate-400">মালামাল</div></div>
+                <div class="rounded-xl p-3 bg-slate-900/80 text-center"><div class="text-lg font-bold text-amber-300">৳ ${tl}</div><div class="text-[11px] text-slate-400">মজুরি</div></div>
+                <div class="rounded-xl p-3 bg-slate-900/80 text-center"><div class="text-lg font-bold text-emerald-300">৳ ${tp+tl}</div><div class="text-[11px] text-slate-400">সর্বমোট বিল</div></div>`;
+            document.getElementById('admin-jobs-report-list').innerHTML = list.length === 0 ? `<div class="p-6 text-center text-slate-400 text-sm">কোনো তথ্য নেই।</div>` : list.map(j => {
+                const m = mistris.find(x => x.id === j.assignedMistriId);
+                return `<div class="p-4 rounded-xl bg-slate-900/75 border border-blue-500/20 text-xs sm:text-sm space-y-2">
+                    <div class="flex justify-between"><span class="font-bold text-blue-300">${j.id} (${j.date})</span><span class="text-emerald-300 font-semibold">${j.status}</span></div>
+                    <div class="text-white font-bold">${j.category}</div>
+                    <div class="text-slate-300 text-xs">গ্রাহক: ${j.customerName} (${j.customerPhone}) • মিস্ত্রি: ${m ? m.name : 'অপেক্ষমাণ'}</div>
+                    <div class="text-cyan-300 text-xs">মোট বিল: ৳ ${(Number(j.partsCost)||0)+(Number(j.laborCost)||0)}</div>
+                </div>`;
+            }).join('');
+        }
+
+        function viewMistriNid(id) {
+            const m = getMistris().find(x => x.id === id); if (!m) return;
+            document.getElementById('nid-modal-name').textContent = `${m.name} (${m.phone})`;
+            const set = (src, imgId, empId) => {
+                const img = document.getElementById(imgId), emp = document.getElementById(empId);
+                if (src) { img.src = src; img.classList.remove('hidden'); emp.classList.add('hidden'); }
+                else { img.src = ''; img.classList.add('hidden'); emp.classList.remove('hidden'); }
+            };
+            set(m.profileImage, 'modal-profile-img', 'modal-profile-empty');
+            set(m.nidFrontImage, 'modal-nid-front-img', 'modal-nid-front-empty');
+            set(m.nidBackImage, 'modal-nid-back-img', 'modal-nid-back-empty');
+            document.getElementById('nid-modal').classList.remove('hidden');
+        }
+        function closeNidModal() { document.getElementById('nid-modal').classList.add('hidden'); }
+
+        function approveMistri(id) {
+            const mistris = getMistris(), m = mistris.find(x => x.id === id);
+            if (m) { m.status = 'approved'; saveMistris(mistris); showToast(`${m.name}-কে অনুমোদন দেওয়া হয়েছে!`, 'success'); renderAdminPanel(); }
+        }
+
+        updateHeaderAuthUI();
+
+        // Dynamic PWA Manifest
+        (function () {
+            const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='128' fill='%231d4ed8'/%3E%3Cpath d='M120 256L256 128L392 256V372C392 383 383 392 372 392H140C129 392 120 383 120 372V256Z' fill='%23060b14' stroke='%23e0f2fe' stroke-width='20'/%3E%3Cpath d='M284 176L200 280H256L232 364L316 260H260L284 176Z' fill='%23fde047'/%3E%3C/svg%3E";
+            const manifest = { name: "my home service - বোচাগঞ্জ", short_name: "Home Service", start_url: ".", display: "standalone", background_color: "#060b14", theme_color: "#060b14", orientation: "portrait", icons: [{ src: icon, sizes: "192x192", type: "image/svg+xml" }, { src: icon, sizes: "512x512", type: "image/svg+xml" }] };
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+            document.head.appendChild(link);
+        })();
+    </script>
+</body>
+</html>
+```
 ```
