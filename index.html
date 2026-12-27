@@ -870,6 +870,7 @@
 
         function updateHeaderAuthUI() {
             const d = document.getElementById('header-auth-desktop'), m = document.getElementById('header-auth-mobile');
+            if (!d || !m) return;
             if (getLoggedMistri()) {
                 d.innerHTML = `<button type="button" onclick="navigateTo('mistri-dashboard')" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold text-white">ড্যাশবোর্ড</button>`;
                 m.innerHTML = `<button type="button" onclick="navigateTo('mistri-dashboard'); toggleMobileMenu();" class="col-span-2 btn-primary py-2.5 rounded-xl text-center text-sm font-semibold text-white">ড্যাশবোর্ড</button>`;
@@ -977,45 +978,45 @@
             }
 
             const user = getMistris().find(m => normalizePhone(m.phone) === phone && normalizeDigits(m.password) === pass);
-            if (!user) {
-                fb.className = 'mb-4 p-3 rounded-xl text-sm bg-red-500/15 border border-red-500/40 text-red-200';
-                fb.textContent = 'মোবাইল নম্বর বা পাসওয়ার্ড সঠিক নয়!'; fb.classList.remove('hidden'); return;
-            }
-            if (user.status === 'pending') {
-                fb.className = 'mb-4 p-3 rounded-xl text-sm bg-amber-500/15 border border-amber-500/40 text-amber-200';
-                fb.textContent = 'আপনার অ্যাকাউন্টটি এখনো Admin অনুমোদন করেননি।'; fb.classList.remove('hidden'); return;
-            }
-            if (user.status === 'suspended') {
-                const until = user.suspendedUntil ? Number(user.suspendedUntil) : 0;
-                if (until > Date.now()) {
-                    const remainingDays = Math.ceil((until - Date.now()) / (1000 * 60 * 60 * 24));
-                    const untilDate = new Date(until).toLocaleDateString('bn-BD');
-                    fb.className = 'mb-4 p-3 rounded-xl text-sm bg-red-500/15 border border-red-500/40 text-red-200';
-                    fb.textContent = `আপনার অ্যাকাউন্টটি সাময়িকভাবে সাসপেন্ড করা হয়েছে (${untilDate} পর্যন্ত, প্রায় ${remainingDays} দিন বাকি)।`;
-                    fb.classList.remove('hidden');
-                    return;
-                } else {
-                    user.status = 'approved';
-                    user.suspendedUntil = null;
-                    saveMistris(getMistris().map(m => m.id === user.id ? user : m));
+        function navigateTo(view) {
+            try {
+                document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+                if (view === 'home') document.getElementById('view-home')?.classList.add('active');
+                else if (view === 'mistri-signup') { document.getElementById('view-mistri-auth')?.classList.add('active'); switchAuthTab('signup'); }
+                else if (view === 'mistri-login') { document.getElementById('view-mistri-auth')?.classList.add('active'); switchAuthTab('login'); }
+                else if (view === 'mistri-dashboard') {
+                    if (!getLoggedMistri()) return navigateTo('mistri-login');
+                    document.getElementById('view-mistri-dashboard')?.classList.add('active');
+                    renderMistriDashboard();
+                } else if (view === 'admin-panel') {
+                    if (!isAdminLoggedIn()) document.getElementById('view-admin-login')?.classList.add('active');
+                    else { document.getElementById('view-admin-panel')?.classList.add('active'); renderAdminPanel(); }
                 }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (err) {
+                console.warn('navigateTo error:', err);
             }
-            setLoggedMistri(user);
-            navigateTo('mistri-dashboard');
         }
 
-        function logoutMistri() { setLoggedMistri(null); navigateTo('home'); }
+        function scrollToSection(id) {
+            try {
+                navigateTo('home');
+                setTimeout(() => {
+                    const target = document.getElementById(id);
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                }, 120);
+            } catch (err) {
+                console.warn('scrollToSection error:', err);
+            }
+        }
 
-        // Admin Login/Logout
-        function handleAdminLogin(e) {
-            e.preventDefault();
-            const u = document.getElementById('admin-user').value.trim().toLowerCase();
-            const p = document.getElementById('admin-pass').value;
-            if (u === ADMIN_EMAIL && p === ADMIN_PASSWORD) {
-                setAdminLoggedIn(true); navigateTo('admin-panel');
-            } else {
-                const fb = document.getElementById('admin-login-feedback');
-                fb.textContent = 'ভুল জিমেইল বা পাসওয়ার্ড!'; fb.classList.remove('hidden');
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (menu) menu.classList.toggle('hidden');
+            if (icon) {
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-xmark');
             }
         }
         function logoutAdmin() { setAdminLoggedIn(false); navigateTo('home'); }
@@ -1402,3 +1403,9 @@
                         <div class="text-xs text-slate-300">মিস্ত্রি: ${mistri ? mistri.name : 'এখনো নেয়নি'} • বর্তমান স্ট্যাটাস: <strong class="text-cyan-300">${statusMap[job.status] || job.status}</strong></div>
                         <p class="text-xs text-amber-300 pt-1"><i class="fa-solid fa-clock mr-1"></i> কাজটি সম্পন্ন (Completed) হলে এখানে ৭-স্টার রেটিং দিতে পারবেন।</p>
                     </div>`;
+                return;
+            }
+
+            selectedSevenStar = 0;
+            let starsHtml = '';
+            for (let i = 1; i
