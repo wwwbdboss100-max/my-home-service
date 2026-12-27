@@ -665,6 +665,14 @@
 
     <!-- Application Script -->
     <script>
+        // Global safety fallback so a single runtime issue never freezes clicks
+        window.addEventListener('error', (event) => {
+            console.warn('Caught runtime error:', event?.message || event);
+        });
+        window.addEventListener('unhandledrejection', (event) => {
+            console.warn('Caught promise rejection:', event?.reason || event);
+        });
+
         const FIREBASE_DB_URL = 'https://my-home-service-a1831-default-rtdb.asia-southeast1.firebasedatabase.app';
         const ADMIN_EMAIL = 'relaxgamery@gmail.com';
         const ADMIN_PASSWORD = '7674385';
@@ -685,14 +693,15 @@
 
         async function loadFromFirebase() {
             try {
+                if (typeof AbortController === 'undefined') return;
                 const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 3500);
+                const timer = setTimeout(() => controller.abort(), 3000);
                 const [mRes, jRes] = await Promise.all([
-                    fetch(`${FIREBASE_DB_URL}/mistris.json`, { signal: controller.signal }),
-                    fetch(`${FIREBASE_DB_URL}/jobs.json`, { signal: controller.signal })
+                    fetch(`${FIREBASE_DB_URL}/mistris.json`, { signal: controller.signal, cache: 'no-store' }),
+                    fetch(`${FIREBASE_DB_URL}/jobs.json`, { signal: controller.signal, cache: 'no-store' })
                 ]);
                 clearTimeout(timer);
-                if (mRes.ok) {
+                if (mRes && mRes.ok) {
                     const m = await mRes.json();
                     if (Array.isArray(m)) {
                         const cleanM = m.filter(Boolean);
@@ -702,7 +711,7 @@
                         localStorage.setItem('mhs_mistris', JSON.stringify(cleanM));
                     }
                 }
-                if (jRes.ok) {
+                if (jRes && jRes.ok) {
                     const j = await jRes.json();
                     if (Array.isArray(j)) {
                         const cleanJ = j.filter(Boolean);
@@ -1393,13 +1402,3 @@
                         <div class="text-xs text-slate-300">মিস্ত্রি: ${mistri ? mistri.name : 'এখনো নেয়নি'} • বর্তমান স্ট্যাটাস: <strong class="text-cyan-300">${statusMap[job.status] || job.status}</strong></div>
                         <p class="text-xs text-amber-300 pt-1"><i class="fa-solid fa-clock mr-1"></i> কাজটি সম্পন্ন (Completed) হলে এখানে ৭-স্টার রেটিং দিতে পারবেন।</p>
                     </div>`;
-                return;
-            }
-
-            selectedSevenStar = 0;
-            let starsHtml = '';
-            for (let i = 1; i <= 7; i++) {
-                starsHtml += `<button type="button" id="star-btn-${i}" onclick="setSevenStar(${i})" class="text-2xl sm:text-3xl text-slate-600 transition transform hover:scale-110"><i class="fa-solid fa-star"></i></button>`;
-            }
-            box.innerHTML = `
-                <div class="p-5 rounded-2xl bg-slate-900/90 border border-amber-500/3
