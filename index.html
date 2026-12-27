@@ -100,8 +100,9 @@
                     <button onclick="navigateTo('home')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-blue-500/15 transition">হোম</button>
                     <button onclick="scrollToSection('services-section')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-blue-500/15 transition">মূল সেবা</button>
                     <button onclick="scrollToSection('booking-section')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-blue-500/15 transition">সমস্যা জানান</button>
+                    <button onclick="scrollToSection('rating-section')" class="px-3 py-2 rounded-lg text-sm font-medium text-amber-300 hover:text-white hover:bg-amber-500/15 transition"><i class="fa-solid fa-star mr-1"></i>৭-স্টার রেটিং</button>
                     <button onclick="navigateTo('mistri-signup')" class="px-3 py-2 rounded-lg text-sm font-medium text-cyan-300 hover:text-white hover:bg-cyan-500/15 transition">মিস্ত্রি হিসেবে যোগ দিন</button>
-                    <button onclick="scrollToSection('contact-section')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-blue-500/15 transition">যোগাযোগ</button>
+                    <button onclick="scrollToSection('contact-section')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-blue-500/15 transition">হেল্প</button>
                 </nav>
 
                 <!-- Desktop Auth -->
@@ -125,11 +126,14 @@
             <button onclick="scrollToSection('booking-section'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-slate-200 hover:bg-blue-500/15 font-medium flex items-center gap-3">
                 <i class="fa-solid fa-file-circle-plus text-blue-400 w-5"></i> সমস্যা জানান
             </button>
+            <button onclick="scrollToSection('rating-section'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-amber-300 bg-amber-500/10 border border-amber-500/25 font-semibold flex items-center gap-3">
+                <i class="fa-solid fa-star text-amber-400 w-5"></i> ৭-স্টার রেটিং দিন
+            </button>
             <button onclick="navigateTo('mistri-signup'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 font-semibold flex items-center gap-3">
                 <i class="fa-solid fa-user-plus text-cyan-400 w-5"></i> মিস্ত্রি হিসেবে যোগ দিন
             </button>
             <button onclick="scrollToSection('contact-section'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-slate-200 hover:bg-blue-500/15 font-medium flex items-center gap-3">
-                <i class="fa-solid fa-phone text-blue-400 w-5"></i> যোগাযোগ
+                <i class="fa-solid fa-headset text-emerald-400 w-5"></i> হেল্প ও সাপোর্ট
             </button>
             <div class="grid grid-cols-2 gap-3 pt-2 border-t border-blue-500/20" id="header-auth-mobile"></div>
         </div>
@@ -279,7 +283,29 @@
                 </div>
             </div>
 
-            <!-- Contact -->
+            <!-- Customer Rating & Job Tracking (7-Star) -->
+            <div id="rating-section" class="py-8 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto">
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-amber-500/30">
+                        <div class="mb-5">
+                            <span class="inline-flex items-center gap-1.5 text-amber-400 text-sm font-semibold mb-1">
+                                <i class="fa-solid fa-star"></i> ৭-স্টার (7-Star) রেটিং ও মতামত
+                            </span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white">কাজের স্ট্যাটাস দেখুন ও মিস্ত্রিকে রেটিং দিন</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">আপনার টিকিট আইডি (যেমন: JOB-1234) লিখে খুঁজুন এবং কাজ সম্পন্ন হলে ১–৭ স্টার রেটিং দিন।</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="rating-ticket-input" placeholder="টিকিট আইডি লিখুন (যেমন: JOB-1234)" class="flex-1 px-4 py-3 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white focus:outline-none focus:border-amber-400 uppercase">
+                            <button onclick="lookupJobForRating()" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition whitespace-nowrap">
+                                <i class="fa-solid fa-magnifying-glass mr-1"></i> খুঁজুন
+                            </button>
+                        </div>
+                        <div id="rating-result-box" class="hidden mt-5"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact / Help Switch -->
             <div id="contact-section" class="py-12 px-4 sm:px-6 lg:px-8">
                 <div class="max-w-7xl mx-auto">
                     <div class="glass-card rounded-2xl p-6 border border-cyan-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
@@ -352,6 +378,36 @@
                                 <option value="ওয়েল্ডিং মিস্ত্রি">ওয়েল্ডিং মিস্ত্রি</option>
                             </select>
                             <input type="password" id="ms-password" required minlength="4" placeholder="পাসওয়ার্ড (কমপক্ষে ৪ সংখ্যা) *" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white">
+
+                            <!-- Profile Photo -->
+                            <div>
+                                <label class="block text-sm text-slate-300 mb-1">মিস্ত্রির নিজের ছবি (Profile Photo) * <span class="text-xs text-emerald-400">(সুরক্ষিত)</span></label>
+                                <input type="file" id="ms-profile-file" accept="image/*" required onchange="previewUploadImage(event, 'profile')" class="w-full px-3 py-2 rounded-xl bg-slate-900/80 border border-blue-500/30 text-slate-300 text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-cyan-600 file:text-white cursor-pointer">
+                                <div id="profile-preview-box" class="hidden mt-2 p-2 rounded-xl bg-slate-900/90 border border-cyan-500/30 flex items-center gap-3">
+                                    <img id="profile-preview-img" src="" alt="Profile Preview" class="w-16 h-16 object-cover rounded-lg border border-cyan-500/40">
+                                    <p class="text-[11px] text-cyan-300"><i class="fa-solid fa-user-check mr-1"></i> নিজের ছবি নির্বাচিত</p>
+                                </div>
+                            </div>
+                            <!-- NID Front -->
+                            <div>
+                                <label class="block text-sm text-slate-300 mb-1">NID কার্ডের সামনের ছবি (Front Side) * <span class="text-xs text-emerald-400">(সুরক্ষিত)</span></label>
+                                <input type="file" id="ms-nid-front-file" accept="image/*" required onchange="previewUploadImage(event, 'nidFront')" class="w-full px-3 py-2 rounded-xl bg-slate-900/80 border border-blue-500/30 text-slate-300 text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white cursor-pointer">
+                                <div id="nidFront-preview-box" class="hidden mt-2 p-2 rounded-xl bg-slate-900/90 border border-emerald-500/30">
+                                    <p class="text-[11px] text-emerald-400 mb-1"><i class="fa-solid fa-shield-halved mr-1"></i> NID সামনের ছবি নির্বাচিত</p>
+                                    <img id="nidFront-preview-img" src="" alt="NID Front Preview" class="w-full max-h-28 object-contain rounded-lg opacity-90">
+                                </div>
+                            </div>
+                            <!-- NID Back -->
+                            <div>
+                                <label class="block text-sm text-slate-300 mb-1">NID কার্ডের পিছনের ছবি (Back Side) * <span class="text-xs text-emerald-400">(সুরক্ষিত)</span></label>
+                                <input type="file" id="ms-nid-back-file" accept="image/*" required onchange="previewUploadImage(event, 'nidBack')" class="w-full px-3 py-2 rounded-xl bg-slate-900/80 border border-blue-500/30 text-slate-300 text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white cursor-pointer">
+                                <div id="nidBack-preview-box" class="hidden mt-2 p-2 rounded-xl bg-slate-900/90 border border-emerald-500/30">
+                                    <p class="text-[11px] text-emerald-400 mb-1"><i class="fa-solid fa-shield-halved mr-1"></i> NID পিছনের ছবি নির্বাচিত</p>
+                                    <img id="nidBack-preview-img" src="" alt="NID Back Preview" class="w-full max-h-28 object-contain rounded-lg opacity-90">
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-1.5"><i class="fa-solid fa-lock text-cyan-400 mr-1"></i> আপনার সব ছবি সম্পূর্ণ গোপন রাখা হবে। শুধুমাত্র Admin প্যানেল থেকে যাচাইয়ের জন্য দেখা যাবে।</p>
+                            </div>
+
                             <button type="submit" class="btn-primary w-full py-3 rounded-xl font-semibold text-white">আবেদন জমা দিন</button>
                         </form>
                         <div class="mt-4 pt-4 border-t border-blue-500/20">
@@ -437,7 +493,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 class="text-2xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-user-shield text-cyan-400"></i> Admin প্যানেল</h2>
-                        <p class="text-sm text-slate-400">মিস্ত্রি অনুমোদন ও সকল কাজের স্ট্যাটাস ট্র্যাকিং (Firebase লাইভ সিঙ্ক)।</p>
+                        <p class="text-sm text-slate-400">মিস্ত্রি অনুমোদন, NID যাচাই ও সকল কাজের স্ট্যাটাস ট্র্যাকিং (Firebase লাইভ সিঙ্ক)।</p>
                     </div>
                     <div class="flex gap-2">
                         <button onclick="renderAdminPanel(); showToast('তালিকা রিফ্রেশ হয়েছে!', 'info');" class="px-4 py-2 rounded-xl bg-blue-600/20 border border-blue-500/40 text-blue-300 text-sm">রিফ্রেশ</button>
@@ -460,6 +516,42 @@
                 </div>
             </div>
         </section>
+
+        <!-- Admin-Only NID Secure Viewer Modal -->
+        <div id="nid-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+            <div class="glass-card max-w-2xl w-full rounded-2xl p-5 border border-cyan-500/40 relative my-auto">
+                <div class="flex items-center justify-between mb-3 pb-3 border-b border-blue-500/20">
+                    <div>
+                        <h4 class="font-bold text-white text-base flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-emerald-400"></i> ছবি ও NID যাচাই (Admin-Only)
+                        </h4>
+                        <p id="nid-modal-name" class="text-xs text-cyan-300 mt-0.5"></p>
+                    </div>
+                    <button onclick="closeNidModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-red-500/20 text-slate-300 hover:text-red-300 transition flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="space-y-4 max-h-[70vh] overflow-y-auto pr-1 select-none" oncontextmenu="return false;">
+                    <div class="rounded-xl bg-slate-950 border border-cyan-500/25 p-3">
+                        <div class="text-xs font-semibold text-cyan-300 mb-2"><i class="fa-solid fa-user mr-1"></i> মিস্ত্রির নিজের ছবি</div>
+                        <img id="modal-profile-img" src="" alt="Profile Photo" class="hidden max-h-48 mx-auto object-contain rounded-lg pointer-events-none">
+                        <div id="modal-profile-empty" class="text-center text-slate-500 text-xs py-4">নিজের ছবি আপলোড করা হয়নি।</div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="rounded-xl bg-slate-950 border border-blue-500/25 p-3">
+                            <div class="text-xs font-semibold text-emerald-300 mb-2"><i class="fa-solid fa-id-card mr-1"></i> NID সামনের ছবি (Front)</div>
+                            <img id="modal-nid-front-img" src="" alt="NID Front" class="hidden max-h-48 w-full object-contain rounded-lg pointer-events-none">
+                            <div id="modal-nid-front-empty" class="text-center text-slate-500 text-xs py-6">ছবি নেই।</div>
+                        </div>
+                        <div class="rounded-xl bg-slate-950 border border-blue-500/25 p-3">
+                            <div class="text-xs font-semibold text-emerald-300 mb-2"><i class="fa-solid fa-id-card-clip mr-1"></i> NID পিছনের ছবি (Back)</div>
+                            <img id="modal-nid-back-img" src="" alt="NID Back" class="hidden max-h-48 w-full object-contain rounded-lg pointer-events-none">
+                            <div id="modal-nid-back-empty" class="text-center text-slate-500 text-xs py-6">ছবি নেই।</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
     </main>
 
@@ -493,7 +585,6 @@
         const ADMIN_EMAIL = 'relaxgamery@gmail.com';
         const ADMIN_PASSWORD = 'mhs2026';
 
-        // Storage & Firebase Sync with error handling
         async function syncToFirebase(node, data) {
             try {
                 await fetch(`${FIREBASE_DB_URL}/${node}.json`, {
@@ -631,6 +722,24 @@
             }
         }
 
+        // Image Upload Preview
+        let pendingUploads = { profile: null, nidFront: null, nidBack: null };
+        function previewUploadImage(event, key) {
+            const file = event.target.files[0];
+            const box = document.getElementById(`${key}-preview-box`);
+            const img = document.getElementById(`${key}-preview-img`);
+            if (!file) { pendingUploads[key] = null; box.classList.add('hidden'); return; }
+            if (!file.type.startsWith('image/')) { showToast('শুধুমাত্র ছবির ফাইল (JPG/PNG) দিন।', 'error'); event.target.value = ''; return; }
+            if (file.size > 2 * 1024 * 1024) { showToast('ছবির সাইজ ২ MB-এর কম হতে হবে।', 'warning'); event.target.value = ''; return; }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                pendingUploads[key] = e.target.result;
+                img.src = e.target.result;
+                box.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
         // Customer Job Submit
         function handleCustomerJobSubmit(e) {
             e.preventDefault();
@@ -661,6 +770,9 @@
             const mistris = getMistris();
             const phone = document.getElementById('ms-phone').value.trim();
             if (mistris.some(m => m.phone === phone)) return showToast('এই নম্বর দিয়ে ইতিমধ্যেই আবেদন করা হয়েছে!', 'error');
+            if (!pendingUploads.profile || !pendingUploads.nidFront || !pendingUploads.nidBack) {
+                return showToast('নিজের ছবি এবং NID কার্ডের উভয় পাশ আপলোড করা বাধ্যতামূলক!', 'warning');
+            }
             mistris.push({
                 id: 'M-' + Math.floor(100 + Math.random() * 900),
                 name: document.getElementById('ms-name').value.trim(),
@@ -668,11 +780,16 @@
                 address: document.getElementById('ms-address').value.trim(),
                 workType: document.getElementById('ms-worktype').value,
                 password: document.getElementById('ms-password').value,
+                profileImage: pendingUploads.profile,
+                nidFrontImage: pendingUploads.nidFront,
+                nidBackImage: pendingUploads.nidBack,
                 status: 'pending'
             });
             saveMistris(mistris);
             e.target.reset();
-            showToast('আবেদন জমা হয়েছে! Admin অনুমোদনের অপেক্ষায়।', 'warning');
+            pendingUploads = { profile: null, nidFront: null, nidBack: null };
+            ['profile', 'nidFront', 'nidBack'].forEach(k => document.getElementById(`${k}-preview-box`).classList.add('hidden'));
+            showToast('আবেদন, ছবি ও NID জমা হয়েছে! Admin অনুমোদনের অপেক্ষায়।', 'warning');
         }
 
         function handleMistriLogin(e) {
@@ -775,6 +892,10 @@
                         <span class="text-sm font-bold text-cyan-300">মোট: ৳ ${total}</span>
                         <button onclick="saveJobBill('${j.id}')" class="px-3 py-1 rounded bg-blue-600 text-xs text-white">সেভ</button>
                     </div>
+                    ${j.rating ? `<div class="mt-2.5 p-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300 flex items-center justify-between">
+                        <span>গ্রাহকের রেটিং: ${renderStarsHtml(j.rating)}</span>
+                        <strong>${j.rating}/7</strong>
+                    </div>` : ''}
                 </div>`;
             }).join('') : `<div class="glass-card rounded-2xl p-5 text-center text-slate-400 text-sm">এখনো কোনো কাজ গ্রহণ করেননি।</div>`;
         }
@@ -801,11 +922,28 @@
                 <div class="glass-card rounded-xl p-3 text-center border border-amber-500/30"><div class="text-xl font-bold text-amber-300">${mistris.filter(m=>m.status==='pending').length}</div><div class="text-xs text-slate-400">অপেক্ষমাণ</div></div>
                 <div class="glass-card rounded-xl p-3 text-center border border-emerald-500/30"><div class="text-xl font-bold text-emerald-300">${mistris.filter(m=>m.status==='approved').length}</div><div class="text-xs text-slate-400">অনুমোদিত</div></div>`;
 
-            document.getElementById('admin-mistri-list').innerHTML = mistris.map(m => `
+            document.getElementById('admin-mistri-list').innerHTML = mistris.map(m => {
+                const ratedJobs = jobs.filter(j => j.assignedMistriId === m.id && j.rating);
+                const avgRating = ratedJobs.length
+                    ? (ratedJobs.reduce((sum, j) => sum + Number(j.rating), 0) / ratedJobs.length).toFixed(1)
+                    : null;
+                return `
                 <div class="p-4 rounded-xl bg-slate-900/70 border border-blue-500/20 flex flex-wrap items-center justify-between gap-2">
-                    <div><div class="font-bold text-white">${m.name} <span class="text-xs text-cyan-300">(${m.workType})</span></div><div class="text-xs text-slate-400">${m.phone} • ${m.address}</div></div>
-                    ${m.status==='approved' ? `<span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs">অনুমোদিত</span>` : `<button onclick="approveMistri('${m.id}')" class="px-4 py-1.5 rounded-xl bg-cyan-600 text-white text-xs font-semibold">অনুমোদন করুন</button>`}
-                </div>`).join('') || `<div class="text-center text-slate-400 text-sm">কোনো মিস্ত্রি নেই।</div>`;
+                    <div>
+                        <div class="font-bold text-white flex flex-wrap items-center gap-2">
+                            ${m.name} <span class="text-xs text-cyan-300">(${m.workType})</span>
+                            ${avgRating ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold"><i class="fa-solid fa-star mr-1"></i>${avgRating}/7 (${ratedJobs.length}টি)</span>` : ''}
+                        </div>
+                        <div class="text-xs text-slate-400">${m.phone} • ${m.address}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="viewMistriNid('${m.id}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-500/30 text-cyan-300 text-xs font-semibold flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-eye"></i> ছবি ও NID দেখুন
+                        </button>
+                        ${m.status==='approved' ? `<span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs">অনুমোদিত</span>` : `<button onclick="approveMistri('${m.id}')" class="px-4 py-1.5 rounded-xl bg-cyan-600 text-white text-xs font-semibold">অনুমোদন করুন</button>`}
+                    </div>
+                </div>`;
+            }).join('') || `<div class="text-center text-slate-400 text-sm">কোনো মিস্ত্রি নেই।</div>`;
 
             document.getElementById('admin-jobs-stats').innerHTML = `
                 <div class="p-3 rounded-xl bg-slate-900/80 border border-amber-500/30 text-center"><div class="font-bold text-amber-300">${jobs.filter(j=>j.status==='pending').length}</div><div class="text-[11px] text-slate-400">অপেক্ষমাণ</div></div>
@@ -826,8 +964,27 @@
                         </select>
                     </div>
                     <div class="text-xs text-slate-300">গ্রাহক: ${j.customerName} (${j.customerPhone}) • মিস্ত্রি: ${m ? m.name : 'এখনো নেয়নি'} • মোট বিল: ৳ ${(Number(j.partsCost)||0)+(Number(j.laborCost)||0)}</div>
+                    ${j.rating ? `<div class="text-xs text-amber-300 mt-1">রেটিং: ${renderStarsHtml(j.rating)} (${j.rating}/7)${j.ratingComment ? ` — "${j.ratingComment}"` : ''}</div>` : ''}
                 </div>`;
             }).join('') || `<div class="text-center text-slate-400 text-sm">কোনো অর্ডার নেই।</div>`;
+        }
+
+        function viewMistriNid(id) {
+            const m = getMistris().find(x => x.id === id);
+            if (!m) return;
+            document.getElementById('nid-modal-name').textContent = `${m.name} (${m.phone})`;
+            const setImg = (src, imgId, emptyId) => {
+                const img = document.getElementById(imgId), empty = document.getElementById(emptyId);
+                if (src) { img.src = src; img.classList.remove('hidden'); empty.classList.add('hidden'); }
+                else { img.src = ''; img.classList.add('hidden'); empty.classList.remove('hidden'); }
+            };
+            setImg(m.profileImage, 'modal-profile-img', 'modal-profile-empty');
+            setImg(m.nidFrontImage || m.nidImage, 'modal-nid-front-img', 'modal-nid-front-empty');
+            setImg(m.nidBackImage, 'modal-nid-back-img', 'modal-nid-back-empty');
+            document.getElementById('nid-modal').classList.remove('hidden');
+        }
+        function closeNidModal() {
+            document.getElementById('nid-modal').classList.add('hidden');
         }
 
         function approveMistri(id) {
@@ -837,6 +994,109 @@
         function adminUpdateJobStatus(id, st) {
             const list = getJobs(), j = list.find(x => x.id === id);
             if (j) { j.status = st; saveJobs(list); showToast('স্ট্যাটাস আপডেট হয়েছে!', 'success'); renderAdminPanel(); }
+        }
+
+        // --- 7-Star Rating System ---
+        let selectedSevenStar = 0;
+
+        function renderStarsHtml(count) {
+            const n = Number(count) || 0;
+            let html = '';
+            for (let i = 1; i <= 7; i++) {
+                html += `<i class="fa-${i <= n ? 'solid' : 'regular'} fa-star ${i <= n ? 'text-amber-400' : 'text-slate-600'} text-xs mr-0.5"></i>`;
+            }
+            return html;
+        }
+
+        function setSevenStar(val) {
+            selectedSevenStar = val;
+            for (let i = 1; i <= 7; i++) {
+                const btn = document.getElementById(`star-btn-${i}`);
+                if (!btn) continue;
+                btn.className = `text-2xl sm:text-3xl transition transform hover:scale-110 ${i <= val ? 'text-amber-400' : 'text-slate-600'}`;
+            }
+            const lbl = document.getElementById('star-rating-label');
+            if (lbl) lbl.textContent = `${val} / 7 স্টার নির্বাচিত`;
+        }
+
+        async function lookupJobForRating() {
+            await loadFromFirebase();
+            const id = document.getElementById('rating-ticket-input').value.trim().toUpperCase();
+            const box = document.getElementById('rating-result-box');
+            if (!id) return showToast('দয়া করে টিকিট আইডি লিখুন!', 'warning');
+
+            const job = getJobs().find(j => j.id.toUpperCase() === id);
+            box.classList.remove('hidden');
+
+            if (!job) {
+                box.innerHTML = `<div class="p-4 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-sm">এই টিকিট আইডি (${id}) দিয়ে কোনো কাজ পাওয়া যায়নি।</div>`;
+                return;
+            }
+
+            const mistri = getMistris().find(m => m.id === job.assignedMistriId);
+            const total = (Number(job.partsCost) || 0) + (Number(job.laborCost) || 0);
+            const statusMap = {
+                pending: 'অপেক্ষমাণ',
+                accepted: 'গৃহীত',
+                in_progress: 'চলমান',
+                completed: 'সম্পন্ন'
+            };
+
+            if (job.rating) {
+                box.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 space-y-2">
+                        <div class="font-bold text-white">${job.id} — ${job.category}</div>
+                        <div class="text-xs text-slate-300">মিস্ত্রি: ${mistri ? mistri.name : 'অনির্ধারিত'} • মোট বিল: ৳ ${total} • স্ট্যাটাস: <strong class="text-emerald-300">${statusMap[job.status] || job.status}</strong></div>
+                        <div class="text-sm text-amber-300 pt-1">আপনার দেওয়া রেটিং: ${renderStarsHtml(job.rating)} <strong>(${job.rating}/7)</strong></div>
+                        ${job.ratingComment ? `<div class="text-xs text-slate-300">মন্তব্য: "${job.ratingComment}"</div>` : ''}
+                    </div>`;
+                return;
+            }
+
+            if (job.status !== 'completed') {
+                box.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-blue-500/10 border border-blue-500/35 space-y-1">
+                        <div class="font-bold text-white">${job.id} — ${job.category}</div>
+                        <div class="text-xs text-slate-300">মিস্ত্রি: ${mistri ? mistri.name : 'এখনো নেয়নি'} • বর্তমান স্ট্যাটাস: <strong class="text-cyan-300">${statusMap[job.status] || job.status}</strong></div>
+                        <p class="text-xs text-amber-300 pt-1"><i class="fa-solid fa-clock mr-1"></i> কাজটি সম্পন্ন (Completed) হলে এখানে ৭-স্টার রেটিং দিতে পারবেন।</p>
+                    </div>`;
+                return;
+            }
+
+            selectedSevenStar = 0;
+            let starsHtml = '';
+            for (let i = 1; i <= 7; i++) {
+                starsHtml += `<button type="button" id="star-btn-${i}" onclick="setSevenStar(${i})" class="text-2xl sm:text-3xl text-slate-600 transition transform hover:scale-110"><i class="fa-solid fa-star"></i></button>`;
+            }
+            box.innerHTML = `
+                <div class="p-5 rounded-2xl bg-slate-900/90 border border-amber-500/35 space-y-4">
+                    <div>
+                        <div class="font-bold text-white">${job.id} — ${job.category}</div>
+                        <div class="text-xs text-slate-300">মিস্ত্রি: <strong class="text-cyan-300">${mistri ? mistri.name : 'অনির্ধারিত'}</strong> • মোট বিল: <strong>৳ ${total}</strong></div>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">${starsHtml}</div>
+                        <div id="star-rating-label" class="text-xs text-amber-300 mt-1.5 font-medium">১ থেকে ৭ স্টার নির্বাচন করুন</div>
+                    </div>
+                    <input type="text" id="rating-comment-input" placeholder="কাজটি কেমন লেগেছে? সংক্ষেপে লিখুন (ঐচ্ছিক)" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-blue-500/30 text-sm text-white focus:outline-none focus:border-amber-400">
+                    <button type="button" onclick="submitJobRating('${job.id}')" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+                        রেটিং জমা দিন
+                    </button>
+                </div>`;
+        }
+
+        function submitJobRating(jobId) {
+            if (selectedSevenStar < 1 || selectedSevenStar > 7) {
+                return showToast('দয়া করে ১ থেকে ৭ স্টার নির্বাচন করুন!', 'warning');
+            }
+            const jobs = getJobs();
+            const job = jobs.find(j => j.id === jobId);
+            if (!job) return;
+            job.rating = selectedSevenStar;
+            job.ratingComment = (document.getElementById('rating-comment-input')?.value || '').trim();
+            saveJobs(jobs);
+            showToast(`ধন্যবাদ! আপনি ${selectedSevenStar}/7 স্টার রেটিং দিয়েছেন।`, 'success');
+            lookupJobForRating();
         }
 
         // Init
