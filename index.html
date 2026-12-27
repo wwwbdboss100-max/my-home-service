@@ -685,10 +685,13 @@
 
         async function loadFromFirebase() {
             try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 3500);
                 const [mRes, jRes] = await Promise.all([
-                    fetch(`${FIREBASE_DB_URL}/mistris.json`),
-                    fetch(`${FIREBASE_DB_URL}/jobs.json`)
+                    fetch(`${FIREBASE_DB_URL}/mistris.json`, { signal: controller.signal }),
+                    fetch(`${FIREBASE_DB_URL}/jobs.json`, { signal: controller.signal })
                 ]);
+                clearTimeout(timer);
                 if (mRes.ok) {
                     const m = await mRes.json();
                     if (Array.isArray(m)) {
@@ -1399,7 +1402,4 @@
                 starsHtml += `<button type="button" id="star-btn-${i}" onclick="setSevenStar(${i})" class="text-2xl sm:text-3xl text-slate-600 transition transform hover:scale-110"><i class="fa-solid fa-star"></i></button>`;
             }
             box.innerHTML = `
-                <div class="p-5 rounded-2xl bg-slate-900/90 border border-amber-500/35 space-y-4">
-                    <div>
-                        <div class="font-bold text-white">${job.id} — ${job.category}</div>
-                        <div class="text-xs text-slate-300">মিস্ত্রি: <strong class="text-cyan-300"
+                <div class="p-5 rounded-2xl bg-slate-900/90 border border-amber-500/3
