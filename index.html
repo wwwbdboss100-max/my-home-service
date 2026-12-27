@@ -1423,4 +1423,71 @@
 
             if (job.rating) {
                 box.innerHTML = `
-                    <div class="p-5 rounded
+                    <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 space-y-2">
+                        <div class="font-bold text-white">${job.id} — ${job.category}</div>
+                        <div class="text-xs text-slate-300">মিস্ত্রি: ${mistri ? mistri.name : 'অনির্ধারিত'} • মোট বিল: ৳ ${total} • স্ট্যাটাস: <strong class="text-emerald-300">${statusMap[job.status] || job.status}</strong></div>
+                        <div class="text-sm text-amber-300 pt-1">আপনার দেওয়া রেটিং: ${renderStarsHtml(job.rating)} <strong>(${job.rating}/7)</strong></div>
+                        ${job.ratingComment ? `<div class="text-xs text-slate-300">মন্তব্য: "${job.ratingComment}"</div>` : ''}
+                    </div>`;
+                return;
+            }
+
+            if (job.status !== 'completed') {
+                box.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-blue-500/10 border border-blue-500/35 space-y-1">
+                        <div class="font-bold text-white">${job.id} — ${job.category}</div>
+                        <div class="text-xs text-slate-300">মিস্ত্রি: ${mistri ? mistri.name : 'এখনো নেয়নি'} • বর্তমান স্ট্যাটাস: <strong class="text-cyan-300">${statusMap[job.status] || job.status}</strong></div>
+                        <p class="text-xs text-amber-300 pt-1"><i class="fa-solid fa-clock mr-1"></i> কাজটি সম্পন্ন (Completed) হলে এখানে ৭-স্টার রেটিং দিতে পারবেন।</p>
+                    </div>`;
+                return;
+            }
+
+            selectedSevenStar = 0;
+            let starsHtml = '';
+            for (let i = 1; i <= 7; i++) {
+                starsHtml += `<button type="button" id="star-btn-${i}" onclick="setSevenStar(${i})" class="text-2xl sm:text-3xl text-slate-600 transition transform hover:scale-110"><i class="fa-solid fa-star"></i></button>`;
+            }
+            box.innerHTML = `
+                <div class="p-5 rounded-2xl bg-slate-900/90 border border-amber-500/35 space-y-4">
+                    <div>
+                        <div class="font-bold text-white">${job.id} — ${job.category}</div>
+                        <div class="text-xs text-slate-300">মিস্ত্রি: <strong class="text-cyan-300">${mistri ? mistri.name : 'অনির্ধারিত'}</strong> • মোট বিল: <strong>৳ ${total}</strong></div>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">${starsHtml}</div>
+                        <div id="star-rating-label" class="text-xs text-amber-300 mt-1.5 font-medium">১ থেকে ৭ স্টার নির্বাচন করুন</div>
+                    </div>
+                    <input type="text" id="rating-comment-input" placeholder="কাজটি কেমন লেগেছে? সংক্ষেপে লিখুন (ঐচ্ছিক)" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-blue-500/30 text-sm text-white focus:outline-none focus:border-amber-400">
+                    <button type="button" onclick="submitJobRating('${job.id}')" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+                        রেটিং জমা দিন
+                    </button>
+                </div>`;
+        }
+
+        function submitJobRating(jobId) {
+            if (selectedSevenStar < 1 || selectedSevenStar > 7) {
+                return showToast('দয়া করে ১ থেকে ৭ স্টার নির্বাচন করুন!', 'warning');
+            }
+            const jobs = getJobs();
+            const job = jobs.find(j => j.id === jobId);
+            if (!job) return;
+            job.rating = selectedSevenStar;
+            job.ratingComment = (document.getElementById('rating-comment-input')?.value || '').trim();
+            saveJobs(jobs);
+            showToast(`ধন্যবাদ! আপনি ${selectedSevenStar}/7 স্টার রেটিং দিয়েছেন।`, 'success');
+            lookupJobForRating();
+        }
+
+        async function initApp() {
+            try {
+                updateHeaderAuthUI();
+                await loadFromFirebase();
+                updateHeaderAuthUI();
+            } catch (err) {
+                console.warn('initApp fallback:', err);
+            }
+        }
+        initApp();
+    </script>
+</body>
+</html>
