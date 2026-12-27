@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="bn" class="dark">
 <head>
@@ -978,6 +978,42 @@
             }
 
             const user = getMistris().find(m => normalizePhone(m.phone) === phone && normalizeDigits(m.password) === pass);
+            if (!user) {
+                if (fb) {
+                    fb.className = 'mb-4 p-3 rounded-xl text-sm bg-red-500/15 border border-red-500/40 text-red-200';
+                    fb.textContent = 'মোবাইল নম্বর বা পাসওয়ার্ড সঠিক নয়!';
+                    fb.classList.remove('hidden');
+                }
+                return;
+            }
+            if (user.status === 'pending') {
+                if (fb) {
+                    fb.className = 'mb-4 p-3 rounded-xl text-sm bg-amber-500/15 border border-amber-500/40 text-amber-200';
+                    fb.textContent = 'আপনার অ্যাকাউন্টটি এখনো Admin অনুমোদন করেননি।';
+                    fb.classList.remove('hidden');
+                }
+                return;
+            }
+            const until = user.suspendedUntil ? Number(user.suspendedUntil) : 0;
+            if (user.status === 'suspended' && (!until || until > Date.now())) {
+                if (fb) {
+                    fb.className = 'mb-4 p-3 rounded-xl text-sm bg-red-500/15 border border-red-500/40 text-red-200';
+                    fb.textContent = 'আপনার অ্যাকাউন্টটি সাময়িকভাবে সাসপেন্ড করা হয়েছে।';
+                    fb.classList.remove('hidden');
+                }
+                return;
+            }
+            setLoggedMistri(user);
+            showToast(`স্বাগতম, ${user.name}!`, 'success');
+            navigateTo('mistri-dashboard');
+        }
+
+        function logoutMistri() {
+            setLoggedMistri(null);
+            showToast('লগআউট সম্পন্ন হয়েছে।', 'info');
+            navigateTo('home');
+        }
+
         function navigateTo(view) {
             try {
                 document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
@@ -1387,25 +1423,4 @@
 
             if (job.rating) {
                 box.innerHTML = `
-                    <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 space-y-2">
-                        <div class="font-bold text-white">${job.id} — ${job.category}</div>
-                        <div class="text-xs text-slate-300">মিস্ত্রি: ${mistri ? mistri.name : 'অনির্ধারিত'} • মোট বিল: ৳ ${total} • স্ট্যাটাস: <strong class="text-emerald-300">${statusMap[job.status] || job.status}</strong></div>
-                        <div class="text-sm text-amber-300 pt-1">আপনার দেওয়া রেটিং: ${renderStarsHtml(job.rating)} <strong>(${job.rating}/7)</strong></div>
-                        ${job.ratingComment ? `<div class="text-xs text-slate-300">মন্তব্য: "${job.ratingComment}"</div>` : ''}
-                    </div>`;
-                return;
-            }
-
-            if (job.status !== 'completed') {
-                box.innerHTML = `
-                    <div class="p-5 rounded-2xl bg-blue-500/10 border border-blue-500/35 space-y-1">
-                        <div class="font-bold text-white">${job.id} — ${job.category}</div>
-                        <div class="text-xs text-slate-300">মিস্ত্রি: ${mistri ? mistri.name : 'এখনো নেয়নি'} • বর্তমান স্ট্যাটাস: <strong class="text-cyan-300">${statusMap[job.status] || job.status}</strong></div>
-                        <p class="text-xs text-amber-300 pt-1"><i class="fa-solid fa-clock mr-1"></i> কাজটি সম্পন্ন (Completed) হলে এখানে ৭-স্টার রেটিং দিতে পারবেন।</p>
-                    </div>`;
-                return;
-            }
-
-            selectedSevenStar = 0;
-            let starsHtml = '';
-            for (let i = 1; i
+                    <div class="p-5 rounded
