@@ -4,9 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="./logo.png">
-    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="./logo.png?v=3">
+    <link rel="apple-touch-icon" href="./logo.png?v=3">
+    <link rel="manifest" href="./manifest.json?v=3">
     <meta name="theme-color" content="#060b14">
+    <meta name="description" content="বাসাবাড়ির সকল ধরনের টেকনিশিয়ান ও মিস্ত্রি সার্ভিসের দ্রুত সমাধান - my home service">
     <title>my home service | সকল হোম সার্ভিস</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -119,13 +121,27 @@
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-20 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 max-w-sm w-auto sm:w-full pointer-events-none"></div>
 
+    <!-- Custom Confirmation Modal (replaces browser confirm()) -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-card max-w-sm w-full rounded-2xl p-6 border border-amber-500/40 space-y-4">
+            <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-amber-400"></i> নিশ্চিত করুন
+            </h4>
+            <p id="confirm-modal-text" class="text-sm text-slate-300 leading-relaxed"></p>
+            <div class="flex items-center justify-end gap-2.5 pt-2">
+                <button type="button" onclick="closeConfirmModal(false)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition">বাতিল</button>
+                <button type="button" id="confirm-modal-ok" onclick="closeConfirmModal(true)" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition">নিশ্চিত</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Header -->
     <header class="sticky top-0 z-40 glass-card border-b border-blue-500/20 rounded-none">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-20">
                 <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
                     <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-white flex items-center justify-center shadow-lg shadow-cyan-500/30 group-hover:scale-105 transition-transform overflow-hidden border-2 border-cyan-400/50">
-                        <img src="./logo.png" alt="my home service logo" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <img src="./logo.png?v=3" alt="my home service logo" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                         <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="hidden w-full h-full p-1.5 bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-700">
                             <path d="M24 6L6 21V42C6 43.1 6.9 44 8 44H40C41.1 44 42 43.1 42 42V21L24 6Z" fill="rgba(255,255,255,0.14)" stroke="#e0f2fe" stroke-width="2.5" stroke-linejoin="round"/>
                             <path d="M26.5 14L17.5 26H24L21.5 36L30.5 24H24L26.5 14Z" fill="#facc15"/>
@@ -210,14 +226,11 @@
                                     <button type="button" onclick="scrollToSection('booking-section')" class="btn-primary px-6 py-3.5 rounded-xl font-semibold text-white flex items-center gap-2 text-sm sm:text-base">
                                         🚀 সমস্যা জানান / বুকিং করুন ✨
                                     </button>
-                                    <button type="button" onclick="navigateTo('mistri-signup')" class="hidden neon-option px-6 py-3.5 rounded-xl font-semibold text-cyan-100 bg-cyan-500/15 hover:bg-cyan-500/25 flex items-center gap-2 text-sm sm:text-base">
-                                        👷 মিস্ত্রি/টেকনিশিয়ান হিসেবে যোগ দিন
-                                    </button>
                                 </div>
                             </div>
                             <div class="lg:col-span-5 hidden lg:flex justify-center">
                                 <div class="glass-card rounded-3xl p-6 border border-cyan-400/35 text-center max-w-sm w-full">
-                                    <img src="./logo.png" alt="my home service" class="w-28 h-28 mx-auto rounded-2xl object-cover border-2 border-cyan-300/60 shadow-xl mb-4" onerror="this.classList.add('hidden');">
+                                    <img src="./logo.png?v=3" alt="my home service" class="w-28 h-28 mx-auto rounded-2xl object-cover border-2 border-cyan-300/60 shadow-xl mb-4" onerror="this.classList.add('hidden');">
                                     <div class="text-xl font-bold text-white mb-1">my home service</div>
                                     <p class="text-xs text-cyan-200 mb-4">এক ছাদের নিচে ২৮+ হোম সার্ভিস ও দ্রুত সমাধান</p>
                                     <div class="grid grid-cols-3 gap-2 text-xs">
@@ -696,21 +709,19 @@
                 </div>
             </div>
         </div>
-
     </main>
 
     <!-- Footer -->
     <footer class="glass-card border-t border-blue-500/20 rounded-none mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
             <div>© ২০২৬ <span class="text-white font-semibold">my home service</span> — সর্বস্বত্ব সংরক্ষিত।</div>
-            <!-- Admin লগইন বাটন সাধারণ দর্শকের কাছ থেকে গোপন রাখা হয়েছে; #admin বা শর্টকাট দিয়ে খুলুন -->
-            <button type="button" onclick="navigateTo('admin-panel')" class="hidden text-xs text-slate-500 hover:text-amber-300 transition"><i class="fa-solid fa-lock mr-1"></i>Admin লগইন</button>
+            <button type="button" onclick="navigateTo('admin-panel')" class="text-xs text-slate-400 hover:text-amber-300 transition"><i class="fa-solid fa-lock mr-1"></i>Admin লগইন</button>
         </div>
     </footer>
 
     <!-- Application Script -->
     <script>
-        // Global safety fallback so a single runtime issue never freezes clicks
+        // গ্লোবাল এরর হ্যান্ডলিং যাতে অপ্রত্যাশিত ত্রুটিতে অ্যাপ ভেঙে না পড়ে
         window.addEventListener('error', (event) => {
             console.warn('Caught runtime error:', event?.message || event);
         });
@@ -720,50 +731,88 @@
 
         const FIREBASE_DB_URL = 'https://my-home-service-a1831-default-rtdb.asia-southeast1.firebasedatabase.app';
         const ADMIN_EMAIL = 'relaxgamery@gmail.com';
-        const ADMIN_PASSWORD = '7674385';
-        const ADMIN_PHONE = '7674385';
-        const SHARE_REFER_URL = 'https://wwwbdboss100-max.github.io/my-home-service/';
+        const ADMIN_PASSCODE = '7674385';
+        const ADMIN_LOGIN_PHONE = '7674385';
+        // নতুন GitHub রিপোজিটরিতে আপলোড করলেও স্বয়ংক্রিয়ভাবে সঠিক লাইভ লিংক দেখাবে
+        const SHARE_REFER_URL = window.location.origin + window.location.pathname;
 
+        function normalizeDigits(val) {
+            const bn = '০১২৩৪৫৬৭৮৯';
+            return String(val || '').replace(/[০-৯]/g, d => String(bn.indexOf(d)));
+        }
+
+        function normalizePhone(phone) {
+            return normalizeDigits(phone).replace(/\D/g, '').replace(/^88/, '');
+        }
+
+        // Custom confirmation modal helper (replaces browser confirm())
+        let pendingConfirmResolver = null;
+        function askConfirm(message) {
+            const modal = document.getElementById('confirm-modal');
+            const textEl = document.getElementById('confirm-modal-text');
+            if (!modal || !textEl) return Promise.resolve(true);
+            textEl.textContent = message;
+            modal.classList.remove('hidden');
+            return new Promise(resolve => {
+                pendingConfirmResolver = resolve;
+            });
+        }
+        function closeConfirmModal(accepted) {
+            const modal = document.getElementById('confirm-modal');
+            if (modal) modal.classList.add('hidden');
+            if (pendingConfirmResolver) {
+                const resolve = pendingConfirmResolver;
+                pendingConfirmResolver = null;
+                resolve(Boolean(accepted));
+            }
+        }
+
+        // Firebase-এ নিরাপদে ডেটা সিঙ্ক করা (timeout + safe handling)
         async function syncToFirebase(node, data) {
             try {
-                await fetch(`${FIREBASE_DB_URL}/${node}.json`, {
+                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timer = controller ? setTimeout(() => controller.abort(), 4500) : null;
+                const res = await fetch(`${FIREBASE_DB_URL}/${node}.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data)
+                    body: JSON.stringify(data),
+                    signal: controller ? controller.signal : undefined
                 });
+                if (timer) clearTimeout(timer);
+                if (!res.ok) {
+                    console.warn(`Firebase sync failed for ${node}: HTTP ${res.status}`);
+                }
             } catch (err) {
                 console.warn('Firebase sync skipped:', err);
             }
         }
 
+        // Firebase থেকে সর্বশেষ ডেটা লোড করা (দ্রুত টাইমআউট ও সেফ পার্সিংসহ)
         async function loadFromFirebase() {
             try {
                 if (typeof AbortController === 'undefined') return;
                 const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 3000);
+                const timer = setTimeout(() => controller.abort(), 2200);
                 const [mRes, jRes] = await Promise.all([
                     fetch(`${FIREBASE_DB_URL}/mistris.json`, { signal: controller.signal, cache: 'no-store' }),
                     fetch(`${FIREBASE_DB_URL}/jobs.json`, { signal: controller.signal, cache: 'no-store' })
                 ]);
                 clearTimeout(timer);
+
                 if (mRes && mRes.ok) {
                     const m = await mRes.json();
                     if (Array.isArray(m)) {
-                        const cleanM = m.filter(Boolean);
-                        localStorage.setItem('mhs_mistris', JSON.stringify(cleanM));
+                        localStorage.setItem('mhs_mistris', JSON.stringify(m.filter(Boolean)));
                     } else if (m && typeof m === 'object') {
-                        const cleanM = Object.values(m).filter(Boolean);
-                        localStorage.setItem('mhs_mistris', JSON.stringify(cleanM));
+                        localStorage.setItem('mhs_mistris', JSON.stringify(Object.values(m).filter(Boolean)));
                     }
                 }
                 if (jRes && jRes.ok) {
                     const j = await jRes.json();
                     if (Array.isArray(j)) {
-                        const cleanJ = j.filter(Boolean);
-                        localStorage.setItem('mhs_jobs', JSON.stringify(cleanJ));
+                        localStorage.setItem('mhs_jobs', JSON.stringify(j.filter(Boolean)));
                     } else if (j && typeof j === 'object') {
-                        const cleanJ = Object.values(j).filter(Boolean);
-                        localStorage.setItem('mhs_jobs', JSON.stringify(cleanJ));
+                        localStorage.setItem('mhs_jobs', JSON.stringify(Object.values(j).filter(Boolean)));
                     }
                 }
             } catch (err) {
@@ -816,6 +865,7 @@
 
         function showToast(msg, type = 'success') {
             const c = document.getElementById('toast-container');
+            if (!c) return;
             const colors = {
                 success: 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200',
                 error: 'bg-red-950/90 border-red-500/50 text-red-200',
@@ -831,16 +881,25 @@
 
         function navigateTo(view) {
             document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
-            if (view === 'home') document.getElementById('view-home').classList.add('active');
-            else if (view === 'mistri-signup') { document.getElementById('view-mistri-auth').classList.add('active'); switchAuthTab('signup'); }
-            else if (view === 'mistri-login') { document.getElementById('view-mistri-auth').classList.add('active'); switchAuthTab('login'); }
+            if (view === 'home') document.getElementById('view-home')?.classList.add('active');
+            else if (view === 'mistri-signup') { document.getElementById('view-mistri-auth')?.classList.add('active'); switchAuthTab('signup'); }
+            else if (view === 'mistri-login') { document.getElementById('view-mistri-auth')?.classList.add('active'); switchAuthTab('login'); }
             else if (view === 'mistri-dashboard') {
-                if (!getLoggedMistri()) return navigateTo('mistri-login');
-                document.getElementById('view-mistri-dashboard').classList.add('active');
-                renderMistriDashboard();
-            } else if (view === 'admin-panel') {
-                if (!isAdminLoggedIn()) document.getElementById('view-admin-login').classList.add('active');
-                else { document.getElementById('view-admin-panel').classList.add('active'); renderAdminPanel(); }
+                if (!getLoggedMistri()) {
+                    document.getElementById('view-mistri-auth')?.classList.add('active');
+                    switchAuthTab('login');
+                } else {
+                    document.getElementById('view-mistri-dashboard')?.classList.add('active');
+                    renderMistriDashboard();
+                }
+            }
+            else if (view === 'admin-panel') {
+                if (!isAdminLoggedIn()) {
+                    document.getElementById('view-admin-login')?.classList.add('active');
+                } else {
+                    document.getElementById('view-admin-panel')?.classList.add('active');
+                    renderAdminPanel();
+                }
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -851,9 +910,12 @@
         }
 
         function toggleMobileMenu() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
+            document.getElementById('mobile-menu')?.classList.toggle('hidden');
             const icon = document.getElementById('mobile-menu-icon');
-            icon.classList.toggle('fa-bars'); icon.classList.toggle('fa-xmark');
+            if (icon) {
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-xmark');
+            }
         }
 
         function toggleHelpSupport(isOpen) {
@@ -866,6 +928,8 @@
         function toggleShareRefer(isOpen) {
             const panel = document.getElementById('share-refer-panel');
             if (!panel) return;
+            const input = document.getElementById('refer-site-link');
+            if (input) input.value = SHARE_REFER_URL;
             if (isOpen) panel.classList.remove('hidden');
             else panel.classList.add('hidden');
         }
@@ -874,7 +938,7 @@
             const input = document.getElementById('refer-site-link');
             const value = input ? input.value : SHARE_REFER_URL;
             try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
+                if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
                     await navigator.clipboard.writeText(value);
                 } else if (input) {
                     input.select();
@@ -902,6 +966,7 @@
         function switchAuthTab(tab) {
             const sBtn = document.getElementById('tab-btn-signup'), lBtn = document.getElementById('tab-btn-login');
             const sForm = document.getElementById('auth-form-signup'), lForm = document.getElementById('auth-form-login');
+            if (!sBtn || !lBtn || !sForm || !lForm) return;
             if (tab === 'signup') {
                 sBtn.className = 'py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white';
                 lBtn.className = 'py-2.5 rounded-xl text-sm font-semibold text-slate-400';
@@ -927,132 +992,66 @@
             }
         }
 
-        // Image Upload Preview
         let pendingUploads = { profile: null, nidFront: null, nidBack: null };
-        function previewUploadImage(event, key) {
-            const file = event.target.files[0];
+
+        // ছবি কম্প্রেস করে ছোট Base64 বানানো (Firebase/localStorage দ্রুত ও নিরাপদ রাখতে)
+        function compressImageToDataUrl(file, maxDim = 900, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('File read failed'));
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onerror = () => resolve(ev.target.result);
+                    img.onload = () => {
+                        try {
+                            let w = img.width || maxDim;
+                            let h = img.height || maxDim;
+                            if (w > h && w > maxDim) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else if (h >= w && h > maxDim) {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            if (!ctx) return resolve(ev.target.result);
+                            ctx.drawImage(img, 0, 0, w, h);
+                            resolve(canvas.toDataURL('image/jpeg', quality));
+                        } catch (_) {
+                            resolve(ev.target.result);
+                        }
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function previewUploadImage(event, key) {
+            const file = event.target.files?.[0];
             const box = document.getElementById(`${key}-preview-box`);
             const img = document.getElementById(`${key}-preview-img`);
-            if (!file) { pendingUploads[key] = null; box.classList.add('hidden'); return; }
+            if (!file) { pendingUploads[key] = null; box?.classList.add('hidden'); return; }
             if (!file.type.startsWith('image/')) { showToast('শুধুমাত্র ছবির ফাইল (JPG/PNG) দিন।', 'error'); event.target.value = ''; return; }
-            if (file.size > 2 * 1024 * 1024) { showToast('ছবির সাইজ ২ MB-এর কম হতে হবে।', 'warning'); event.target.value = ''; return; }
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                pendingUploads[key] = e.target.result;
-                img.src = e.target.result;
-                box.classList.remove('hidden');
-            };
-            reader.readAsDataURL(file);
+            if (file.size > 6 * 1024 * 1024) { showToast('ছবির সাইজ ৬ MB-এর কম হতে হবে।', 'warning'); event.target.value = ''; return; }
+            try {
+                const compressed = await compressImageToDataUrl(file, key === 'profile' ? 600 : 900, 0.72);
+                pendingUploads[key] = compressed;
+                if (img) img.src = compressed;
+                box?.classList.remove('hidden');
+            } catch (err) {
+                console.warn('Image preview error:', err);
+                showToast('ছবি প্রসেস করতে সমস্যা হয়েছে।', 'error');
+            }
         }
 
-        // Customer Job Submit
-        function handleCustomerJobSubmit(e) {
-            e.preventDefault();
-            const jobs = getJobs();
-            const id = 'JOB-' + Math.floor(1000 + Math.random() * 9000);
-            jobs.unshift({
-                id,
-                customerName: document.getElementById('cust-name').value.trim(),
-                customerPhone: document.getElementById('cust-phone').value.trim(),
-                category: document.getElementById('cust-category').value,
-                address: document.getElementById('cust-address').value.trim(),
-                details: document.getElementById('cust-details').value.trim(),
-                status: 'pending',
-                assignedMistriId: null,
-                partsCost: 0,
-                laborCost: 0
-            });
-            saveJobs(jobs);
-            e.target.reset();
-            document.getElementById('confirm-ticket-id').textContent = id;
-            document.getElementById('job-confirmation-box').classList.remove('hidden');
-            showToast('কাজের আবেদন সফলভাবে জমা হয়েছে!', 'success');
-        }
-
-        // Mistri Auth (Phone + Password + Photo + NID Only)
-        function handleMistriSignup(e) {
-            e.preventDefault();
-            const mistris = getMistris();
-            const phone = document.getElementById('ms-phone').value.trim();
-            if (mistris.some(m => m.phone === phone)) return showToast('এই নম্বর দিয়ে ইতিমধ্যেই আবেদন করা হয়েছে!', 'error');
-            if (!pendingUploads.profile || !pendingUploads.nidFront || !pendingUploads.nidBack) {
-                return showToast('নিজের ছবি এবং NID কার্ডের উভয় পাশ আপলোড করা বাধ্যতামূলক!', 'warning');
-            }
-            const newMistri = {
-                id: 'M-' + Math.floor(100 + Math.random() * 900),
-                name: document.getElementById('ms-name').value.trim(),
-                phone,
-                address: document.getElementById('ms-address').value.trim(),
-                workType: document.getElementById('ms-worktype').value,
-                password: document.getElementById('ms-password').value,
-                profileImage: pendingUploads.profile,
-                nidFrontImage: pendingUploads.nidFront,
-                nidBackImage: pendingUploads.nidBack,
-                status: 'pending'
-            };
-            mistris.push(newMistri);
-            saveMistris(mistris);
-            e.target.reset();
-            pendingUploads = { profile: null, nidFront: null, nidBack: null };
-            ['profile', 'nidFront', 'nidBack'].forEach(k => document.getElementById(`${k}-preview-box`).classList.add('hidden'));
-            showToast('আবেদন জমা হয়েছে! Admin অনুমোদনের অপেক্ষায় আছে।', 'warning');
-            switchAuthTab('login');
-        }
-
-        function normalizeDigits(str) {
-            if (!str) return '';
-            const bn = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-            return String(str).trim().replace(/[০-৯]/g, d => bn.indexOf(d));
-        }
-
-        function normalizePhone(phone) {
-            return normalizeDigits(phone).replace(/[^0-9]/g, '').replace(/^88/, '');
-        }
-
-        function handleMistriLogin(e) {
-            e.preventDefault();
-            const rawPhone = document.getElementById('ml-phone').value;
-            const phone = normalizePhone(rawPhone);
-            const pass = normalizeDigits(document.getElementById('ml-password').value);
-            const fb = document.getElementById('login-feedback');
-
-            // আপনার নম্বর ও পাসওয়ার্ড মিললে সরাসরি Admin প্যানেলে নেবে
-            if (phone === normalizePhone(ADMIN_PHONE) && pass === ADMIN_PASSWORD) {
-                setAdminLoggedIn(true);
-                showToast('Admin হিসেবে সফলভাবে লগইন হয়েছে!', 'success');
-                navigateTo('admin-panel');
-                return;
-            }
-
-            const user = getMistris().find(m => normalizePhone(m.phone) === phone && normalizeDigits(m.password) === pass);
-            if (!user) {
-                if (fb) {
-                    fb.className = 'mb-4 p-3 rounded-xl text-sm bg-red-500/15 border border-red-500/40 text-red-200';
-                    fb.textContent = 'মোবাইল নম্বর বা পাসওয়ার্ড সঠিক নয়!';
-                    fb.classList.remove('hidden');
-                }
-                return;
-            }
-            if (user.status === 'pending') {
-                if (fb) {
-                    fb.className = 'mb-4 p-3 rounded-xl text-sm bg-amber-500/15 border border-amber-500/40 text-amber-200';
-                    fb.textContent = 'আপনার অ্যাকাউন্টটি এখনো Admin অনুমোদন করেননি।';
-                    fb.classList.remove('hidden');
-                }
-                return;
-            }
-            const until = user.suspendedUntil ? Number(user.suspendedUntil) : 0;
-            if (user.status === 'suspended' && (!until || until > Date.now())) {
-                if (fb) {
-                    fb.className = 'mb-4 p-3 rounded-xl text-sm bg-red-500/15 border border-red-500/40 text-red-200';
-                    fb.textContent = 'আপনার অ্যাকাউন্টটি সাময়িকভাবে সাসপেন্ড করা হয়েছে।';
-                    fb.classList.remove('hidden');
-                }
-                return;
-            }
-            setLoggedMistri(user);
-            showToast(`স্বাগতম, ${user.name}!`, 'success');
-            navigateTo('mistri-dashboard');
+        function logoutAdmin() {
+            setAdminLoggedIn(false);
+            showToast('Admin লগআউট সম্পন্ন হয়েছে।', 'info');
+            navigateTo('home');
         }
 
         function logoutMistri() {
@@ -1061,7 +1060,6 @@
             navigateTo('home');
         }
 
-        // Mistri Dashboard
         async function renderMistriDashboard() {
             await loadFromFirebase();
             const m = getLoggedMistri(); if (!m) return;
@@ -1094,7 +1092,8 @@
                     : Math.max(30, Number(j.siteCommission) || 30);
                 const total = partsVal + laborVal + commissionVal;
                 const cleanPhone = String(j.customerPhone || '').replace(/[^0-9]/g, '').replace(/^88/, '');
-                return `<div class="glass-card rounded-2xl p-5 border border-cyan-500/35">
+                const isCommissionLocked = j.commissionStatus === 'confirmed';
+                return `<div class="glass-card rounded-2xl p-5 border ${isCommissionLocked ? 'border-emerald-500/35' : 'border-cyan-500/35'}">
                     <div class="flex justify-between mb-2">
                         <span class="text-xs font-bold text-cyan-300">${j.id}</span>
                         <div class="flex items-center gap-1.5">
@@ -1103,9 +1102,14 @@
                                 <option value="in_progress" ${j.status==='in_progress'?'selected':''}>চলমান</option>
                                 <option value="completed" ${j.status==='completed'?'selected':''}>সম্পন্ন</option>
                             </select>
-                            <button type="button" onclick="cancelAcceptedJob('${j.id}')" class="px-2 py-1 rounded bg-red-500/20 hover:bg-red-500/35 border border-red-500/40 text-red-200 text-xs transition">
-                                বাতিল
-                            </button>
+                            ${!isCommissionLocked
+                                ? `<button type="button" onclick="cancelAcceptedJob('${j.id}')" class="px-2 py-1 rounded bg-red-500/20 hover:bg-red-500/35 border border-red-500/40 text-red-200 text-xs transition">
+                                    বাতিল
+                                   </button>`
+                                : `<span class="px-2 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
+                                    <i class="fa-solid fa-lock mr-1"></i>লকড
+                                   </span>`
+                            }
                         </div>
                     </div>
                     <h4 class="font-bold text-white">${j.category}</h4>
@@ -1124,7 +1128,7 @@
                             <input type="number" id="labor-${j.id}" min="0" value="${laborVal}" placeholder="মজুরি" class="w-full px-2 py-1 rounded bg-slate-900 text-xs text-white border border-blue-500/30">
                         </div>
                         <div>
-                            <label class="block text-[11px] text-amber-300 mb-0.5">সাইট কমিশন (ডিসকাউন্টে মিনিমাম ৳৩০)</label>
+                            <label class="block text-[11px] text-amber-300 mb-0.5">সাইট কমিশন (মিনিমাম ৳৩০)</label>
                             <input type="number" id="commission-${j.id}" min="30" step="1" value="${commissionVal}" placeholder="কমিশন (min 30)" class="w-full px-2 py-1 rounded bg-slate-900 text-xs text-amber-200 border border-amber-500/40">
                         </div>
                     </div>
@@ -1147,58 +1151,35 @@
                             </button>
                         </div>
                         <div class="text-[11px] text-slate-400">Send Money করুন <span class="text-cyan-300 font-mono">01772020168</span> নম্বরে (রেফারেন্সে টিকিট আইডি <span class="text-white font-semibold">${j.id}</span> দিন)।</div>
-                        ${j.commissionStatus === 'confirmed'
+                        ${isCommissionLocked
                             ? `<div class="mt-2 p-2 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-semibold flex items-center gap-1.5">
                                 <i class="fa-solid fa-circle-check"></i> ✅ কমিশন পরিশোধিত (Confirmed) — ${j.commissionMethod || ''} ${j.commissionTrxId ? `(TrxID: ${j.commissionTrxId})` : ''}
                                </div>`
                             : j.commissionStatus === 'submitted'
-                                ? `<div class="mt-2 p-2 rounded-lg bg-blue-500/20 border border-blue-400/40 text-blue-200 font-medium">
-                                    ⏳ যাচাইয়ের অপেক্ষায় (Pending Verification) — ${j.commissionMethod || ''} (TrxID: <span class="font-mono text-white">${j.commissionTrxId || ''}</span>)
-                                   </div>`
-                                : `<div class="mt-2 pt-2 border-t border-amber-500/25 space-y-2">
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                        <select id="comm-method-${j.id}" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-amber-500/35 text-xs text-white">
-                                            <option value="bKash">বিকাশ (bKash)</option>
-                                            <option value="Nagad">নগদ (Nagad)</option>
-                                            <option value="Rocket">রকেট (Rocket)</option>
-                                        </select>
-                                        <input type="text" id="comm-trx-${j.id}" placeholder="Transaction ID (TrxID) লিখুন" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-amber-500/35 text-xs text-white">
-                                    </div>
-                                    <button type="button" onclick="submitCommissionPayment('${j.id}')" class="w-full py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
-                                        <i class="fa-solid fa-paper-plane mr-1"></i> কমিশন জমা দিন (TrxID পাঠান)
+                                ? `<div class="mt-2 p-2 rounded-lg bg-blue-500/20 border border-blue-400/40 text-blue-200 font-medium space-y-2">
+                                    <div>⏳ যাচাইয়ের অপেক্ষায় (Pending Verification) — ${j.commissionMethod || ''} (TrxID: <span class="font-mono text-white">${j.commissionTrxId || ''}</span>)</div>
+                                    <button type="button" onclick="reopenCommissionForm('${j.id}')" class="px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-blue-400/40 text-cyan-200 text-[11px] font-semibold transition">
+                                        TrxID পরিবর্তন / আবার জমা দিন
                                     </button>
                                    </div>`
+                                : ''
                         }
+                        <div class="mt-2 pt-2 border-t border-amber-500/25 space-y-2">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <select id="comm-method-${j.id}" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-amber-500/35 text-xs text-white">
+                                    <option value="bKash" ${j.commissionMethod === 'bKash' ? 'selected' : ''}>বিকাশ (bKash)</option>
+                                    <option value="Nagad" ${j.commissionMethod === 'Nagad' ? 'selected' : ''}>নগদ (Nagad)</option>
+                                    <option value="Rocket" ${j.commissionMethod === 'Rocket' ? 'selected' : ''}>রকেট (Rocket)</option>
+                                </select>
+                                <input type="text" id="comm-trx-${j.id}" value="${j.commissionTrxId || ''}" placeholder="Transaction ID (TrxID) লিখুন" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-amber-500/35 text-xs text-white">
+                            </div>
+                            <button type="button" onclick="submitCommissionPayment('${j.id}')" class="w-full py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
+                                <i class="fa-solid fa-paper-plane mr-1"></i> ${isCommissionLocked ? 'নতুন কমিশন / TrxID জমা দিন' : 'কমিশন জমা দিন (TrxID পাঠান)'}
+                            </button>
+                        </div>
                     </div>
-                    ${j.rating ? `<div class="mt-2.5 p-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300 flex items-center justify-between">
-                        <span>গ্রাহকের রেটিং: ${renderStarsHtml(j.rating)}</span>
-                        <strong>${j.rating}/7</strong>
-                    </div>` : ''}
                 </div>`;
-            }).join('') : `<div class="glass-card rounded-2xl p-5 text-center text-slate-400 text-sm">এখনো কোনো কাজ গ্রহণ করেননি।</div>`;
-        }
-
-        function acceptJob(id) {
-            const m = getLoggedMistri(), jobs = getJobs(), j = jobs.find(x => x.id === id);
-            if (!m || !j) return;
-
-            // কঠোর কমিশন লক: আগের যেকোনো কাজের কমিশন Admin কনফার্ম না করা পর্যন্ত নতুন কাজ গ্রহণ বন্ধ
-            const unpaidJob = jobs.find(x =>
-                x.assignedMistriId === m.id &&
-                x.commissionStatus !== 'confirmed'
-            );
-            if (unpaidJob) {
-                return showToast(
-                    `আগের কাজ (${unpaidJob.id})-এর কমিশন এখনো Admin কনফার্ম করেননি! কমিশন কনফার্ম না হওয়া পর্যন্ত নতুন কাজ গ্রহণ করা যাবে না।`,
-                    'error'
-                );
-            }
-
-            j.status = 'accepted';
-            j.assignedMistriId = m.id;
-            saveJobs(jobs);
-            showToast('কাজ গ্রহণ সফল!', 'success');
-            renderMistriDashboard();
+            }).join('') : `<div class="glass-card rounded-2xl p-5 text-center text-slate-400 text-sm">আপনার কোনো গৃহীত কাজ নেই।</div>`;
         }
 
         function submitCommissionPayment(id) {
@@ -1220,279 +1201,388 @@
             showToast(`কাজ ${id}-এর কমিশন তথ্য (${method}: ${trxId}) জমা হয়েছে! Admin যাচাই করে কনফার্ম করবেন।`, 'success');
             renderMistriDashboard();
         }
-        function cancelAcceptedJob(id) {
+
+        function reopenCommissionForm(id) {
             const m = getLoggedMistri();
             if (!m) return;
             const jobs = getJobs();
             const j = jobs.find(x => x.id === id && x.assignedMistriId === m.id);
             if (!j) return;
-            const prevAssigned = j.assignedMistriId;
-            j.status = 'pending';
-            j.assignedMistriId = null;
-            j.cancelledBy = m.id;
-            j.cancelledAt = new Date().toISOString();
+            j.commissionStatus = 'unpaid';
             saveJobs(jobs);
-            showToast(`কাজ ${id} বাতিল করা হয়েছে এবং আবার নতুন কাজের তালিকায় পাঠানো হয়েছে।`, 'warning');
+            showToast(`কাজ ${id}-এর TrxID ফর্ম আবার চালু হয়েছে।`, 'info');
             renderMistriDashboard();
-            return prevAssigned;
         }
-        async function copyCommissionNumber(num) {
-            const text = String(num || '01772020168').trim();
-            let copied = false;
 
-            // 1. Modern Clipboard API (when allowed by browser/permission)
+        function copyCommissionNumber(num) {
             try {
-                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
-                    await navigator.clipboard.writeText(text);
-                    copied = true;
+                if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+                    navigator.clipboard.writeText(num);
+                } else {
+                    const tmp = document.createElement('input');
+                    tmp.value = num;
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    document.execCommand('copy');
+                    tmp.remove();
                 }
+                showToast(`কমিশন নম্বর ${num} কপি হয়েছে!`, 'success');
             } catch (_) {
-                copied = false;
-            }
-
-            // 2. Fallback: execCommand('copy') via temporary textarea (works in most WebViews/iFrames)
-            if (!copied) {
-                try {
-                    const ta = document.createElement('textarea');
-                    ta.value = text;
-                    ta.setAttribute('readonly', '');
-                    ta.style.position = 'fixed';
-                    ta.style.top = '0';
-                    ta.style.left = '0';
-                    ta.style.opacity = '0.01';
-                    ta.style.pointerEvents = 'none';
-                    document.body.appendChild(ta);
-
-                    ta.focus();
-                    ta.select();
-                    ta.setSelectionRange(0, ta.value.length);
-
-                    copied = document.execCommand('copy');
-                    document.body.removeChild(ta);
-                } catch (_) {
-                    copied = false;
-                }
-            }
-
-            if (copied) {
-                showToast(`কমিশন নম্বর ${text} কপি হয়েছে!`, 'success');
-            } else {
-                // 3. Final fallback: show an inline copy box inside the toast area so user can copy manually
-                const c = document.getElementById('toast-container');
-                if (c) {
-                    const box = document.createElement('div');
-                    box.className = 'pointer-events-auto p-3.5 rounded-xl border bg-amber-950/95 border-amber-400/60 text-amber-100 text-xs space-y-2 shadow-xl';
-                    box.innerHTML = `
-                        <div class="font-semibold flex items-center justify-between gap-2">
-                            <span>অটো কপি ব্লকড — নম্বরটি সিলেক্ট করে কপি করুন:</span>
-                            <button type="button" onclick="this.parentElement.parentElement.remove()" class="text-amber-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-                        </div>
-                        <input type="text" readonly value="${text}" onclick="this.select(); this.setSelectionRange(0, this.value.length);" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-amber-400/40 text-cyan-300 font-mono text-sm">
-                    `;
-                    c.appendChild(box);
-                    const inp = box.querySelector('input');
-                    if (inp) { inp.focus(); inp.select(); }
-                    setTimeout(() => box.remove(), 8000);
-                }
-                showToast(`নম্বর: ${text}`, 'warning');
+                showToast(`নম্বর: ${num}`, 'info');
             }
         }
-        function updateJobStatus(id, st) {
-            const jobs = getJobs(), j = jobs.find(x => x.id === id);
-            if (j) { j.status = st; saveJobs(jobs); showToast('স্ট্যাটাস আপডেট হয়েছে!', 'info'); }
-        }
-        function saveJobBill(id) {
-            const jobs = getJobs(), j = jobs.find(x => x.id === id);
-            if (!j) return;
-            const rawCommission = Number(document.getElementById(`commission-${id}`)?.value);
-            if (Number.isNaN(rawCommission) || rawCommission < 30) {
-                return showToast('ডিসকাউন্টের পরও সাইট কমিশন মিনিমাম ৩০ টাকা হতে হবে!', 'warning');
+
+        function acceptJob(id) {
+            const m = getLoggedMistri();
+            if (!m) return showToast('আগে মিস্ত্রি হিসেবে লগইন করুন!', 'warning');
+            const jobs = getJobs();
+            const unconfirmed = jobs.find(j => j.assignedMistriId === m.id && j.commissionStatus !== 'confirmed');
+            if (unconfirmed) {
+                return showToast(`আগের কাজ (${unconfirmed.id})-এর কমিশন Admin কনফার্ম না করা পর্যন্ত নতুন কাজ গ্রহণ করা যাবে না!`, 'error');
             }
-            j.partsCost = Math.max(0, Number(document.getElementById(`parts-${id}`)?.value) || 0);
-            j.laborCost = Math.max(0, Number(document.getElementById(`labor-${id}`)?.value) || 0);
-            j.siteCommission = rawCommission;
+            const job = jobs.find(j => j.id === id && j.status === 'pending');
+            if (!job) return showToast('কাজটি আর উপলব্ধ নেই।', 'warning');
+            job.status = 'accepted';
+            job.assignedMistriId = m.id;
+            if (job.siteCommission === undefined || job.siteCommission === null || job.siteCommission === '') {
+                job.siteCommission = 30;
+            }
             saveJobs(jobs);
-            showToast(`বিল ও ডিসকাউন্টেড সাইট কমিশন (৳ ${rawCommission}) সেভ হয়েছে!`, 'success');
+            showToast(`কাজ ${id} গ্রহণ করা হয়েছে!`, 'success');
             renderMistriDashboard();
         }
 
-        // Admin Panel
-        async function renderAdminPanel() {
-            await loadFromFirebase();
-            const mistris = getMistris(), jobs = getJobs();
-            const activeSuspendedCount = mistris.filter(m => m.status === 'suspended' && (!m.suspendedUntil || Number(m.suspendedUntil) > Date.now())).length;
-            document.getElementById('admin-stats').innerHTML = `
-                <div class="glass-card rounded-xl p-3 text-center"><div class="text-xl font-bold text-white">${mistris.length}</div><div class="text-xs text-slate-400">মোট মিস্ত্রি</div></div>
-                <div class="glass-card rounded-xl p-3 text-center border border-amber-500/30"><div class="text-xl font-bold text-amber-300">${mistris.filter(m=>m.status==='pending').length}</div><div class="text-xs text-slate-400">অপেক্ষমাণ</div></div>
-                <div class="glass-card rounded-xl p-3 text-center border border-emerald-500/30"><div class="text-xl font-bold text-emerald-300">${mistris.filter(m=>m.status==='approved').length}</div><div class="text-xs text-slate-400">অনুমোদিত (${activeSuspendedCount} সাসপেন্ড)</div></div>`;
+        function cancelAcceptedJob(id) {
+            const m = getLoggedMistri();
+            if (!m) return;
+            const jobs = getJobs();
+            const job = jobs.find(j => j.id === id && j.assignedMistriId === m.id);
+            if (!job) return;
+            if (job.commissionStatus === 'confirmed') {
+                return showToast('কমিশন কনফার্মড কাজ বাতিল করা যাবে না!', 'error');
+            }
+            job.status = 'pending';
+            job.assignedMistriId = null;
+            saveJobs(jobs);
+            showToast(`কাজ ${id} বাতিল করে আবার উন্মুক্ত করা হয়েছে।`, 'info');
+            renderMistriDashboard();
+        }
 
-            document.getElementById('admin-mistri-list').innerHTML = mistris.map(m => {
-                const ratedJobs = jobs.filter(j => j.assignedMistriId === m.id && j.rating);
-                const avgRating = ratedJobs.length
-                    ? (ratedJobs.reduce((sum, j) => sum + Number(j.rating), 0) / ratedJobs.length).toFixed(1)
-                    : null;
-                const dueJobs = jobs.filter(j =>
-                    j.assignedMistriId === m.id &&
-                    j.status === 'completed' &&
-                    j.commissionStatus !== 'confirmed'
-                );
-                const dueAmount = dueJobs.reduce((sum, j) => {
-                    const c = (j.siteCommission === undefined || j.siteCommission === null || j.siteCommission === '')
-                        ? 30
-                        : Math.max(30, Number(j.siteCommission) || 30);
-                    return sum + c;
-                }, 0);
-                const isSuspended = m.status === 'suspended' && (!m.suspendedUntil || Number(m.suspendedUntil) > Date.now());
-                return `
-                <div class="p-4 rounded-xl bg-slate-900/75 border ${dueAmount > 0 ? 'border-red-500/45' : 'border-blue-500/20'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <div class="font-bold text-white flex flex-wrap items-center gap-1.5">
-                            <span>${m.name}</span>
-                            <span class="text-xs text-cyan-300">(${m.workType})</span>
-                            ${avgRating ? `<span class="text-xs text-amber-300"><i class="fa-solid fa-star"></i> ${avgRating}/7</span>` : ''}
-                            ${dueAmount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-red-500/20 border border-red-500/40 text-red-300 text-[11px] font-bold">কমিশন বকেয়া: ৳ ${dueAmount}</span>` : ''}
-                        </div>
-                        <div class="text-xs text-slate-400">${m.phone} • ${m.address}</div>
-                        <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs">
-                            <span class="text-slate-400">পাসওয়ার্ড:</span>
-                            <code id="admin-pass-${m.id}" data-password="${m.password || ''}" data-visible="false" class="px-2 py-0.5 rounded bg-slate-950 border border-blue-500/25 text-amber-300 font-mono">••••••</code>
-                            <button type="button" onclick="toggleAdminMistriPassword('${m.id}')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] transition">
-                                <i class="fa-regular fa-eye mr-1"></i>দেখুন
-                            </button>
-                            <button type="button" onclick="resetAdminMistriPassword('${m.id}')" class="px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-200 text-[11px] transition">
-                                <i class="fa-solid fa-key mr-1"></i>রিসেট
-                            </button>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="toggleMistriNid('${m.id}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-500/30 text-cyan-300 text-xs font-semibold flex items-center gap-1.5 transition">
-                            <i class="fa-solid fa-eye"></i> ছবি ও NID দেখুন
-                        </button>
-                        ${m.status !== 'approved'
-                            ? `<button type="button" onclick="approveMistri('${m.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">অনুমোদন</button>`
-                            : `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold">অনুমোদিত</span>`
-                        }
-                        ${isSuspended
-                            ? `<button type="button" onclick="unsuspendMistri('${m.id}')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition">সাসপেন্ড বাতিল</button>`
-                            : `<div class="inline-flex items-center gap-1.5">
-                                <input type="number" id="suspend-days-${m.id}" min="1" max="365" value="7" title="কত দিন সাসপেন্ড" class="w-14 px-2 py-1.5 rounded-xl bg-slate-950 border border-amber-500/35 text-amber-200 text-xs text-center">
-                                <button type="button" onclick="suspendMistriForDays('${m.id}')" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-xs font-semibold transition"><i class="fa-solid fa-ban mr-1"></i>সাসপেন্ড</button>
-                               </div>`
-                        }
-                        <button type="button" onclick="deleteMistriPermanent('${m.id}')" class="px-3 py-1.5 rounded-xl bg-red-600/20 hover:bg-red-600/35 border border-red-500/40 text-red-200 text-xs font-semibold transition"><i class="fa-solid fa-trash mr-1"></i>ডিলিট</button>
-                    </div>
-                </div>`;
-            }).join('');
+        function updateJobStatus(id, newStatus) {
+            const m = getLoggedMistri();
+            if (!m) return;
+            const jobs = getJobs();
+            const job = jobs.find(j => j.id === id && j.assignedMistriId === m.id);
+            if (!job) return;
+            job.status = newStatus;
+            saveJobs(jobs);
+            showToast(`কাজ ${id}-এর স্ট্যাটাস আপডেট হয়েছে।`, 'success');
+            renderMistriDashboard();
+        }
 
-            const statusLabels = {
-                pending: { text: 'অপেক্ষমাণ', cls: 'bg-amber-500/20 text-amber-300' },
-                accepted: { text: 'গৃহীত', cls: 'bg-blue-500/20 text-blue-300' },
-                in_progress: { text: 'চলমান', cls: 'bg-cyan-500/20 text-cyan-300' },
-                completed: { text: 'সম্পন্ন', cls: 'bg-emerald-500/20 text-emerald-300' }
+        function saveJobBill(id) {
+            const m = getLoggedMistri();
+            if (!m) return;
+            const jobs = getJobs();
+            const job = jobs.find(j => j.id === id && j.assignedMistriId === m.id);
+            if (!job) return;
+            const parts = Math.max(0, Number(normalizeDigits(document.getElementById(`parts-${id}`)?.value || 0)) || 0);
+            const labor = Math.max(0, Number(normalizeDigits(document.getElementById(`labor-${id}`)?.value || 0)) || 0);
+            const rawComm = Number(normalizeDigits(document.getElementById(`commission-${id}`)?.value || 30)) || 30;
+            const commission = Math.max(30, rawComm);
+            job.partsCost = parts;
+            job.laborCost = labor;
+            job.siteCommission = commission;
+            saveJobs(jobs);
+            showToast(`কাজ ${id}-এর বিল ও কমিশন (৳${commission}) সেভ হয়েছে!`, 'success');
+            renderMistriDashboard();
+        }
+
+        async function handleCustomerJobSubmit(event) {
+            event.preventDefault();
+            const name = (document.getElementById('cust-name')?.value || '').trim();
+            const phone = (document.getElementById('cust-phone')?.value || '').trim();
+            const category = (document.getElementById('cust-category')?.value || '').trim();
+            const address = (document.getElementById('cust-address')?.value || '').trim();
+            const details = (document.getElementById('cust-details')?.value || '').trim();
+            if (!name || !phone || !category || !address || !details) {
+                return showToast('সবগুলো প্রয়োজনীয় তথ্য পূরণ করুন।', 'warning');
+            }
+            const jobId = 'JOB-' + Math.floor(1000 + Math.random() * 9000);
+            const newJob = {
+                id: jobId,
+                customerName: name,
+                customerPhone: phone,
+                category,
+                address,
+                details,
+                status: 'pending',
+                assignedMistriId: null,
+                partsCost: 0,
+                laborCost: 0,
+                siteCommission: 30,
+                commissionStatus: 'unpaid',
+                createdAt: new Date().toISOString()
+            };
+            const jobs = getJobs();
+            jobs.unshift(newJob);
+            saveJobs(jobs);
+            event.target.reset();
+            const box = document.getElementById('job-confirmation-box');
+            const idEl = document.getElementById('confirm-ticket-id');
+            if (idEl) idEl.textContent = jobId;
+            if (box) box.classList.remove('hidden');
+            showToast(`বুকিং সফল! টিকিট আইডি: ${jobId}`, 'success');
+        }
+
+        async function handleMistriSignup(event) {
+            event.preventDefault();
+            const name = (document.getElementById('ms-name')?.value || '').trim();
+            const phoneRaw = (document.getElementById('ms-phone')?.value || '').trim();
+            const phone = normalizePhone(phoneRaw);
+            const address = (document.getElementById('ms-address')?.value || '').trim();
+            const workType = (document.getElementById('ms-worktype')?.value || '').trim();
+            const password = (document.getElementById('ms-password')?.value || '').trim();
+            if (!name || !phone || !address || !workType || password.length < 4) {
+                return showToast('সব তথ্য সঠিকভাবে পূরণ করুন (পাসওয়ার্ড কমপক্ষে ৪ অক্ষর)।', 'warning');
+            }
+            if (!pendingUploads.profile || !pendingUploads.nidFront || !pendingUploads.nidBack) {
+                return showToast('নিজের ছবি ও NID কার্ডের সামনের/পিছনের উভয় ছবি আপলোড করুন।', 'warning');
+            }
+            const mistris = getMistris();
+            if (mistris.some(m => normalizePhone(m.phone) === phone)) {
+                return showToast('এই মোবাইল নম্বর দিয়ে আগেই রেজিস্ট্রেশন করা আছে।', 'error');
+            }
+            const newMistri = {
+                id: 'MST-' + Date.now(),
+                name,
+                phone: phoneRaw,
+                address,
+                workType,
+                password,
+                status: 'pending',
+                suspendedUntil: null,
+                profileImage: pendingUploads.profile,
+                nidFrontImage: pendingUploads.nidFront,
+                nidBackImage: pendingUploads.nidBack,
+                createdAt: new Date().toISOString()
+            };
+            mistris.unshift(newMistri);
+            saveMistris(mistris);
+            pendingUploads = { profile: null, nidFront: null, nidBack: null };
+            event.target.reset();
+            ['profile', 'nidFront', 'nidBack'].forEach(k => document.getElementById(`${k}-preview-box`)?.classList.add('hidden'));
+            showToast('রেজিস্ট্রেশন জমা হয়েছে! Admin অনুমোদনের পর লগইন করতে পারবেন।', 'success');
+            switchAuthTab('login');
+        }
+
+        async function handleMistriLogin(event) {
+            event.preventDefault();
+            const phoneInput = (document.getElementById('ml-phone')?.value || '').trim();
+            const passInput = (document.getElementById('ml-password')?.value || '').trim();
+            const normPhone = normalizePhone(phoneInput);
+            const feedback = document.getElementById('login-feedback');
+
+            const showLoginErr = (msg) => {
+                if (feedback) {
+                    feedback.className = 'mb-4 p-3 rounded-xl text-sm bg-red-500/15 border border-red-500/40 text-red-200';
+                    feedback.textContent = msg;
+                    feedback.classList.remove('hidden');
+                }
+                showToast(msg, 'error');
             };
 
-            const jobsStatsEl = document.getElementById('admin-jobs-stats');
-            if (jobsStatsEl) {
-                jobsStatsEl.innerHTML = `
-                    <div class="p-3 rounded-xl bg-slate-900/80 border border-blue-500/20 text-center"><div class="font-bold text-white">${jobs.length}</div><div class="text-[11px] text-slate-400">মোট কাজ</div></div>
-                    <div class="p-3 rounded-xl bg-slate-900/80 border border-amber-500/20 text-center"><div class="font-bold text-amber-300">${jobs.filter(j=>j.status==='pending').length}</div><div class="text-[11px] text-slate-400">অপেক্ষমাণ</div></div>
-                    <div class="p-3 rounded-xl bg-slate-900/80 border border-cyan-500/20 text-center"><div class="font-bold text-cyan-300">${jobs.filter(j=>j.status==='accepted' || j.status==='in_progress').length}</div><div class="text-[11px] text-slate-400">চলমান</div></div>
-                    <div class="p-3 rounded-xl bg-slate-900/80 border border-emerald-500/20 text-center"><div class="font-bold text-emerald-300">${jobs.filter(j=>j.status==='completed').length}</div><div class="text-[11px] text-slate-400">সম্পন্ন</div></div>`;
+            if (normPhone === ADMIN_LOGIN_PHONE && passInput === ADMIN_PASSCODE) {
+                setAdminLoggedIn(true);
+                showToast('Admin প্যানেলে স্বাগতম!', 'success');
+                navigateTo('admin-panel');
+                return;
+            }
+
+            await loadFromFirebase();
+            const mistris = getMistris();
+            const mistri = mistris.find(m => normalizePhone(m.phone) === normPhone && String(m.password) === passInput);
+            if (!mistri) {
+                return showLoginErr('মোবাইল নম্বর বা পাসওয়ার্ড সঠিক নয়।');
+            }
+            if (mistri.status === 'suspended' && (!mistri.suspendedUntil || Date.now() < mistri.suspendedUntil)) {
+                return showLoginErr('আপনার অ্যাকাউন্ট সাময়িকভাবে সাসপেন্ড করা হয়েছে।');
+            }
+            if (mistri.status !== 'approved') {
+                return showLoginErr('আপনার অ্যাকাউন্টটি এখনো Admin থেকে অনুমোদিত হয়নি।');
+            }
+            if (feedback) feedback.classList.add('hidden');
+            setLoggedMistri(mistri);
+            showToast(`স্বাগতম, ${mistri.name}!`, 'success');
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+            document.getElementById('view-mistri-dashboard')?.classList.add('active');
+            renderMistriDashboard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const email = (document.getElementById('admin-user')?.value || '').trim().toLowerCase();
+            const pass = (document.getElementById('admin-pass')?.value || '').trim();
+            const fb = document.getElementById('admin-login-feedback');
+            if (email === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASSCODE) {
+                if (fb) fb.classList.add('hidden');
+                setAdminLoggedIn(true);
+                showToast('Admin লগইন সফল!', 'success');
+                navigateTo('admin-panel');
+            } else {
+                if (fb) {
+                    fb.textContent = 'ভুল জিমেইল বা পাসওয়ার্ড!';
+                    fb.classList.remove('hidden');
+                }
+                showToast('ভুল জিমেইল বা পাসওয়ার্ড!', 'error');
+            }
+        }
+
+        async function renderAdminPanel() {
+            await loadFromFirebase();
+            const mistris = getMistris();
+            const jobs = getJobs();
+
+            const statsEl = document.getElementById('admin-stats');
+            if (statsEl) {
+                statsEl.innerHTML = `
+                    <div class="glass-card rounded-2xl p-4 text-center"><div class="text-2xl font-bold text-white">${mistris.length}</div><div class="text-xs text-slate-400">মোট মিস্ত্রি</div></div>
+                    <div class="glass-card rounded-2xl p-4 text-center"><div class="text-2xl font-bold text-amber-300">${mistris.filter(m=>m.status==='pending').length}</div><div class="text-xs text-slate-400">অপেক্ষমাণ</div></div>
+                    <div class="glass-card rounded-2xl p-4 text-center"><div class="text-2xl font-bold text-emerald-300">${mistris.filter(m=>m.status==='approved').length}</div><div class="text-xs text-slate-400">অনুমোদিত</div></div>`;
+            }
+
+            const mistriListEl = document.getElementById('admin-mistri-list');
+            if (mistriListEl) {
+                mistriListEl.innerHTML = mistris.length ? mistris.map(m => {
+              const isSuspended = m.status === 'suspended' && (!m.suspendedUntil || Date.now() < m.suspendedUntil);
+                    const dueJobs = jobs.filter(j => j.assignedMistriId === m.id && j.status === 'completed' && j.commissionStatus !== 'confirmed');
+                    const dueAmount = dueJobs.reduce((sum, j) => {
+                        const c = (j.siteCommission === undefined || j.siteCommission === null || j.siteCommission === '') ? 30 : Math.max(30, Number(j.siteCommission) || 30);
+                        return sum + c;
+                    }, 0);
+                    return `
+                    <div class="p-4 rounded-xl bg-slate-900/75 border border-blue-500/20 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <div class="font-bold text-white">${m.name} <span class="text-xs text-cyan-300">(${m.workType})</span></div>
+                                <div class="text-xs text-slate-400">মোবাইল: ${m.phone} • ঠিকানা: ${m.address || 'N/A'}</div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                ${dueAmount > 0 ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-500/20 border border-red-500/40 text-red-300">কমিশন বকেয়া: ৳ ${dueAmount}</span>` : ''}
+                                <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${m.status === 'approved' ? 'bg-emerald-500/20 text-emerald-300' : isSuspended ? 'bg-red-500/20 text-red-300' : 'bg-amber-500/20 text-amber-300'}">${m.status === 'approved' ? 'অনুমোদিত' : isSuspended ? 'সাসপেন্ড' : 'অপেক্ষমাণ'}</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <span class="text-slate-400">পাসওয়ার্ড: <strong id="admin-pass-${m.id}" data-password="${m.password || ''}" data-visible="false" class="font-mono text-cyan-200">••••••</strong></span>
+                            <button type="button" onclick="toggleAdminMistriPassword('${m.id}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">দেখুন</button>
+                            <button type="button" onclick="resetAdminMistriPassword('${m.id}')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 transition">রিসেট</button>
+                            <button type="button" onclick="toggleMistriNid('${m.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 transition"><i class="fa-solid fa-id-card mr-1"></i>ছবি ও NID</button>
+                            ${m.status !== 'approved' ? `<button type="button" onclick="approveMistri('${m.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">অনুমোদন</button>` : ''}
+                            ${!isSuspended
+                                ? `<button type="button" onclick="suspendMistri('${m.id}', 7)" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 transition">৭ দিন সাসপেন্ড</button>`
+                                : `<button type="button" onclick="approveMistri('${m.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 transition">আন-সাসপেন্ড</button>`
+                            }
+                            <button type="button" onclick="deleteMistri('${m.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-400/40 text-red-200 transition">ডিলিট</button>
+                        </div>
+                    </div>`;
+                }).join('') : `<div class="text-center text-slate-400 text-sm py-6">এখনো কোনো মিস্ত্রি রেজিস্ট্রেশন করেনি।</div>`;
+            }
+
+            const jobStatsEl = document.getElementById('admin-jobs-stats');
+            if (jobStatsEl) {
+                const pendingCount = jobs.filter(j => j.status === 'pending').length;
+                const activeCount = jobs.filter(j => j.status === 'accepted' || j.status === 'in_progress').length;
+                const doneCount = jobs.filter(j => j.status === 'completed').length;
+                const dueCommTotal = jobs
+                    .filter(j => j.commissionStatus !== 'confirmed')
+                    .reduce((sum, j) => sum + ((j.siteCommission === undefined || j.siteCommission === null || j.siteCommission === '') ? 30 : Math.max(30, Number(j.siteCommission) || 30)), 0);
+                jobStatsEl.innerHTML = `
+                    <div class="p-3 rounded-xl bg-slate-900/80 border border-amber-500/25 text-center"><div class="text-lg font-bold text-amber-300">${pendingCount}</div><div class="text-[11px] text-slate-400">অপেক্ষমাণ কাজ</div></div>
+                    <div class="p-3 rounded-xl bg-slate-900/80 border border-cyan-500/25 text-center"><div class="text-lg font-bold text-cyan-300">${activeCount}</div><div class="text-[11px] text-slate-400">চলমান কাজ</div></div>
+                    <div class="p-3 rounded-xl bg-slate-900/80 border border-emerald-500/25 text-center"><div class="text-lg font-bold text-emerald-300">${doneCount}</div><div class="text-[11px] text-slate-400">সম্পন্ন কাজ</div></div>
+                    <div class="p-3 rounded-xl bg-slate-900/80 border border-red-500/25 text-center"><div class="text-lg font-bold text-red-300">৳ ${dueCommTotal}</div><div class="text-[11px] text-slate-400">অকনফার্মড কমিশন</div></div>`;
             }
 
             const jobsListEl = document.getElementById('admin-jobs-list');
             if (jobsListEl) {
-                jobsListEl.innerHTML = jobs.length
-                    ? jobs.map(j => {
-                        const assigned = mistris.find(m => m.id === j.assignedMistriId);
-                        const st = statusLabels[j.status] || statusLabels.pending;
-                        const parts = Number(j.partsCost) || 0;
-                        const labor = Number(j.laborCost) || 0;
-                        const commission = (j.siteCommission === undefined || j.siteCommission === null || j.siteCommission === '')
-                            ? 30
-                            : Math.max(30, Number(j.siteCommission) || 30);
-                        const total = parts + labor + commission;
-                        return `
-                        <div class="p-4 rounded-xl bg-slate-900/75 border border-blue-500/20 space-y-2">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-xs font-bold text-cyan-300">${j.id} — ${j.category}</span>
-                                <div class="flex items-center gap-2">
-                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${st.cls}">${st.text}</span>
-                                    <select onchange="adminUpdateJobStatus('${j.id}', this.value)" class="text-xs rounded bg-slate-950 text-white px-2 py-1 border border-blue-500/30">
-                                        <option value="pending" ${j.status==='pending'?'selected':''}>অপেক্ষমাণ</option>
-                                        <option value="accepted" ${j.status==='accepted'?'selected':''}>গৃহীত</option>
-                                        <option value="in_progress" ${j.status==='in_progress'?'selected':''}>চলমান</option>
-                                        <option value="completed" ${j.status==='completed'?'selected':''}>সম্পন্ন</option>
-                                    </select>
-                                </div>
+                const statusLabel = { pending: 'অপেক্ষমাণ', accepted: 'গৃহীত', in_progress: 'চলমান', completed: 'সম্পন্ন' };
+                jobsListEl.innerHTML = jobs.length ? jobs.map(j => {
+                    const mistri = mistris.find(m => m.id === j.assignedMistriId);
+                    const commVal = (j.siteCommission === undefined || j.siteCommission === null || j.siteCommission === '') ? 30 : Math.max(30, Number(j.siteCommission) || 30);
+                    const totalBill = (Number(j.partsCost) || 0) + (Number(j.laborCost) || 0) + commVal;
+                    const isConfirmed = j.commissionStatus === 'confirmed';
+                    return `
+                    <div class="p-4 rounded-xl bg-slate-900/80 border ${isConfirmed ? 'border-emerald-500/30' : 'border-blue-500/25'} space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold text-cyan-300">${j.id}</span>
+                                <span class="text-sm font-bold text-white ml-2">${j.category}</span>
+                                <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] bg-blue-500/20 text-blue-200">${statusLabel[j.status] || j.status}</span>
                             </div>
-                            <div class="text-xs text-slate-300">গ্রাহক: ${j.customerName} (${j.customerPhone}) • ঠিকানা: ${j.address}</div>
-                            <div class="text-xs text-slate-400">মিস্ত্রি: ${assigned ? `${assigned.name} (${assigned.phone})` : 'এখনো অ্যাসাইন হয়নি'} • বিল: ৳ ${total} (মালামাল ৳${parts} + মজুরি ৳${labor} + কমিশন ৳${commission})</div>
-                            <div class="pt-2 border-t border-blue-500/15 flex flex-wrap items-center justify-between gap-2 text-xs">
-                                ${j.commissionStatus === 'confirmed'
-                                    ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-semibold">✅ কমিশন কনফার্মড ${j.commissionTrxId ? `(${j.commissionMethod || ''}: ${j.commissionTrxId})` : ''}</span>`
-                                    : j.commissionStatus === 'submitted'
-                                        ? `<span class="px-2.5 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 font-semibold">⏳ TrxID জমা হয়েছে: ${j.commissionMethod || ''} — <span class="font-mono text-white">${j.commissionTrxId || ''}</span></span>`
-                                        : `<span class="px-2.5 py-1 rounded-full ${j.status === 'completed' ? 'bg-red-500/20 border border-red-500/40 text-red-300 font-semibold' : 'bg-slate-800 text-slate-400'}">${j.status === 'completed' ? 'কমিশন বকেয়া (৳ ' + commission + ')' : 'কমিশন পরিশোধ হয়নি'}</span>`
-                                }
-                                ${j.commissionStatus !== 'confirmed'
-                                    ? `<div class="flex items-center gap-1.5">
-                                        <button type="button" onclick="adminConfirmCommission('${j.id}')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition">কমিশন কনফার্ম</button>
-                                        ${j.commissionStatus === 'submitted' ? `<button type="button" onclick="adminRejectCommission('${j.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/35 border border-red-500/40 text-red-200 font-semibold transition">বাতিল</button>` : ''}
-                                       </div>`
-                                    : ''
-                                }
-                            </div>
-                        </div>`;
-                    }).join('')
-                    : `<div class="p-5 rounded-xl bg-slate-900/60 text-center text-slate-400 text-sm">এখনো কোনো কাজের অর্ডার নেই।</div>`;
+                            <div class="text-xs text-slate-300">মোট বিল: <strong class="text-cyan-300">৳ ${totalBill}</strong> • কমিশন: <strong class="text-amber-300">৳ ${commVal}</strong></div>
+                        </div>
+                        <div class="text-xs text-slate-300">গ্রাহক: ${j.customerName} (${j.customerPhone}) • ঠিকানা: ${j.address} • মিস্ত্রি: <strong class="text-emerald-300">${mistri ? mistri.name : 'এখনো নেয়নি'}</strong></div>
+                        <div class="text-xs text-slate-400">${j.details}</div>
+                        ${j.commissionTrxId
+                            ? `<div class="p-2 rounded-lg ${isConfirmed ? 'bg-emerald-500/15 text-emerald-200' : 'bg-amber-500/15 text-amber-200'} text-xs font-medium">
+                                ${isConfirmed ? '✅ কমিশন কনফার্মড' : '⏳ TrxID জমা হয়েছে'}: <strong>${j.commissionMethod || 'bKash'}</strong> — <span class="font-mono">${j.commissionTrxId}</span>
+                               </div>`
+                            : ''
+                        }
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            ${!isConfirmed
+                                ? `<button type="button" onclick="confirmJobCommission('${j.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition"><i class="fa-solid fa-check mr-1"></i>কমিশন কনফার্ম</button>`
+                                : `<button type="button" onclick="unconfirmJobCommission('${j.id}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition">কনফার্ম বাতিল</button>`
+                            }
+                            <button type="button" onclick="deleteJob('${j.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-400/40 text-red-200 text-xs transition">অর্ডার ডিলিট</button>
+                        </div>
+                    </div>`;
+                }).join('') : `<div class="text-center text-slate-400 text-sm py-6">কোনো কাজের অর্ডার নেই।</div>`;
             }
         }
 
-        // Admin-Only NID Secure Viewer Modal Open Helper
-        function toggleMistriNid(id) {
-            const m = getMistris().find(x => x.id === id);
-            if (!m) return showToast('মিস্ত্রির তথ্য পাওয়া যায়নি!', 'error');
-            document.getElementById('nid-modal-name').textContent = `${m.name} (${m.phone})`;
-
-            const setImg = (src, imgId, emptyId) => {
-                const img = document.getElementById(imgId);
-                const empty = document.getElementById(emptyId);
-                if (src) {
-                    img.src = src;
-                    img.classList.remove('hidden');
-                    empty.classList.add('hidden');
-                } else {
-                    img.src = '';
-                    img.classList.add('hidden');
-                    empty.classList.remove('hidden');
-                }
-            };
-
-            setImg(m.profileImage, 'modal-profile-img', 'modal-profile-empty');
-            setImg(m.nidFrontImage || m.nidImage, 'modal-nid-front-img', 'modal-nid-front-empty');
-            setImg(m.nidBackImage, 'modal-nid-back-img', 'modal-nid-back-empty');
-
-            document.getElementById('nid-modal').classList.remove('hidden');
+        function approveMistri(id) {
+            const list = getMistris();
+            const m = list.find(x => x.id === id);
+            if (!m) return;
+            m.status = 'approved';
+            m.suspendedUntil = null;
+            saveMistris(list);
+            showToast(`${m.name} অনুমোদিত হয়েছেন!`, 'success');
+            renderAdminPanel();
         }
 
-        function closeNidModal() {
-            document.getElementById('nid-modal').classList.add('hidden');
-            document.getElementById('modal-profile-img').src = '';
-            document.getElementById('modal-nid-front-img').src = '';
-            document.getElementById('modal-nid-back-img').src = '';
+        function suspendMistri(id, days = 7) {
+            const list = getMistris();
+            const m = list.find(x => x.id === id);
+            if (!m) return;
+            m.status = 'suspended';
+            m.suspendedUntil = Date.now() + days * 24 * 60 * 60 * 1000;
+            saveMistris(list);
+            showToast(`${m.name} ${days} দিনের জন্য সাসপেন্ড করা হয়েছে।`, 'warning');
+            renderAdminPanel();
+        }
+
+        async function deleteMistri(id) {
+            const ok = await askConfirm('আপনি কি নিশ্চিতভাবে এই মিস্ত্রির অ্যাকাউন্ট ডিলিট করতে চান?');
+            if (!ok) return;
+            const list = getMistris().filter(x => x.id !== id);
+            saveMistris(list);
+            showToast('মিস্ত্রির অ্যাকাউন্ট মুছে ফেলা হয়েছে।', 'info');
+            renderAdminPanel();
         }
 
         function toggleAdminMistriPassword(id) {
             const el = document.getElementById(`admin-pass-${id}`);
             if (!el) return;
-            const isVisible = el.dataset.visible === 'true';
-            if (isVisible) {
+            const visible = el.getAttribute('data-visible') === 'true';
+            if (visible) {
                 el.textContent = '••••••';
-                el.dataset.visible = 'false';
+                el.setAttribute('data-visible', 'false');
             } else {
-                el.textContent = el.dataset.password || '(সেট নেই)';
-                el.dataset.visible = 'true';
+                el.textContent = el.getAttribute('data-password') || 'N/A';
+                el.setAttribute('data-visible', 'true');
             }
         }
 
@@ -1500,143 +1590,118 @@
             const list = getMistris();
             const m = list.find(x => x.id === id);
             if (!m) return;
-            const newPass = String(Math.floor(100000 + Math.random() * 900000));
+            const newPass = String(Math.floor(1000 + Math.random() * 9000));
             m.password = newPass;
             saveMistris(list);
-            renderAdminPanel();
-            const el = document.getElementById(`admin-pass-${id}`);
-            if (el) {
-                el.textContent = newPass;
-                el.dataset.visible = 'true';
-            }
             showToast(`${m.name}-এর নতুন পাসওয়ার্ড: ${newPass}`, 'success');
-        }
-
-        function approveMistri(id) {
-            const list = getMistris(), m = list.find(x => x.id === id);
-            if (m) { m.status = 'approved'; m.suspendedUntil = null; saveMistris(list); showToast('অনুমোদিত হয়েছে!', 'success'); renderAdminPanel(); }
-        }
-
-        function suspendMistriForDays(id) {
-            const list = getMistris();
-            const m = list.find(x => x.id === id);
-            if (!m) return;
-            const daysInput = document.getElementById(`suspend-days-${id}`)?.value || '7';
-            const days = Math.max(1, Number(normalizeDigits(daysInput)) || 7);
-            m.status = 'suspended';
-            m.suspendedUntil = Date.now() + (days * 24 * 60 * 60 * 1000);
-            saveMistris(list);
-            showToast(`${m.name}-কে ${days} দিনের জন্য সাসপেন্ড করা হয়েছে।`, 'warning');
             renderAdminPanel();
         }
 
-        function unsuspendMistri(id) {
-            const list = getMistris();
-            const m = list.find(x => x.id === id);
-            if (!m) return;
-            m.status = 'approved';
-            m.suspendedUntil = null;
-            saveMistris(list);
-            showToast(`${m.name}-এর সাসপেন্ড বাতিল করা হয়েছে।`, 'success');
-            renderAdminPanel();
-        }
-
-        let pendingDeleteMistriId = null;
-        function deleteMistriPermanent(id) {
+        function toggleMistriNid(id) {
             const m = getMistris().find(x => x.id === id);
-            if (!m) return;
-            if (pendingDeleteMistriId !== id) {
-                pendingDeleteMistriId = id;
-                showToast(`"${m.name}"-কে পার্মানেন্ট ডিলিট করতে ৩ সেকেন্ডের মধ্যে আবার ডিলিট চাপুন।`, 'error');
-                setTimeout(() => { if (pendingDeleteMistriId === id) pendingDeleteMistriId = null; }, 3500);
-                return;
-            }
-            pendingDeleteMistriId = null;
-            const updated = getMistris().filter(x => x.id !== id);
-            saveMistris(updated);
-            const logged = getLoggedMistri();
-            if (logged && logged.id === id) setLoggedMistri(null);
-            showToast(`${m.name}-এর অ্যাকাউন্ট পার্মানেন্ট ডিলিট করা হয়েছে।`, 'success');
-            renderAdminPanel();
-        }
-        function adminUpdateJobStatus(id, st) {
-            const list = getJobs(), j = list.find(x => x.id === id);
-            if (j) { j.status = st; saveJobs(list); showToast('স্ট্যাটাস আপডেট হয়েছে!', 'success'); renderAdminPanel(); }
+            const modal = document.getElementById('nid-modal');
+            if (!m || !modal) return;
+            document.getElementById('nid-modal-name').textContent = `${m.name} (${m.phone}) — ${m.workType}`;
+
+            const setImg = (imgId, emptyId, src) => {
+                const img = document.getElementById(imgId);
+                const empty = document.getElementById(emptyId);
+                if (src) {
+                    if (img) { img.src = src; img.classList.remove('hidden'); }
+                    empty?.classList.add('hidden');
+                } else {
+                    img?.classList.add('hidden');
+                    empty?.classList.remove('hidden');
+                }
+            };
+            setImg('modal-profile-img', 'modal-profile-empty', m.profileImage);
+            setImg('modal-nid-front-img', 'modal-nid-front-empty', m.nidFrontImage);
+            setImg('modal-nid-back-img', 'modal-nid-back-empty', m.nidBackImage);
+            modal.classList.remove('hidden');
         }
 
-        function adminConfirmCommission(id) {
-            const list = getJobs(), j = list.find(x => x.id === id);
+        function closeNidModal() {
+            document.getElementById('nid-modal')?.classList.add('hidden');
+        }
+
+        function confirmJobCommission(jobId) {
+            const jobs = getJobs();
+            const j = jobs.find(x => x.id === jobId);
             if (!j) return;
             j.commissionStatus = 'confirmed';
             j.commissionConfirmedAt = new Date().toISOString();
-            saveJobs(list);
-            showToast(`কাজ ${id}-এর কমিশন কনফার্ম করা হয়েছে!`, 'success');
+            saveJobs(jobs);
+            showToast(`কাজ ${jobId}-এর কমিশন কনফার্ম হয়েছে!`, 'success');
             renderAdminPanel();
         }
 
-        function adminRejectCommission(id) {
-            const list = getJobs(), j = list.find(x => x.id === id);
+        function unconfirmJobCommission(jobId) {
+            const jobs = getJobs();
+            const j = jobs.find(x => x.id === jobId);
             if (!j) return;
-            j.commissionStatus = 'unpaid';
-            j.commissionTrxId = '';
-            saveJobs(list);
-            showToast(`কাজ ${id}-এর ভুল TrxID বাতিল করা হয়েছে; মিস্ত্রিকে পুনরায় জমা দিতে হবে।`, 'warning');
+            j.commissionStatus = j.commissionTrxId ? 'submitted' : 'unpaid';
+            saveJobs(jobs);
+            showToast(`কাজ ${jobId}-এর কমিশন কনফার্মেশন বাতিল হয়েছে।`, 'info');
             renderAdminPanel();
         }
 
-        // --- 7-Star Rating System ---
+        async function deleteJob(jobId) {
+            const ok = await askConfirm(`আপনি কি নিশ্চিতভাবে অর্ডার ${jobId} ডিলিট করতে চান?`);
+            if (!ok) return;
+            const jobs = getJobs().filter(x => x.id !== jobId);
+            saveJobs(jobs);
+            showToast(`অর্ডার ${jobId} মুছে ফেলা হয়েছে।`, 'info');
+            renderAdminPanel();
+        }
+
         let selectedSevenStar = 0;
 
-        function renderStarsHtml(count) {
-            const n = Number(count) || 0;
-            let html = '';
-            for (let i = 1; i <= 7; i++) {
-                html += `<i class="fa-${i <= n ? 'solid' : 'regular'} fa-star ${i <= n ? 'text-amber-400' : 'text-slate-600'} text-xs mr-0.5"></i>`;
-            }
-            return html;
-        }
-
-        function setSevenStar(val) {
-            selectedSevenStar = val;
+        function setSevenStar(star) {
+            selectedSevenStar = star;
+            const labels = {
+                1: '১/৭ — খুব খারাপ',
+                2: '২/৭ — খারাপ',
+                3: '৩/৭ — মোটামুটি',
+                4: '৪/৭ — ভালো',
+                5: '৫/৭ — খুব ভালো',
+                6: '৬/৭ — চমৎকার',
+                7: '৭/৭ — অসাধারণ!'
+            };
             for (let i = 1; i <= 7; i++) {
                 const btn = document.getElementById(`star-btn-${i}`);
                 if (!btn) continue;
-                btn.className = `text-2xl sm:text-3xl transition transform hover:scale-110 ${i <= val ? 'text-amber-400' : 'text-slate-600'}`;
+                btn.className = `text-2xl sm:text-3xl transition transform hover:scale-110 ${i <= star ? 'text-amber-400' : 'text-slate-600'}`;
             }
             const lbl = document.getElementById('star-rating-label');
-            if (lbl) lbl.textContent = `${val} / 7 স্টার নির্বাচিত`;
+            if (lbl) lbl.textContent = labels[star] || `${star}/7 স্টার`;
         }
 
         async function lookupJobForRating() {
-            await loadFromFirebase();
-            const id = document.getElementById('rating-ticket-input').value.trim().toUpperCase();
+            const input = (document.getElementById('rating-ticket-input')?.value || '').trim().toUpperCase();
             const box = document.getElementById('rating-result-box');
-            if (!id) return showToast('দয়া করে টিকিট আইডি লিখুন!', 'warning');
-
-            const job = getJobs().find(j => j.id.toUpperCase() === id);
+            if (!input) return showToast('টিকিট আইডি লিখুন!', 'warning');
+            await loadFromFirebase();
+            const jobs = getJobs();
+            const mistris = getMistris();
+            const job = jobs.find(j => String(j.id || '').toUpperCase() === input);
+            if (!box) return;
             box.classList.remove('hidden');
-
             if (!job) {
-                box.innerHTML = `<div class="p-4 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-sm">এই টিকিট আইডি (${id}) দিয়ে কোনো কাজ পাওয়া যায়নি।</div>`;
+                box.innerHTML = `<div class="p-4 rounded-2xl bg-red-500/10 border border-red-500/40 text-red-200 text-sm">এই টিকিট আইডি (${input}) পাওয়া যায়নি।</div>`;
                 return;
             }
-
-            const mistri = getMistris().find(m => m.id === job.assignedMistriId);
-            const total = (Number(job.partsCost) || 0) + (Number(job.laborCost) || 0);
-            const statusMap = {
-                pending: 'অপেক্ষমাণ',
-                accepted: 'গৃহীত',
-                in_progress: 'চলমান',
-                completed: 'সম্পন্ন'
-            };
+            const mistri = mistris.find(m => m.id === job.assignedMistriId);
+            const commVal = (job.siteCommission === undefined || job.siteCommission === null || job.siteCommission === '') ? 30 : Math.max(30, Number(job.siteCommission) || 30);
+            const total = (Number(job.partsCost) || 0) + (Number(job.laborCost) || 0) + commVal;
+            const statusMap = { pending: 'অপেক্ষমাণ', accepted: 'গৃহীত', in_progress: 'চলমান', completed: 'সম্পন্ন' };
 
             if (job.rating) {
                 box.innerHTML = `
-                    <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 space-y-2">
+                    <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 space-y-1">
                         <div class="font-bold text-white">${job.id} — ${job.category}</div>
-                        <div class="text-xs text-slate-300">মিস্ত্রি: ${mistri ? mistri.name : 'অনির্ধারিত'} • মোট বিল: ৳ ${total} • স্ট্যাটাস: <strong class="text-emerald-300">${statusMap[job.status] || job.status}</strong></div>
-                        <div class="text-sm text-amber-300 pt-1">আপনার দেওয়া রেটিং: ${renderStarsHtml(job.rating)} <strong>(${job.rating}/7)</strong></div>
-                        ${job.ratingComment ? `<div class="text-xs text-slate-300">মন্তব্য: "${job.ratingComment}"</div>` : ''}
+                        <div class="text-xs text-slate-300">মিস্ত্রি: <strong class="text-cyan-300">${mistri ? mistri.name : 'অনির্ধারিত'}</strong> • মোট বিল: <strong>৳ ${total}</strong></div>
+                        <div class="text-sm text-amber-300 font-bold pt-1">আপনার রেটিং: ${job.rating}/7 ⭐</div>
+                        ${job.ratingComment ? `<div class="text-xs text-slate-200 italic">"${job.ratingComment}"</div>` : ''}
                     </div>`;
                 return;
             }
@@ -1690,15 +1755,13 @@
         async function initApp() {
             try {
                 updateHeaderAuthUI();
-                await loadFromFirebase();
-                updateHeaderAuthUI();
+                loadFromFirebase().then(() => updateHeaderAuthUI()).catch(() => {});
             } catch (err) {
                 console.warn('initApp fallback:', err);
             }
         }
         initApp();
 
-        // --- PWA Install / Add to Home Screen ---
         let deferredInstallPrompt = null;
 
         if ('serviceWorker' in navigator) {
