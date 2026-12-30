@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "my home service",
+  "short_name": "My Home",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071024",
+  "theme_color": "#060b14",
+  "icons": [
+    { "src": "./logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
