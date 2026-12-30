@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn" class="dark">
 <head>
@@ -8,27 +7,18 @@
     <link rel="apple-touch-icon" href="./logo.png?v=3">
     <link rel="manifest" href="./manifest.json?v=3">
     <meta name="theme-color" content="#060b14">
-    <meta name="description" content="বাসাবাড়ির সকল ধরনের টেকনিশিয়ান ও মিস্ত্রি সার্ভিসের দ্রুত সমাধান - my home service">
+    <meta name="description" content="বাসাবাড়ির সকল ধরনের টেকনিশিয়ান ও মিস্ত্রি সার্ভিসের দ্রুত সমাধান - my home service">
     <title>my home service | সকল হোম সার্ভিস</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Hind Siliguri & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
         tailwind.config = {
             darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
-                    }
-                }
-            }
-        }
+            theme: { extend: { fontFamily: { sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'] } } }
+        };
     </script>
     <style>
         body {
@@ -46,40 +36,28 @@
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(103, 232, 249, 0.36);
-            box-shadow:
-                0 12px 34px -10px rgba(0, 0, 0, 0.45),
-                0 0 18px -4px rgba(34, 211, 238, 0.22),
-                inset 0 0 12px rgba(255, 255, 255, 0.04);
+            box-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.45), 0 0 18px -4px rgba(34, 211, 238, 0.22), inset 0 0 12px rgba(255, 255, 255, 0.04);
             transition: all 0.28s ease;
         }
         .glass-card:hover {
             border-color: rgba(232, 121, 249, 0.72);
-            box-shadow:
-                0 16px 40px -10px rgba(34, 211, 238, 0.32),
-                0 0 26px -2px rgba(232, 121, 249, 0.34),
-                inset 0 0 14px rgba(103, 232, 249, 0.08);
+            box-shadow: 0 16px 40px -10px rgba(34, 211, 238, 0.32), 0 0 26px -2px rgba(232, 121, 249, 0.34), inset 0 0 14px rgba(103, 232, 249, 0.08);
         }
         .hero-glow {
-            box-shadow:
-                0 0 85px -16px rgba(34, 211, 238, 0.45),
-                0 0 55px -18px rgba(232, 121, 249, 0.35),
-                inset 0 0 24px rgba(52, 211, 153, 0.08);
+            box-shadow: 0 0 85px -16px rgba(34, 211, 238, 0.45), 0 0 55px -18px rgba(232, 121, 249, 0.35), inset 0 0 24px rgba(52, 211, 153, 0.08);
         }
         .btn-primary {
             background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 48%, #d946ef 100%);
             background-size: 170% 170%;
-            box-shadow:
-                0 8px 26px -4px rgba(34, 211, 238, 0.55),
-                0 0 18px -2px rgba(217, 70, 239, 0.42);
+            box-shadow: 0 8px 26px -4px rgba(34, 211, 238, 0.55), 0 0 18px -2px rgba(217, 70, 239, 0.42);
             transition: all 0.28s ease;
         }
         .btn-primary:hover {
             background-position: right center;
-            box-shadow:
-                0 12px 32px -2px rgba(217, 70, 239, 0.65),
-                0 0 26px rgba(34, 211, 238, 0.45);
+            box-shadow: 0 12px 32px -2px rgba(217, 70, 239, 0.65), 0 0 26px rgba(34, 211, 238, 0.45);
             transform: translateY(-2px);
         }
+        .btn-primary:disabled { opacity: 0.6; cursor: wait; }
         .neon-option {
             border: 1px solid rgba(103, 232, 249, 0.32);
             box-shadow: 0 0 14px -4px rgba(34, 211, 238, 0.28), inset 0 0 10px rgba(255, 255, 255, 0.03);
@@ -99,13 +77,8 @@
             border: 1px solid rgba(165, 243, 252, 0.45);
             box-shadow: 0 0 14px rgba(34, 211, 238, 0.32);
         }
-        .view-section {
-            display: none;
-            animation: fadeIn 0.3s ease-out;
-        }
-        .view-section.active {
-            display: block;
-        }
+        .view-section { display: none; animation: fadeIn 0.3s ease-out; }
+        .view-section.active { display: block; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
@@ -118,10 +91,8 @@
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased selection:bg-blue-600 selection:text-white">
 
-    <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-20 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 max-w-sm w-auto sm:w-full pointer-events-none"></div>
 
-    <!-- Custom Confirmation Modal (replaces browser confirm()) -->
     <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="glass-card max-w-sm w-full rounded-2xl p-6 border border-amber-500/40 space-y-4">
             <h4 class="text-lg font-bold text-white flex items-center gap-2">
@@ -130,12 +101,11 @@
             <p id="confirm-modal-text" class="text-sm text-slate-300 leading-relaxed"></p>
             <div class="flex items-center justify-end gap-2.5 pt-2">
                 <button type="button" onclick="closeConfirmModal(false)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition">বাতিল</button>
-                <button type="button" id="confirm-modal-ok" onclick="closeConfirmModal(true)" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition">নিশ্চিত</button>
+                <button type="button" onclick="closeConfirmModal(true)" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition">নিশ্চিত</button>
             </div>
         </div>
     </div>
 
-    <!-- Header -->
     <header class="sticky top-0 z-40 glass-card border-b border-blue-500/20 rounded-none">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-20">
@@ -150,83 +120,73 @@
                     </div>
                     <div>
                         <h1 class="text-lg md:text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-200 to-blue-300 leading-tight tracking-wide">my home service</h1>
-                        <p class="text-[11px] md:text-xs text-cyan-300 font-medium flex items-center gap-1">
-                            🏠 অল-ইন-ওয়ান হোম সার্ভিস ✨
-                        </p>
+                        <p class="text-[11px] md:text-xs text-cyan-300 font-medium">অল-ইন-ওয়ান হোম সার্ভিস</p>
                     </div>
                 </button>
 
-                <!-- Desktop Nav -->
                 <nav class="hidden lg:flex items-center gap-1.5">
-                    <button type="button" onclick="navigateTo('home')" class="neon-option px-3 py-2 rounded-xl text-sm font-medium text-cyan-100 hover:text-white hover:bg-cyan-500/15 transition">🏠 হোম</button>
-                    <button type="button" onclick="scrollToSection('services-section')" class="neon-option px-3 py-2 rounded-xl text-sm font-medium text-sky-100 hover:text-white hover:bg-sky-500/15 transition">🛠️ মূল সেবা</button>
-                    <button type="button" onclick="scrollToSection('booking-section')" class="neon-option px-3 py-2 rounded-xl text-sm font-medium text-fuchsia-100 hover:text-white hover:bg-fuchsia-500/15 transition">📋 সমস্যা জানান</button>
+                    <button type="button" onclick="navigateTo('home')" class="neon-option px-3 py-2 rounded-xl text-sm font-medium text-cyan-100 hover:text-white hover:bg-cyan-500/15 transition">⌂ হোম</button>
+                    <button type="button" onclick="scrollToSection('services-section')" class="neon-option px-3 py-2 rounded-xl text-sm font-medium text-sky-100 hover:text-white hover:bg-sky-500/15 transition">⚒ মূল সেবা</button>
+                    <button type="button" onclick="scrollToSection('booking-section')" class="neon-option px-3 py-2 rounded-xl text-sm font-medium text-fuchsia-100 hover:text-white hover:bg-fuchsia-500/15 transition">✎ সমস্যা জানান</button>
                     <button type="button" onclick="scrollToSection('rating-section')" class="neon-option px-3 py-2 rounded-xl text-sm font-medium text-amber-200 border-amber-300/45 hover:text-white hover:bg-amber-400/15 transition">⭐ ৭-স্টার রেটিং</button>
-                    <button type="button" onclick="navigateTo('mistri-signup')" class="neon-option px-3 py-2 rounded-xl text-sm font-medium text-emerald-200 border-emerald-300/45 hover:text-white hover:bg-emerald-400/15 transition">👷 মিস্ত্রি হিসেবে যোগ দিন</button>
-                    <button type="button" onclick="scrollToSection('contact-section')" class="neon-option px-3 py-2 rounded-xl text-sm font-medium text-purple-100 hover:text-white hover:bg-purple-500/15 transition">🎧 হেল্প</button>
+                    <button type="button" onclick="navigateTo('mistri-signup')" class="neon-option px-3 py-2 rounded-xl text-sm font-medium text-emerald-200 border-emerald-300/45 hover:text-white hover:bg-emerald-400/15 transition">⚒ মিস্ত্রি হিসেবে যোগ দিন</button>
+                    <button type="button" onclick="scrollToSection('contact-section')" class="neon-option px-3 py-2 rounded-xl text-sm font-medium text-purple-100 hover:text-white hover:bg-purple-500/15 transition">☎ হেল্প</button>
                 </nav>
 
-                <!-- Desktop Auth -->
                 <div class="hidden lg:flex items-center gap-2.5" id="header-auth-desktop"></div>
 
-                <!-- Mobile Hamburger -->
-                <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-200 hover:text-white focus:outline-none">
+                <button type="button" onclick="toggleMobileMenu()" aria-label="মেনু" class="lg:hidden p-2.5 rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-200 hover:text-white focus:outline-none">
                     <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden lg:hidden border-t border-cyan-400/35 bg-[#09142b]/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-2.5">
             <button type="button" onclick="navigateTo('home'); toggleMobileMenu();" class="neon-option w-full text-left px-4 py-3 rounded-xl text-cyan-100 bg-cyan-500/10 hover:bg-cyan-500/20 font-medium flex items-center gap-3">
-                <span class="emoji-badge text-lg w-8 h-8">🏠</span> হোম
+                <span class="emoji-badge text-lg w-8 h-8">⌂</span> হোম
             </button>
             <button type="button" onclick="scrollToSection('services-section'); toggleMobileMenu();" class="neon-option w-full text-left px-4 py-3 rounded-xl text-sky-100 bg-sky-500/10 hover:bg-sky-500/20 font-medium flex items-center gap-3">
-                <span class="emoji-badge text-lg w-8 h-8">🛠️</span> মূল সেবা
+                <span class="emoji-badge text-lg w-8 h-8">⚒</span> মূল সেবা
             </button>
             <button type="button" onclick="scrollToSection('booking-section'); toggleMobileMenu();" class="neon-option w-full text-left px-4 py-3 rounded-xl text-fuchsia-100 bg-fuchsia-500/10 hover:bg-fuchsia-500/20 font-medium flex items-center gap-3">
-                <span class="emoji-badge text-lg w-8 h-8">📋</span> সমস্যা জানান
+                <span class="emoji-badge text-lg w-8 h-8">✎</span> সমস্যা জানান
             </button>
             <button type="button" onclick="scrollToSection('rating-section'); toggleMobileMenu();" class="neon-option w-full text-left px-4 py-3 rounded-xl text-amber-200 bg-amber-400/15 border-amber-300/50 font-semibold flex items-center gap-3">
                 <span class="emoji-badge text-lg w-8 h-8">⭐</span> ৭-স্টার রেটিং দিন
             </button>
             <button type="button" onclick="navigateTo('mistri-signup'); toggleMobileMenu();" class="neon-option w-full text-left px-4 py-3 rounded-xl text-cyan-200 bg-cyan-400/15 border-cyan-300/50 font-semibold flex items-center gap-3">
-                <span class="emoji-badge text-lg w-8 h-8">👷</span> মিস্ত্রি/টেকনিশিয়ান হিসেবে যোগ দিন
+                <span class="emoji-badge text-lg w-8 h-8">⚒</span> মিস্ত্রি/টেকনিশিয়ান হিসেবে যোগ দিন
             </button>
             <button type="button" onclick="scrollToSection('contact-section'); toggleMobileMenu();" class="neon-option w-full text-left px-4 py-3 rounded-xl text-purple-100 bg-purple-500/10 hover:bg-purple-500/20 font-medium flex items-center gap-3">
-                <span class="emoji-badge text-lg w-8 h-8">🎧</span> হেল্প ও শেয়ার
+                <span class="emoji-badge text-lg w-8 h-8">☎</span> হেল্প ও শেয়ার
             </button>
             <button type="button" onclick="installWebApp(); toggleMobileMenu();" class="neon-option w-full text-left px-4 py-3 rounded-xl text-emerald-200 bg-emerald-400/15 border-emerald-300/55 font-semibold flex items-center gap-3">
-                <span class="emoji-badge text-lg w-8 h-8">📲</span> অ্যাপ ডাউনলোড করুন
+                <span class="emoji-badge text-lg w-8 h-8">⇩</span> অ্যাপ ডাউনলোড করুন
             </button>
             <div class="pt-2 border-t border-cyan-400/30 hidden" id="header-auth-mobile"></div>
         </div>
     </header>
 
-    <!-- Main Content -->
     <main class="flex-1">
-        <!-- ==================== VIEW 1: HOME ==================== -->
+        <!-- হোম -->
         <section id="view-home" class="view-section active">
-            <!-- Hero Section -->
             <div class="py-8 md:py-14 px-4 sm:px-6 lg:px-8">
                 <div class="max-w-7xl mx-auto">
                     <div class="glass-card hero-glow rounded-3xl p-6 sm:p-10 md:p-14 border border-cyan-300/45 relative overflow-hidden">
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
                             <div class="lg:col-span-7">
                                 <span class="neon-option inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-400/20 via-sky-400/20 to-fuchsia-400/25 border-cyan-300/55 text-cyan-100 mb-6">
-                                    🛡️ বিশ্বস্ত অল-ইন-ওয়ান হোম সার্ভিস ✨🌟
+                                    <i class="fa-solid fa-shield-halved"></i> বিশ্বস্ত অল-ইন-ওয়ান হোম সার্ভিস
                                 </span>
                                 <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-snug mb-5">
-                                    🏡 বাসাবাড়ির সকল ধরনের টেকনিশিয়ান ও মিস্ত্রি সার্ভিসের <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-sky-300 to-fuchsia-300">দ্রুত সমাধান ⚡✨</span>
+                                    বাসাবাড়ির সকল ধরনের টেকনিশিয়ান ও মিস্ত্রি সার্ভিসের <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-sky-300 to-fuchsia-300">দ্রুত সমাধান</span>
                                 </h2>
                                 <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
-                                    ⚡ ইলেকট্রিক্যাল, ❄️ এসি, 💡 ফ্যান-লাইট, 🔌 ওয়্যারিং, ⚙️ মোটর, 🧱 রাজমিস্ত্রি, 🪚 কাঠমিস্ত্রি, 📡 ইন্টারনেট ও ডিশ লাইন, 📺 টিভি মেকানিক বা 🔥 ওয়েল্ডিং—যেকোনো কাজের জন্য এখন ঘরে বসেই দক্ষ মিস্ত্রি ডাকুন।
+                                    ইলেকট্রিক্যাল, এসি, ফ্যান-লাইট, ওয়্যারিং, মোটর, রাজমিস্ত্রি, কাঠমিস্ত্রি, ইন্টারনেট ও ডিশ লাইন, টিভি মেকানিক বা ওয়েল্ডিং—যেকোনো কাজের জন্য এখন ঘরে বসেই দক্ষ মিস্ত্রি ডাকুন।
                                 </p>
-                                <div class="flex flex-wrap items-center gap-3.5">
-                                    <button type="button" onclick="scrollToSection('booking-section')" class="btn-primary px-6 py-3.5 rounded-xl font-semibold text-white flex items-center gap-2 text-sm sm:text-base">
-                                        🚀 সমস্যা জানান / বুকিং করুন ✨
-                                    </button>
-                                </div>
+                                <button type="button" onclick="scrollToSection('booking-section')" class="btn-primary px-6 py-3.5 rounded-xl font-semibold text-white text-sm sm:text-base">
+                                    সমস্যা জানান / বুকিং করুন
+                                </button>
                             </div>
                             <div class="lg:col-span-5 hidden lg:flex justify-center">
                                 <div class="glass-card rounded-3xl p-6 border border-cyan-400/35 text-center max-w-sm w-full">
@@ -245,29 +205,25 @@
                 </div>
             </div>
 
-            <!-- Mistri Corner -->
             <div class="px-4 sm:px-6 lg:px-8 pb-10">
                 <div class="max-w-7xl mx-auto">
-                    <div class="glass-card rounded-2xl p-6 sm:p-8 border border-cyan-500/30 bg-gradient-to-r from-[#0b1529] to-[#0a1a33] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                    <div class="glass-card rounded-2xl p-6 sm:p-8 border border-cyan-500/30 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
                         <div class="max-w-2xl">
                             <div class="flex items-center gap-2 text-cyan-400 text-sm font-semibold mb-2">
                                 <i class="fa-solid fa-toolbox"></i> মিস্ত্রি / সেবাদাতা কর্নার
                             </div>
-                            <h3 class="text-2xl sm:text-3xl font-bold text-white mb-2">আপনি কি একজন দক্ষ মিস্ত্রি বা টেকনিশিয়ান?</h3>
+                            <h3 class="text-2xl sm:text-3xl font-bold text-white mb-2">আপনি কি একজন দক্ষ মিস্ত্রি বা টেকনিশিয়ান?</h3>
                             <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                                <strong class="text-white">my home service</strong>-এ যোগ দিয়ে গ্রাহকদের কাজ গ্রহণ করুন। নিরাপত্তার স্বার্থে মোবাইল নম্বর, নিজের ছবি ও NID যাচাইয়ের মাধ্যমে রেজিস্ট্রেশন ও লগইন বাধ্যতামূলক।
+                                <strong class="text-white">my home service</strong>-এ যোগ দিয়ে গ্রাহকদের কাজ গ্রহণ করুন। নিরাপত্তার স্বার্থে মোবাইল নম্বর, নিজের ছবি ও NID যাচাইয়ের মাধ্যমে রেজিস্ট্রেশন ও লগইন বাধ্যতামূলক।
                             </p>
                         </div>
-                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full lg:w-auto">
-                            <button type="button" onclick="navigateTo('mistri-signup')" class="flex-1 sm:flex-none px-6 py-3.5 rounded-xl font-semibold text-white bg-cyan-600 hover:bg-cyan-500 transition shadow-lg shadow-cyan-600/25 flex items-center justify-center gap-2 whitespace-nowrap">
-                                <i class="fa-solid fa-user-plus"></i> রেজিস্ট্রেশন ও লগইন
-                            </button>
-                        </div>
+                        <button type="button" onclick="navigateTo('mistri-signup')" class="w-full lg:w-auto px-6 py-3.5 rounded-xl font-semibold text-white bg-cyan-600 hover:bg-cyan-500 transition shadow-lg shadow-cyan-600/25 flex items-center justify-center gap-2 whitespace-nowrap">
+                            <i class="fa-solid fa-user-plus"></i> রেজিস্ট্রেশন ও লগইন
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Services Section -->
             <div id="services-section" class="py-10 md:py-14 px-4 sm:px-6 lg:px-8">
                 <div class="max-w-7xl mx-auto">
                     <div class="text-center max-w-2xl mx-auto mb-10">
@@ -275,26 +231,25 @@
                         <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2">মূল সেবা সমূহ</h3>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                        <div class="glass-card rounded-2xl p-6 transition hover:-translate-y-1">
-                            <div class="emoji-badge w-12 h-12 text-2xl mb-4">📩</div>
+                        <div class="glass-card rounded-2xl p-6 hover:-translate-y-1">
+                            <div class="emoji-badge w-12 h-12 text-2xl mb-4">✉</div>
                             <h4 class="text-lg font-bold text-white mb-2">১. বাসার যেকোনো সমস্যার তথ্য পাঠানো</h4>
-                            <p class="text-slate-300 text-sm leading-relaxed">⚡ ইলেকট্রিক্যাল, ❄️ এসি, 🧱 রাজমিস্ত্রি, 🪚 কাঠমিস্ত্রি, 📡 ডিশ/ইন্টারনেট বা 🔥 ওয়েল্ডিং—যেকোনো সমস্যার বিবরণ দিয়ে অনলাইনে রিকোয়েস্ট পাঠান।</p>
+                            <p class="text-slate-300 text-sm leading-relaxed">ইলেকট্রিক্যাল, এসি, রাজমিস্ত্রি, কাঠমিস্ত্রি, ডিশ/ইন্টারনেট বা ওয়েল্ডিং—যেকোনো সমস্যার বিবরণ দিয়ে অনলাইনে রিকোয়েস্ট পাঠান।</p>
                         </div>
-                        <div class="glass-card rounded-2xl p-6 transition hover:-translate-y-1">
-                            <div class="emoji-badge w-12 h-12 text-2xl mb-4">👷</div>
+                        <div class="glass-card rounded-2xl p-6 hover:-translate-y-1">
+                            <div class="emoji-badge w-12 h-12 text-2xl mb-4">⚒</div>
                             <h4 class="text-lg font-bold text-white mb-2">২. উপযুক্ত মিস্ত্রি/সেবাদাতা নির্বাচন</h4>
-                            <p class="text-slate-300 text-sm leading-relaxed">সমস্যার ধরন অনুযায়ী আমাদের অনুমোদিত দক্ষ মিস্ত্রি বা টেকনিশিয়ান কাজটি গ্রহণ করেন।</p>
+                            <p class="text-slate-300 text-sm leading-relaxed">সমস্যার ধরন অনুযায়ী আমাদের অনুমোদিত দক্ষ মিস্ত্রি বা টেকনিশিয়ান কাজটি গ্রহণ করেন।</p>
                         </div>
-                        <div class="glass-card rounded-2xl p-6 transition hover:-translate-y-1">
-                            <div class="emoji-badge w-12 h-12 text-2xl mb-4">🧮</div>
+                        <div class="glass-card rounded-2xl p-6 hover:-translate-y-1">
+                            <div class="emoji-badge w-12 h-12 text-2xl mb-4">∑</div>
                             <h4 class="text-lg font-bold text-white mb-2">৩. কাজের বিল ও মজুরি হিসাব</h4>
-                            <p class="text-slate-300 text-sm leading-relaxed">ব্যবহৃত মালামালের দাম ও মিস্ত্রির মজুরি আলাদাভাবে হিসাব করে স্বচ্ছ ও নির্ভুল মোট বিল তৈরি করা হয়। <strong class="text-amber-300">সমস্ত কাজের বিল টেকনিশিয়ান বা মিস্ত্রিকে পরিশোধ করতে হবে।</strong></p>
+                            <p class="text-slate-300 text-sm leading-relaxed">ব্যবহৃত মালামালের দাম ও মিস্ত্রির মজুরি আলাদাভাবে হিসাব করে স্বচ্ছ ও নির্ভুল মোট বিল তৈরি করা হয়। <strong class="text-amber-300">সমস্ত কাজের বিল টেকনিশিয়ান বা মিস্ত্রিকে পরিশোধ করতে হবে।</strong></p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Booking Form -->
             <div id="booking-section" class="py-12 md:py-16 px-4 sm:px-6 lg:px-8">
                 <div class="max-w-4xl mx-auto">
                     <div class="glass-card rounded-3xl p-6 sm:p-10 border border-blue-500/30">
@@ -303,67 +258,30 @@
                             <h3 class="text-2xl sm:text-3xl font-bold text-white">বাসার যেকোনো কাজের সমস্যা জানান</h3>
                         </div>
 
-                        <form id="customer-job-form" onsubmit="handleCustomerJobSubmit(event)" class="space-y-5">
+                        <form onsubmit="handleCustomerJobSubmit(event)" class="space-y-5">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                 <div>
                                     <label class="block text-sm font-medium text-slate-300 mb-1.5">গ্রাহকের নাম *</label>
-                                    <input type="text" id="cust-name" required placeholder="যেমন: মোঃ রফিকুল ইসলাম" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white focus:outline-none focus:border-cyan-400">
+                                    <input type="text" id="cust-name" maxlength="100" required placeholder="যেমন: মোঃ রফিকুল ইসলাম" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white focus:outline-none focus:border-cyan-400">
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-slate-300 mb-1.5">মোবাইল নম্বর *</label>
-                                    <input type="tel" id="cust-phone" required placeholder="017XXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white focus:outline-none focus:border-cyan-400">
+                                    <input type="tel" id="cust-phone" maxlength="30" required placeholder="017XXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white focus:outline-none focus:border-cyan-400">
                                 </div>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                 <div>
                                     <label class="block text-sm font-medium text-slate-300 mb-1.5">কাজের / সমস্যার ধরন *</label>
-                                    <select id="cust-category" required class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white focus:outline-none focus:border-cyan-400">
-                                        <optgroup label="🏗️✨ নির্মাণ, কাঠ ও অবকাঠামো মেরামত">
-                                            <option value="রাজমিস্ত্রি">🧱✨ রাজমিস্ত্রি</option>
-                                            <option value="কাঠমিস্ত্রি">🪚🪵 কাঠমিস্ত্রি</option>
-                                            <option value="টাইলস ও মোজাইক মিস্ত্রি">💠✨ টাইলস ও মোজাইক মিস্ত্রি</option>
-                                            <option value="রং মিস্ত্রি">🎨🌈 রং মিস্ত্রি</option>
-                                            <option value="গ্লাস ও থাই অ্যালুমিনিয়াম মিস্ত্রি">🪟💎 গ্লাস ও থাই অ্যালুমিনিয়াম মিস্ত্রি</option>
-                                            <option value="জিপসাম ও ফলস সিলিং মিস্ত্রি">🏛️💡 জিপসাম ও ফলস সিলিং মিস্ত্রি</option>
-                                            <option value="ওয়েল্ডিং / গ্রিল মিস্ত্রি">🔥⚡ ওয়েল্ডিং / গ্রিল মিস্ত্রি</option>
-                                            <option value="তালা-চাবি মিস্ত্রি">🔐🗝️ তালা-চাবি মিস্ত্রি</option>
-                                        </optgroup>
-                                        <optgroup label="💧🌊 পানি, গ্যাস ও স্যানিটারি মেরামত">
-                                            <option value="প্লাম্বার / স্যানিটারি মিস্ত্রি">🚰💦 প্লাম্বার / স্যানিটারি মিস্ত্রি</option>
-                                            <option value="গ্যাস চুলা ও লাইন মেকানিক">🔥🍳 গ্যাস চুলা ও লাইন মেকানিক</option>
-                                            <option value="মোটর ও পানির পাম্প মেকানিক">⚙️🌊 মোটর ও পানির পাম্প মেকানিক</option>
-                                            <option value="ওয়াটার পিউরিফায়ার (ফিল্টার) টেকনিশিয়ান">💧💎 ওয়াটার পিউরিফায়ার (ফিল্টার) টেকনিশিয়ান</option>
-                                        </optgroup>
-                                        <optgroup label="⚡🔋 ইলেকট্রিক্যাল ও ইলেকট্রনিক্স মেরামত">
-                                            <option value="ইলেকট্রিক্যাল টেকনিশিয়ান">⚡🔌 ইলেকট্রিক্যাল টেকনিশিয়ান</option>
-                                            <option value="বাসাবাড়িতে ওয়্যারিং টেকনিশিয়ান">🔌✨ বাসাবাড়িতে ওয়্যারিং টেকনিশিয়ান</option>
-                                            <option value="ফ্যান ও লাইট টেকনিশিয়ান">💡🌀 ফ্যান ও লাইট টেকনিশিয়ান</option>
-                                            <option value="এসি (AC) টেকনিশিয়ান">❄️🌬️ এসি (AC) টেকনিশিয়ান</option>
-                                            <option value="ফ্রিজ ও ডিপ ফ্রিজ মেকানিক">🧊❄️ ফ্রিজ ও ডিপ ফ্রিজ মেকানিক</option>
-                                            <option value="ওয়াশিং মেশিন, ওভেন ও গিজার মেকানিক">🧺🔥 ওয়াশিং মেশিন, ওভেন ও গিজার মেকানিক</option>
-                                            <option value="টিভি মেকানিক">📺✨ টিভি মেকানিক</option>
-                                            <option value="আইপিএস (IPS) ও ইউপিএস (UPS) টেকনিশিয়ান">🔋⚡ আইপিএস (IPS) ও ইউপিএস (UPS) টেকনিশিয়ান</option>
-                                            <option value="সোলার প্যানেল টেকনিশিয়ান">☀️🔋 সোলার প্যানেল টেকনিশিয়ান</option>
-                                            <option value="হোম অ্যাপ্লায়েন্স মেকানিক">🛠️✨ হোম অ্যাপ্লায়েন্স মেকানিক</option>
-                                        </optgroup>
-                                        <optgroup label="📡🌐 অন্যান্য প্রয়োজনীয় মেরামত ও সার্ভিসিং">
-                                            <option value="ইন্টারনেট কেবল অপারেটর">📶🌐 ইন্টারনেট কেবল অপারেটর</option>
-                                            <option value="ডিশ লাইন ও সেটআপ বক্স অপারেটর">📡📺 ডিশ লাইন ও সেটআপ বক্স অপারেটর</option>
-                                            <option value="সিসিটিভি (CCTV) টেকনিশিয়ান">📹🛡️ সিসিটিভি (CCTV) টেকনিশিয়ান</option>
-                                            <option value="কম্পিউটার ও ল্যাপটপ টেকনিশিয়ান">💻⚡ কম্পিউটার ও ল্যাপটপ টেকনিশিয়ান</option>
-                                            <option value="সেলাই মেশিন মেকানিক">🧵🪡 সেলাই মেশিন মেকানিক</option>
-                                            <option value="সোফা ও তোশক মেরামত মিস্ত্রি">🛋️✨ সোফা ও তোশক মেরামত মিস্ত্রি</option>
-                                        </optgroup>
-                                    </select>
+                                    <select id="cust-category" required class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white focus:outline-none focus:border-cyan-400"></select>
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-slate-300 mb-1.5">এলাকা / ঠিকানা *</label>
-                                    <input type="text" id="cust-address" required placeholder="আপনার সম্পূর্ণ ঠিকানা লিখুন" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white focus:outline-none focus:border-cyan-400">
+                                    <input type="text" id="cust-address" maxlength="300" required placeholder="আপনার সম্পূর্ণ ঠিকানা লিখুন" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white focus:outline-none focus:border-cyan-400">
                                 </div>
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-slate-300 mb-1.5">সমস্যার বিস্তারিত বিবরণ *</label>
-                                <textarea id="cust-details" rows="3" required placeholder="সমস্যাটি সংক্ষেপে লিখুন..." class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white focus:outline-none focus:border-cyan-400"></textarea>
+                                <textarea id="cust-details" maxlength="1000" rows="3" required placeholder="সমস্যাটি সংক্ষেপে লিখুন..." class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white focus:outline-none focus:border-cyan-400"></textarea>
                             </div>
                             <button type="submit" class="btn-primary w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-white flex items-center justify-center gap-2 text-base">
                                 <i class="fa-solid fa-paper-plane"></i> সমস্যার তথ্য পাঠান
@@ -371,26 +289,23 @@
                         </form>
 
                         <div id="job-confirmation-box" class="hidden mt-6 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 text-emerald-200">
-                            <h4 class="font-bold text-white text-lg">আপনার আবেদনটি সফলভাবে জমা হয়েছে!</h4>
+                            <h4 class="font-bold text-white text-lg">আপনার আবেদনটি সফলভাবে জমা হয়েছে!</h4>
                             <p class="text-sm mt-1">টিকিট আইডি: <strong id="confirm-ticket-id" class="text-cyan-300"></strong></p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Customer Rating & Job Tracking (7-Star) -->
             <div id="rating-section" class="py-8 px-4 sm:px-6 lg:px-8">
                 <div class="max-w-4xl mx-auto">
                     <div class="glass-card rounded-3xl p-6 sm:p-8 border border-amber-500/30">
                         <div class="mb-5">
-                            <span class="inline-flex items-center gap-1.5 text-amber-400 text-sm font-semibold mb-1">
-                                <i class="fa-solid fa-star"></i> ৭-স্টার (7-Star) রেটিং ও মতামত
-                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-amber-400 text-sm font-semibold mb-1"><i class="fa-solid fa-star"></i> ৭-স্টার (7-Star) রেটিং ও মতামত</span>
                             <h3 class="text-xl sm:text-2xl font-bold text-white">কাজের স্ট্যাটাস দেখুন ও মিস্ত্রিকে রেটিং দিন</h3>
-                            <p class="text-xs sm:text-sm text-slate-400 mt-1">আপনার টিকিট আইডি (যেমন: JOB-1234) লিখে খুঁজুন এবং কাজ সম্পন্ন হলে ১–৭ স্টার রেটিং দিন।</p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">আপনার টিকিট আইডি (যেমন: JOB-7KQ2MX9P) লিখে খুঁজুন এবং কাজ সম্পন্ন হলে ১–৭ স্টার রেটিং দিন।</p>
                         </div>
                         <div class="flex flex-col sm:flex-row gap-3">
-                            <input type="text" id="rating-ticket-input" placeholder="টিকিট আইডি লিখুন (যেমন: JOB-1234)" class="flex-1 px-4 py-3 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white focus:outline-none focus:border-amber-400 uppercase">
+                            <input type="text" id="rating-ticket-input" placeholder="টিকিট আইডি লিখুন (যেমন: JOB-7KQ2MX9P)" class="flex-1 px-4 py-3 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white focus:outline-none focus:border-amber-400 uppercase">
                             <button type="button" onclick="lookupJobForRating()" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition whitespace-nowrap">
                                 <i class="fa-solid fa-magnifying-glass mr-1"></i> খুঁজুন
                             </button>
@@ -400,71 +315,64 @@
                 </div>
             </div>
 
-            <!-- Contact / Help Switch & Share & Refer Switch -->
             <div id="contact-section" class="py-12 px-4 sm:px-6 lg:px-8">
                 <div class="max-w-7xl mx-auto space-y-5">
-                    <!-- Help Switch -->
                     <div class="glass-card rounded-2xl p-6 border border-cyan-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <span class="inline-flex items-center gap-1.5 text-cyan-400 text-sm font-semibold">
-                                <i class="fa-solid fa-headset"></i> হেল্প ও সাপোর্ট
-                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-cyan-400 text-sm font-semibold"><i class="fa-solid fa-headset"></i> হেল্প ও সাপোর্ট</span>
                             <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">সাপোর্ট সেন্টার (শুধুমাত্র WhatsApp)</h3>
-                            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">নিরাপত্তার স্বার্থে নম্বর গোপন রাখা হয়েছে। হেল্প সুইচ অন করে WhatsApp সাপোর্ট খুলুন।</p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">নিরাপত্তার স্বার্থে নম্বর গোপন রাখা হয়েছে। হেল্প সুইচ অন করে WhatsApp সাপোর্ট খুলুন।</p>
                         </div>
                         <label class="inline-flex items-center gap-3 cursor-pointer select-none px-4 py-2.5 rounded-xl bg-slate-900/80 border border-emerald-500/35">
                             <span class="text-sm font-semibold text-emerald-300">হেল্প সুইচ</span>
-                            <input type="checkbox" id="help-support-switch" onchange="toggleHelpSupport(this.checked)" class="sr-only peer">
+                            <input type="checkbox" onchange="toggleHelpSupport(this.checked)" class="sr-only peer">
                             <div class="w-12 h-6 bg-slate-700 peer-checked:bg-emerald-500 rounded-full relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition-all peer-checked:after:translate-x-6"></div>
                         </label>
                     </div>
                     <div id="help-support-panel" class="hidden grid-cols-1 md:grid-cols-2 gap-5">
-                        <a href="https://wa.me/8801772020168" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex items-center gap-4 hover:border-emerald-400 transition">
+                        <a href="https://wa.me/8801772020168" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex items-center gap-4 hover:border-emerald-400">
                             <div class="w-12 h-12 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-400 text-2xl"><i class="fa-brands fa-whatsapp"></i></div>
                             <div>
                                 <div class="text-xs text-emerald-300 font-semibold">হেল্প ও সাপোর্ট — WhatsApp</div>
                                 <div class="text-lg font-bold text-white">WhatsApp চ্যাট খুলুন</div>
-                                <div class="text-[11px] text-slate-400">সরাসরি কল নয়, গোপন নম্বর দিয়ে WhatsApp মেসেজ</div>
+                                <div class="text-[11px] text-slate-400">সরাসরি কল নয়, গোপন নম্বর দিয়ে WhatsApp মেসেজ</div>
                             </div>
                         </a>
-                        <a href="mailto:relaxgamery@gmail.com" class="glass-card rounded-2xl p-6 flex items-center gap-4 hover:border-cyan-400 transition">
+                        <a href="mailto:relaxgamery@gmail.com" class="glass-card rounded-2xl p-6 flex items-center gap-4 hover:border-cyan-400">
                             <div class="w-12 h-12 rounded-xl bg-cyan-500/15 flex items-center justify-center text-cyan-400 text-xl"><i class="fa-solid fa-envelope"></i></div>
                             <div>
                                 <div class="text-xs text-cyan-300 font-semibold">সাপোর্ট ইমেইল</div>
                                 <div class="text-base font-bold text-white break-all">relaxgamery@gmail.com</div>
-                                <div class="text-[11px] text-slate-400">লিখিত সহায়তা ও অভিযোগ</div>
+                                <div class="text-[11px] text-slate-400">লিখিত সহায়তা ও অভিযোগ</div>
                             </div>
                         </a>
                     </div>
 
-                    <!-- Share & Refer Switch -->
                     <div class="glass-card rounded-2xl p-6 border border-blue-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <span class="inline-flex items-center gap-1.5 text-blue-400 text-sm font-semibold">
-                                <i class="fa-solid fa-share-nodes"></i> শেয়ার এন্ড রেফার
-                            </span>
-                            <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">ওয়েবসাইটটি বন্ধুদের সাথে শেয়ার করুন</h3>
+                            <span class="inline-flex items-center gap-1.5 text-blue-400 text-sm font-semibold"><i class="fa-solid fa-share-nodes"></i> শেয়ার এন্ড রেফার</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">ওয়েবসাইটটি বন্ধুদের সাথে শেয়ার করুন</h3>
                             <p class="text-xs sm:text-sm text-slate-400 mt-0.5">সুইচটি অন করে এক-ক্লিকে লিংক কপি করুন অথবা WhatsApp ও অন্যান্য মাধ্যমে রেফার করুন।</p>
                         </div>
                         <label class="inline-flex items-center gap-3 cursor-pointer select-none px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/35">
-                            <span class="text-sm font-semibold text-blue-300">শেয়ার ও রেফার</span>
-                            <input type="checkbox" id="share-refer-switch" onchange="toggleShareRefer(this.checked)" class="sr-only peer">
+                            <span class="text-sm font-semibold text-blue-300">শেয়ার ও রেফার</span>
+                            <input type="checkbox" onchange="toggleShareRefer(this.checked)" class="sr-only peer">
                             <div class="w-12 h-6 bg-slate-700 peer-checked:bg-blue-500 rounded-full relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition-all peer-checked:after:translate-x-6"></div>
                         </label>
                     </div>
                     <div id="share-refer-panel" class="hidden glass-card rounded-2xl p-5 border border-cyan-500/30 space-y-4">
                         <div class="flex flex-col sm:flex-row gap-2.5">
-                            <input type="text" id="refer-site-link" readonly value="https://wwwbdboss100-max.github.io/my-home-service/" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-blue-500/30 text-cyan-300 text-xs sm:text-sm focus:outline-none">
+                            <input type="text" id="refer-site-link" readonly class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-blue-500/30 text-cyan-300 text-xs sm:text-sm focus:outline-none">
                             <button type="button" onclick="copyReferLink()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold flex items-center justify-center gap-2 transition whitespace-nowrap">
                                 <i class="fa-regular fa-copy"></i> লিংক কপি
                             </button>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <a href="https://wa.me/?text=বাসাবাড়ির%20যেকোনো%20মিস্ত্রি%20ও%20টেকনিশিয়ান%20পেতে%20ভিজিট%20করুন%20my%20home%20service%3A%20https%3A%2F%2Fwwwbdboss100-max.github.io%2Fmy-home-service%2F" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-sm font-semibold flex items-center justify-center gap-2 transition">
-                                <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp-এ শেয়ার করুন
+                            <a id="wa-share-link" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-sm font-semibold flex items-center justify-center gap-2 transition">
+                                <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp-এ শেয়ার করুন
                             </a>
                             <button type="button" onclick="shareWebsiteNative()" class="py-2.5 px-4 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 border border-cyan-500/40 text-cyan-300 text-sm font-semibold flex items-center justify-center gap-2 transition">
-                                <i class="fa-solid fa-share-from-square"></i> অন্যান্য অ্যাপে শেয়ার করুন
+                                <i class="fa-solid fa-share-from-square"></i> অন্যান্য অ্যাপে শেয়ার করুন
                             </button>
                         </div>
                     </div>
@@ -472,7 +380,7 @@
             </div>
         </section>
 
-        <!-- ==================== VIEW 2: MISTRI SIGNUP & LOGIN ==================== -->
+        <!-- মিস্ত্রি রেজিস্ট্রেশন ও লগইন -->
         <section id="view-mistri-auth" class="view-section py-10 md:py-16 px-4 sm:px-6 lg:px-8">
             <div class="max-w-lg mx-auto">
                 <button type="button" onclick="navigateTo('home')" class="mb-5 text-sm text-slate-400 hover:text-white flex items-center gap-2 transition">
@@ -484,14 +392,13 @@
                         <button type="button" id="tab-btn-login" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl text-sm font-semibold transition">লগইন</button>
                     </div>
 
-                    <!-- SIGNUP FORM -->
                     <div id="auth-form-signup">
                         <h2 class="text-2xl font-bold text-white text-center mb-2">মিস্ত্রি হিসেবে রেজিস্ট্রেশন</h2>
-                        <p class="text-xs text-amber-300 text-center mb-4"><i class="fa-solid fa-shield-halved mr-1"></i> মোবাইল নম্বর, নিজের ছবি ও NID উভয় পাশ বাধ্যতামূলক</p>
+                        <p class="text-xs text-amber-300 text-center mb-4"><i class="fa-solid fa-shield-halved mr-1"></i> মোবাইল নম্বর, নিজের ছবি ও NID উভয় পাশ বাধ্যতামূলক</p>
                         <form onsubmit="handleMistriSignup(event)" class="space-y-4">
                             <div>
                                 <label class="block text-sm text-slate-300 mb-1">পূর্ণ নাম *</label>
-                                <input type="text" id="ms-name" required placeholder="আপনার নাম লিখুন" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white">
+                                <input type="text" id="ms-name" maxlength="100" required placeholder="আপনার নাম লিখুন" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white">
                             </div>
                             <div>
                                 <label class="block text-sm text-slate-300 mb-1">মোবাইল নম্বর *</label>
@@ -499,83 +406,45 @@
                             </div>
                             <div>
                                 <label class="block text-sm text-slate-300 mb-1">ঠিকানা *</label>
-                                <input type="text" id="ms-address" required placeholder="আপনার সম্পূর্ণ ঠিকানা লিখুন" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white">
+                                <input type="text" id="ms-address" maxlength="300" required placeholder="আপনার সম্পূর্ণ ঠিকানা লিখুন" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white">
                             </div>
                             <div>
                                 <label class="block text-sm text-slate-300 mb-1">কাজের ধরন *</label>
-                                <select id="ms-worktype" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white">
-                                    <optgroup label="🏗️✨ নির্মাণ, কাঠ ও অবকাঠামো মেরামত">
-                                        <option value="রাজমিস্ত্রি">🧱✨ রাজমিস্ত্রি</option>
-                                        <option value="কাঠমিস্ত্রি">🪚🪵 কাঠমিস্ত্রি</option>
-                                        <option value="টাইলস ও মোজাইক মিস্ত্রি">💠✨ টাইলস ও মোজাইক মিস্ত্রি</option>
-                                        <option value="রং মিস্ত্রি">🎨🌈 রং মিস্ত্রি</option>
-                                        <option value="গ্লাস ও থাই অ্যালুমিনিয়াম মিস্ত্রি">🪟💎 গ্লাস ও থাই অ্যালুমিনিয়াম মিস্ত্রি</option>
-                                        <option value="জিপসাম ও ফলস সিলিং মিস্ত্রি">🏛️💡 জিপসাম ও ফলস সিলিং মিস্ত্রি</option>
-                                        <option value="ওয়েল্ডিং / গ্রিল মিস্ত্রি">🔥⚡ ওয়েল্ডিং / গ্রিল মিস্ত্রি</option>
-                                        <option value="তালা-চাবি মিস্ত্রি">🔐🗝️ তালা-চাবি মিস্ত্রি</option>
-                                    </optgroup>
-                                    <optgroup label="💧🌊 পানি, গ্যাস ও স্যানিটারি মেরামত">
-                                        <option value="প্লাম্বার / স্যানিটারি মিস্ত্রি">🚰💦 প্লাম্বার / স্যানিটারি মিস্ত্রি</option>
-                                        <option value="গ্যাস চুলা ও লাইন মেকানিক">🔥🍳 গ্যাস চুলা ও লাইন মেকানিক</option>
-                                        <option value="মোটর ও পানির পাম্প মেকানিক">⚙️🌊 মোটর ও পানির পাম্প মেকানিক</option>
-                                        <option value="ওয়াটার পিউরিফায়ার (ফিল্টার) টেকনিশিয়ান">💧💎 ওয়াটার পিউরিফায়ার (ফিল্টার) টেকনিশিয়ান</option>
-                                    </optgroup>
-                                    <optgroup label="⚡🔋 ইলেকট্রিক্যাল ও ইলেকট্রনিক্স মেরামত">
-                                        <option value="ইলেকট্রিক্যাল টেকনিশিয়ান">⚡🔌 ইলেকট্রিক্যাল টেকনিশিয়ান</option>
-                                        <option value="বাসাবাড়িতে ওয়্যারিং টেকনিশিয়ান">🔌✨ বাসাবাড়িতে ওয়্যারিং টেকনিশিয়ান</option>
-                                        <option value="ফ্যান ও লাইট টেকনিশিয়ান">💡🌀 ফ্যান ও লাইট টেকনিশিয়ান</option>
-                                        <option value="এসি (AC) টেকনিশিয়ান">❄️🌬️ এসি (AC) টেকনিশিয়ান</option>
-                                        <option value="ফ্রিজ ও ডিপ ফ্রিজ মেকানিক">🧊❄️ ফ্রিজ ও ডিপ ফ্রিজ মেকানিক</option>
-                                        <option value="ওয়াশিং মেশিন, ওভেন ও গিজার মেকানিক">🧺🔥 ওয়াশিং মেশিন, ওভেন ও গিজার মেকানিক</option>
-                                        <option value="টিভি মেকানিক">📺✨ টিভি মেকানিক</option>
-                                        <option value="আইপিএস (IPS) ও ইউপিএস (UPS) টেকনিশিয়ান">🔋⚡ আইপিএস (IPS) ও ইউপিএস (UPS) টেকনিশিয়ান</option>
-                                        <option value="সোলার প্যানেল টেকনিশিয়ান">☀️🔋 সোলার প্যানেল টেকনিশিয়ান</option>
-                                        <option value="হোম অ্যাপ্লায়েন্স মেকানিক">🛠️✨ হোম অ্যাপ্লায়েন্স মেকানিক</option>
-                                    </optgroup>
-                                    <optgroup label="📡🌐 অন্যান্য প্রয়োজনীয় মেরামত ও সার্ভিসিং">
-                                        <option value="ইন্টারনেট কেবল অপারেটর">📶🌐 ইন্টারনেট কেবল অপারেটর</option>
-                                        <option value="ডিশ লাইন ও সেটআপ বক্স অপারেটর">📡📺 ডিশ লাইন ও সেটআপ বক্স অপারেটর</option>
-                                        <option value="সিসিটিভি (CCTV) টেকনিশিয়ান">📹🛡️ সিসিটিভি (CCTV) টেকনিশিয়ান</option>
-                                        <option value="কম্পিউটার ও ল্যাপটপ টেকনিশিয়ান">💻⚡ কম্পিউটার ও ল্যাপটপ টেকনিশিয়ান</option>
-                                        <option value="সেলাই মেশিন মেকানিক">🧵🪡 সেলাই মেশিন মেকানিক</option>
-                                        <option value="সোফা ও তোশক মেরামত মিস্ত্রি">🛋️✨ সোফা ও তোশক মেরামত মিস্ত্রি</option>
-                                    </optgroup>
-                                </select>
+                                <select id="ms-worktype" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white"></select>
                             </div>
                             <div>
-                                <label class="block text-sm text-slate-300 mb-1">পাসওয়ার্ড *</label>
-                                <input type="password" id="ms-password" required minlength="4" placeholder="কমপক্ষে ৪ সংখ্যার পাসওয়ার্ড" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white">
+                                <label class="block text-sm text-slate-300 mb-1">পাসওয়ার্ড *</label>
+                                <input type="password" id="ms-password" required minlength="6" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white">
                             </div>
                             <div>
                                 <label class="block text-sm text-slate-300 mb-1">নিজের ছবি (Profile Photo) *</label>
-                                <input type="file" id="ms-profile-file" accept="image/*" required onchange="previewUploadImage(event, 'profile')" class="w-full px-3 py-2 rounded-xl bg-slate-900/80 border border-blue-500/30 text-slate-300 text-xs">
+                                <input type="file" accept="image/*" required onchange="previewUploadImage(event, 'profile')" class="w-full px-3 py-2 rounded-xl bg-slate-900/80 border border-blue-500/30 text-slate-300 text-xs">
                                 <div id="profile-preview-box" class="hidden mt-2 p-2 rounded-xl bg-slate-900/90 border border-cyan-500/30 flex items-center gap-3">
-                                    <img id="profile-preview-img" src="" alt="Profile" class="w-14 h-14 object-cover rounded-lg">
+                                    <img id="profile-preview-img" alt="Profile" class="w-14 h-14 object-cover rounded-lg">
                                     <span class="text-xs text-cyan-300">নিজের ছবি নির্বাচিত</span>
                                 </div>
                             </div>
                             <div>
                                 <label class="block text-sm text-slate-300 mb-1">NID কার্ডের সামনের ছবি (Front) *</label>
-                                <input type="file" id="ms-nid-front-file" accept="image/*" required onchange="previewUploadImage(event, 'nidFront')" class="w-full px-3 py-2 rounded-xl bg-slate-900/80 border border-blue-500/30 text-slate-300 text-xs">
+                                <input type="file" accept="image/*" required onchange="previewUploadImage(event, 'nidFront')" class="w-full px-3 py-2 rounded-xl bg-slate-900/80 border border-blue-500/30 text-slate-300 text-xs">
                                 <div id="nidFront-preview-box" class="hidden mt-2 p-2 rounded-xl bg-slate-900/90 border border-emerald-500/30">
-                                    <img id="nidFront-preview-img" src="" alt="NID Front" class="w-full max-h-28 object-contain rounded-lg">
+                                    <img id="nidFront-preview-img" alt="NID Front" class="w-full max-h-28 object-contain rounded-lg">
                                 </div>
                             </div>
                             <div>
                                 <label class="block text-sm text-slate-300 mb-1">NID কার্ডের পিছনের ছবি (Back) *</label>
-                                <input type="file" id="ms-nid-back-file" accept="image/*" required onchange="previewUploadImage(event, 'nidBack')" class="w-full px-3 py-2 rounded-xl bg-slate-900/80 border border-blue-500/30 text-slate-300 text-xs">
+                                <input type="file" accept="image/*" required onchange="previewUploadImage(event, 'nidBack')" class="w-full px-3 py-2 rounded-xl bg-slate-900/80 border border-blue-500/30 text-slate-300 text-xs">
                                 <div id="nidBack-preview-box" class="hidden mt-2 p-2 rounded-xl bg-slate-900/90 border border-emerald-500/30">
-                                    <img id="nidBack-preview-img" src="" alt="NID Back" class="w-full max-h-28 object-contain rounded-lg">
+                                    <img id="nidBack-preview-img" alt="NID Back" class="w-full max-h-28 object-contain rounded-lg">
                                 </div>
                             </div>
                             <button type="submit" class="btn-primary w-full py-3 rounded-xl font-semibold text-white">আবেদন জমা দিন</button>
                         </form>
                     </div>
 
-                    <!-- LOGIN FORM (Phone & Password Only) -->
                     <div id="auth-form-login" class="hidden">
                         <h2 class="text-2xl font-bold text-white text-center mb-2">মিস্ত্রি লগইন</h2>
-                        <p class="text-xs text-slate-400 text-center mb-4">শুধুমাত্র অনুমোদিত মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে লগইন করুন</p>
+                        <p class="text-xs text-slate-400 text-center mb-4">শুধুমাত্র অনুমোদিত মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে লগইন করুন</p>
                         <div id="login-feedback" class="hidden mb-4 p-3 rounded-xl text-sm"></div>
                         <form onsubmit="handleMistriLogin(event)" class="space-y-4">
                             <div>
@@ -583,8 +452,8 @@
                                 <input type="tel" id="ml-phone" required placeholder="017XXXXXXXX" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white">
                             </div>
                             <div>
-                                <label class="block text-sm text-slate-300 mb-1">পাসওয়ার্ড *</label>
-                                <input type="password" id="ml-password" required placeholder="আপনার পাসওয়ার্ড দিন" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white">
+                                <label class="block text-sm text-slate-300 mb-1">পাসওয়ার্ড *</label>
+                                <input type="password" id="ml-password" required placeholder="আপনার পাসওয়ার্ড দিন" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white">
                             </div>
                             <button type="submit" class="btn-primary w-full py-3 rounded-xl font-semibold text-white">লগইন করুন</button>
                         </form>
@@ -593,7 +462,7 @@
             </div>
         </section>
 
-        <!-- ==================== VIEW 3: MISTRI DASHBOARD ==================== -->
+        <!-- মিস্ত্রি ড্যাশবোর্ড -->
         <section id="view-mistri-dashboard" class="view-section py-8 md:py-12 px-4 sm:px-6 lg:px-8">
             <div class="max-w-7xl mx-auto space-y-6">
                 <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-emerald-500/30">
@@ -606,7 +475,6 @@
                         <button type="button" onclick="logoutMistri()" class="px-4 py-2 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-sm">লগআউট</button>
                     </div>
                 </div>
-
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div>
                         <h3 class="text-lg font-bold text-white mb-4"><i class="fa-solid fa-bell text-amber-400 mr-1"></i> নতুন কাজ সমূহ</h3>
@@ -620,7 +488,7 @@
             </div>
         </section>
 
-        <!-- ==================== VIEW 4: ADMIN LOGIN ==================== -->
+        <!-- Admin লগইন -->
         <section id="view-admin-login" class="view-section py-12 md:py-20 px-4 sm:px-6 lg:px-8">
             <div class="max-w-md mx-auto">
                 <button type="button" onclick="navigateTo('home')" class="mb-5 text-sm text-slate-400 hover:text-white flex items-center gap-2">
@@ -632,19 +500,19 @@
                             <i class="fa-solid fa-user-shield"></i>
                         </div>
                         <h2 class="text-2xl font-bold text-white">Admin লগইন</h2>
-                        <p class="text-xs text-slate-400 mt-1">শুধুমাত্র অনুমোদিত Admin জিমেইল দিয়ে প্রবেশ করা যাবে।</p>
+                        <p class="text-xs text-slate-400 mt-1">শুধুমাত্র অনুমোদিত Admin জিমেইল দিয়ে প্রবেশ করা যাবে।</p>
                     </div>
                     <div id="admin-login-feedback" class="hidden mb-4 p-3 rounded-xl text-sm bg-red-500/15 border border-red-500/40 text-red-200"></div>
                     <form onsubmit="handleAdminLogin(event)" class="space-y-4">
-                        <input type="email" id="admin-user" required placeholder="relaxgamery@gmail.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white">
-                        <input type="password" id="admin-pass" required placeholder="পাসওয়ার্ড দিন" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white">
+                        <input type="email" id="admin-user" required placeholder="Admin জিমেইল" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white">
+                        <input type="password" id="admin-pass" required placeholder="পাসওয়ার্ড দিন" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-white">
                         <button type="submit" class="w-full py-3 rounded-xl font-semibold text-slate-950 bg-amber-400 hover:bg-amber-300 transition">প্রবেশ করুন</button>
                     </form>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== VIEW 5: ADMIN PANEL ==================== -->
+        <!-- Admin প্যানেল -->
         <section id="view-admin-panel" class="view-section py-8 md:py-12 px-4 sm:px-6 lg:px-8">
             <div class="max-w-5xl mx-auto space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-3">
@@ -653,19 +521,15 @@
                         <p class="text-sm text-slate-400">মিস্ত্রি অনুমোদন, NID যাচাই ও সকল কাজের স্ট্যাটাস ট্র্যাকিং (Firebase লাইভ সিঙ্ক)।</p>
                     </div>
                     <div class="flex gap-2">
-                        <button type="button" onclick="renderAdminPanel(); showToast('তালিকা রিফ্রেশ হয়েছে!', 'info');" class="px-4 py-2 rounded-xl bg-blue-600/20 border border-blue-500/40 text-blue-300 text-sm">রিফ্রেশ</button>
+                        <button type="button" onclick="renderAdminPanel()" class="px-4 py-2 rounded-xl bg-blue-600/20 border border-blue-500/40 text-blue-300 text-sm">রিফ্রেশ</button>
                         <button type="button" onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 text-sm">লগআউট</button>
                     </div>
                 </div>
-
-                <!-- Mistri List -->
                 <div class="grid grid-cols-3 gap-3" id="admin-stats"></div>
                 <div class="glass-card rounded-2xl p-6">
                     <h3 class="font-bold text-white text-lg mb-4">নিবন্ধিত মিস্ত্রি তালিকা</h3>
                     <div id="admin-mistri-list" class="space-y-3"></div>
                 </div>
-
-                <!-- Jobs Tracking -->
                 <div class="glass-card rounded-2xl p-6 border border-cyan-500/30">
                     <h3 class="font-bold text-white text-lg mb-4"><i class="fa-solid fa-list-check text-cyan-400 mr-1"></i> সকল কাজের অর্ডার ও স্ট্যাটাস ট্র্যাকিং</h3>
                     <div id="admin-jobs-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></div>
@@ -674,35 +538,32 @@
             </div>
         </section>
 
-        <!-- Admin-Only NID Secure Viewer Modal -->
         <div id="nid-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
             <div class="glass-card max-w-2xl w-full rounded-2xl p-5 border border-cyan-500/40 relative my-auto">
                 <div class="flex items-center justify-between mb-3 pb-3 border-b border-blue-500/20">
                     <div>
-                        <h4 class="font-bold text-white text-base flex items-center gap-2">
-                            <i class="fa-solid fa-shield-halved text-emerald-400"></i> ছবি ও NID যাচাই (Admin-Only)
-                        </h4>
+                        <h4 class="font-bold text-white text-base flex items-center gap-2"><i class="fa-solid fa-shield-halved text-emerald-400"></i> ছবি ও NID যাচাই (Admin-Only)</h4>
                         <p id="nid-modal-name" class="text-xs text-cyan-300 mt-0.5"></p>
                     </div>
-                    <button type="button" onclick="closeNidModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-red-500/20 text-slate-300 hover:text-red-300 transition flex items-center justify-center">
+                    <button type="button" onclick="closeNidModal()" aria-label="বন্ধ করুন" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-red-500/20 text-slate-300 hover:text-red-300 transition flex items-center justify-center">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
                 <div class="space-y-4 max-h-[70vh] overflow-y-auto pr-1 select-none" oncontextmenu="return false;">
                     <div class="rounded-xl bg-slate-950 border border-cyan-500/25 p-3">
                         <div class="text-xs font-semibold text-cyan-300 mb-2"><i class="fa-solid fa-user mr-1"></i> মিস্ত্রির নিজের ছবি</div>
-                        <img id="modal-profile-img" src="" alt="Profile Photo" class="hidden max-h-48 mx-auto object-contain rounded-lg pointer-events-none">
-                        <div id="modal-profile-empty" class="text-center text-slate-500 text-xs py-4">নিজের ছবি আপলোড করা হয়নি।</div>
+                        <img id="modal-profile-img" alt="Profile Photo" class="hidden max-h-48 mx-auto object-contain rounded-lg pointer-events-none">
+                        <div id="modal-profile-empty" class="text-center text-slate-500 text-xs py-4">নিজের ছবি আপলোড করা হয়নি।</div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="rounded-xl bg-slate-950 border border-blue-500/25 p-3">
                             <div class="text-xs font-semibold text-emerald-300 mb-2"><i class="fa-solid fa-id-card mr-1"></i> NID সামনের ছবি (Front)</div>
-                            <img id="modal-nid-front-img" src="" alt="NID Front" class="hidden max-h-48 w-full object-contain rounded-lg pointer-events-none">
+                            <img id="modal-nid-front-img" alt="NID Front" class="hidden max-h-48 w-full object-contain rounded-lg pointer-events-none">
                             <div id="modal-nid-front-empty" class="text-center text-slate-500 text-xs py-6">ছবি নেই।</div>
                         </div>
                         <div class="rounded-xl bg-slate-950 border border-blue-500/25 p-3">
                             <div class="text-xs font-semibold text-emerald-300 mb-2"><i class="fa-solid fa-id-card-clip mr-1"></i> NID পিছনের ছবি (Back)</div>
-                            <img id="modal-nid-back-img" src="" alt="NID Back" class="hidden max-h-48 w-full object-contain rounded-lg pointer-events-none">
+                            <img id="modal-nid-back-img" alt="NID Back" class="hidden max-h-48 w-full object-contain rounded-lg pointer-events-none">
                             <div id="modal-nid-back-empty" class="text-center text-slate-500 text-xs py-6">ছবি নেই।</div>
                         </div>
                     </div>
@@ -711,7 +572,6 @@
         </div>
     </main>
 
-    <!-- Footer -->
     <footer class="glass-card border-t border-blue-500/20 rounded-none mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
             <div>© ২০২৬ <span class="text-white font-semibold">my home service</span> — সর্বস্বত্ব সংরক্ষিত।</div>
@@ -719,152 +579,64 @@
         </div>
     </footer>
 
-    <!-- Application Script -->
     <script>
-        // গ্লোবাল এরর হ্যান্ডলিং যাতে অপ্রত্যাশিত ত্রুটিতে অ্যাপ ভেঙে না পড়ে
-        window.addEventListener('error', (event) => {
-            console.warn('Caught runtime error:', event?.message || event);
-        });
-        window.addEventListener('unhandledrejection', (event) => {
-            console.warn('Caught promise rejection:', event?.reason || event);
-        });
+        window.addEventListener('error', (e) => console.warn('Runtime error:', e?.message || e));
+        window.addEventListener('unhandledrejection', (e) => console.warn('Promise rejection:', e?.reason || e));
 
         const FIREBASE_DB_URL = 'https://my-home-service-a1831-default-rtdb.asia-southeast1.firebasedatabase.app';
-        const ADMIN_EMAIL = 'relaxgamery@gmail.com';
-        const ADMIN_PASSCODE = '7674385';
-        const ADMIN_LOGIN_PHONE = '7674385';
-        // নতুন GitHub রিপোজিটরিতে আপলোড করলেও স্বয়ংক্রিয়ভাবে সঠিক লাইভ লিংক দেখাবে
+        // Firebase Console → Project settings → General → Web API Key (এটি গোপন নয়, কোডে রাখা যায়)
+        const FIREBASE_API_KEY = 'AIzaSyDYht4Ot4VwH8cM0OsORw375wi6xxszBHA';
+        const PHONE_DOMAIN = '@mistri.myhomeservice.app';
         const SHARE_REFER_URL = window.location.origin + window.location.pathname;
+        const SHARE_TEXT = 'বাসাবাড়ির যেকোনো মিস্ত্রি ও টেকনিশিয়ান পেতে ভিজিট করুন my home service';
+        const NET_ERROR = 'সার্ভারে সংযোগ করা যাচ্ছে না। ইন্টারনেট দেখে আবার চেষ্টা করুন।';
+        const STATUS_LABEL = { pending: 'অপেক্ষমাণ', accepted: 'গৃহীত', in_progress: 'চলমান', completed: 'সম্পন্ন' };
 
-        function normalizeDigits(val) {
-            const bn = '০১২৩৪৫৬৭৮৯';
-            return String(val || '').replace(/[০-৯]/g, d => String(bn.indexOf(d)));
+        // সব কাজের ধরন এক জায়গায় (দুই ফর্মেই ব্যবহার হয়)
+        const CATEGORIES = {
+            'নির্মাণ, কাঠ ও অবকাঠামো মেরামত': ['রাজমিস্ত্রি', 'কাঠমিস্ত্রি', 'টাইলস ও মোজাইক মিস্ত্রি', 'রং মিস্ত্রি', 'গ্লাস ও থাই অ্যালুমিনিয়াম মিস্ত্রি', 'জিপসাম ও ফলস সিলিং মিস্ত্রি', 'ওয়েল্ডিং / গ্রিল মিস্ত্রি', 'তালা-চাবি মিস্ত্রি'],
+            'পানি, গ্যাস ও স্যানিটারি মেরামত': ['প্লাম্বার / স্যানিটারি মিস্ত্রি', 'গ্যাস চুলা ও লাইন মেকানিক', 'মোটর ও পানির পাম্প মেকানিক', 'ওয়াটার পিউরিফায়ার (ফিল্টার) টেকনিশিয়ান'],
+            'ইলেকট্রিক্যাল ও ইলেকট্রনিক্স মেরামত': ['ইলেকট্রিক্যাল টেকনিশিয়ান', 'বাসাবাড়িতে ওয়্যারিং টেকনিশিয়ান', 'ফ্যান ও লাইট টেকনিশিয়ান', 'এসি (AC) টেকনিশিয়ান', 'ফ্রিজ ও ডিপ ফ্রিজ মেকানিক', 'ওয়াশিং মেশিন, ওভেন ও গিজার মেকানিক', 'টিভি মেকানিক', 'আইপিএস (IPS) ও ইউপিএস (UPS) টেকনিশিয়ান', 'সোলার প্যানেল টেকনিশিয়ান', 'হোম অ্যাপ্লায়েন্স মেকানিক'],
+            'অন্যান্য প্রয়োজনীয় মেরামত ও সার্ভিসিং': ['ইন্টারনেট কেবল অপারেটর', 'ডিশ লাইন ও সেটআপ বক্স অপারেটর', 'সিসিটিভি (CCTV) টেকনিশিয়ান', 'কম্পিউটার ও ল্যাপটপ টেকনিশিয়ান', 'সেলাই মেশিন মেকানিক', 'সোফা ও তোশক মেরামত মিস্ত্রি']
+        };
+
+        const GROUP_ICONS = ['⚒', '♨', '⚡', '⚙'];
+
+        // ---------- সহায়ক ফাংশন ----------
+        const $ = (id) => document.getElementById(id);
+        const val = (id) => ($(id)?.value || '').trim();
+        // ব্যবহারকারীর লেখা নিরাপদে দেখানো (ক্ষতিকর কোড চলতে পারবে না)
+        const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const cleanId = (v) => String(v ?? '').replace(/[^\w-]/g, '');
+
+        function normalizeDigits(v) {
+            return String(v ?? '').replace(/[০-৯]/g, d => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
         }
-
         function normalizePhone(phone) {
             return normalizeDigits(phone).replace(/\D/g, '').replace(/^88/, '');
         }
+        function commissionOf(job) {
+            return Math.max(30, Number(job.siteCommission) || 30);
+        }
+        function totalOf(job) {
+            return (Number(job.partsCost) || 0) + (Number(job.laborCost) || 0) + commissionOf(job);
+        }
 
-        // Custom confirmation modal helper (replaces browser confirm())
+        // ---------- কনফার্ম বক্স ও নোটিফিকেশন ----------
         let pendingConfirmResolver = null;
         function askConfirm(message) {
-            const modal = document.getElementById('confirm-modal');
-            const textEl = document.getElementById('confirm-modal-text');
-            if (!modal || !textEl) return Promise.resolve(true);
-            textEl.textContent = message;
-            modal.classList.remove('hidden');
-            return new Promise(resolve => {
-                pendingConfirmResolver = resolve;
-            });
+            $('confirm-modal-text').textContent = message;
+            $('confirm-modal').classList.remove('hidden');
+            return new Promise(resolve => { pendingConfirmResolver = resolve; });
         }
         function closeConfirmModal(accepted) {
-            const modal = document.getElementById('confirm-modal');
-            if (modal) modal.classList.add('hidden');
-            if (pendingConfirmResolver) {
-                const resolve = pendingConfirmResolver;
-                pendingConfirmResolver = null;
-                resolve(Boolean(accepted));
-            }
+            $('confirm-modal').classList.add('hidden');
+            const resolve = pendingConfirmResolver;
+            pendingConfirmResolver = null;
+            if (resolve) resolve(Boolean(accepted));
         }
-
-        // Firebase-এ নিরাপদে ডেটা সিঙ্ক করা (timeout + safe handling)
-        async function syncToFirebase(node, data) {
-            try {
-                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                const timer = controller ? setTimeout(() => controller.abort(), 4500) : null;
-                const res = await fetch(`${FIREBASE_DB_URL}/${node}.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data),
-                    signal: controller ? controller.signal : undefined
-                });
-                if (timer) clearTimeout(timer);
-                if (!res.ok) {
-                    console.warn(`Firebase sync failed for ${node}: HTTP ${res.status}`);
-                }
-            } catch (err) {
-                console.warn('Firebase sync skipped:', err);
-            }
-        }
-
-        // Firebase থেকে সর্বশেষ ডেটা লোড করা (দ্রুত টাইমআউট ও সেফ পার্সিংসহ)
-        async function loadFromFirebase() {
-            try {
-                if (typeof AbortController === 'undefined') return;
-                const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 2200);
-                const [mRes, jRes] = await Promise.all([
-                    fetch(`${FIREBASE_DB_URL}/mistris.json`, { signal: controller.signal, cache: 'no-store' }),
-                    fetch(`${FIREBASE_DB_URL}/jobs.json`, { signal: controller.signal, cache: 'no-store' })
-                ]);
-                clearTimeout(timer);
-
-                if (mRes && mRes.ok) {
-                    const m = await mRes.json();
-                    if (Array.isArray(m)) {
-                        localStorage.setItem('mhs_mistris', JSON.stringify(m.filter(Boolean)));
-                    } else if (m && typeof m === 'object') {
-                        localStorage.setItem('mhs_mistris', JSON.stringify(Object.values(m).filter(Boolean)));
-                    }
-                }
-                if (jRes && jRes.ok) {
-                    const j = await jRes.json();
-                    if (Array.isArray(j)) {
-                        localStorage.setItem('mhs_jobs', JSON.stringify(j.filter(Boolean)));
-                    } else if (j && typeof j === 'object') {
-                        localStorage.setItem('mhs_jobs', JSON.stringify(Object.values(j).filter(Boolean)));
-                    }
-                }
-            } catch (err) {
-                console.warn('Firebase load skipped:', err);
-            }
-        }
-
-        function safeJsonParse(key, fallback) {
-            try {
-                const raw = localStorage.getItem(key);
-                if (!raw) return fallback;
-                const parsed = JSON.parse(raw);
-                return parsed ?? fallback;
-            } catch (e) {
-                return fallback;
-            }
-        }
-
-        function getMistris() {
-            const list = safeJsonParse('mhs_mistris', []);
-            return Array.isArray(list) ? list.filter(Boolean) : [];
-        }
-        function saveMistris(list) {
-            const clean = Array.isArray(list) ? list.filter(Boolean) : [];
-            localStorage.setItem('mhs_mistris', JSON.stringify(clean));
-            syncToFirebase('mistris', clean);
-        }
-        function getJobs() {
-            const list = safeJsonParse('mhs_jobs', []);
-            return Array.isArray(list) ? list.filter(Boolean) : [];
-        }
-        function saveJobs(list) {
-            const clean = Array.isArray(list) ? list.filter(Boolean) : [];
-            localStorage.setItem('mhs_jobs', JSON.stringify(clean));
-            syncToFirebase('jobs', clean);
-        }
-
-        function getLoggedMistri() { return safeJsonParse('mhs_logged_mistri', null); }
-        function setLoggedMistri(m) {
-            if (m) localStorage.setItem('mhs_logged_mistri', JSON.stringify(m));
-            else localStorage.removeItem('mhs_logged_mistri');
-            updateHeaderAuthUI();
-        }
-
-        function isAdminLoggedIn() { return sessionStorage.getItem('mhs_admin_logged') === 'true'; }
-        function setAdminLoggedIn(st) {
-            if (st) sessionStorage.setItem('mhs_admin_logged', 'true');
-            else sessionStorage.removeItem('mhs_admin_logged');
-        }
-
         function showToast(msg, type = 'success') {
-            const c = document.getElementById('toast-container');
+            const c = $('toast-container');
             if (!c) return;
             const colors = {
                 success: 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200',
@@ -879,150 +651,262 @@
             setTimeout(() => el.remove(), 3500);
         }
 
-        function navigateTo(view) {
-            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
-            if (view === 'home') document.getElementById('view-home')?.classList.add('active');
-            else if (view === 'mistri-signup') { document.getElementById('view-mistri-auth')?.classList.add('active'); switchAuthTab('signup'); }
-            else if (view === 'mistri-login') { document.getElementById('view-mistri-auth')?.classList.add('active'); switchAuthTab('login'); }
-            else if (view === 'mistri-dashboard') {
-                if (!getLoggedMistri()) {
-                    document.getElementById('view-mistri-auth')?.classList.add('active');
-                    switchAuthTab('login');
-                } else {
-                    document.getElementById('view-mistri-dashboard')?.classList.add('active');
-                    renderMistriDashboard();
+        // ---------- Firebase লগইন (Authentication) ----------
+        function readSession(store, key) {
+            try { return JSON.parse(store.getItem(key)); } catch (_) { return null; }
+        }
+        const getLoggedMistri = () => readSession(localStorage, 'mhs_mistri_session');
+        const getAdmin = () => readSession(sessionStorage, 'mhs_admin_session');
+        const isAdminLoggedIn = () => Boolean(getAdmin());
+
+        function setLoggedMistri(session) {
+            if (session) localStorage.setItem('mhs_mistri_session', JSON.stringify(session));
+            else localStorage.removeItem('mhs_mistri_session');
+            updateHeaderAuthUI();
+        }
+        function setAdmin(session) {
+            if (session) sessionStorage.setItem('mhs_admin_session', JSON.stringify(session));
+            else sessionStorage.removeItem('mhs_admin_session');
+        }
+
+        async function fetchJson(url, options = {}, ms = 30000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), ms);
+            try {
+                const res = await fetch(url, { cache: 'no-store', ...options, signal: controller.signal });
+                const data = await res.json().catch(() => null);
+                if (!res.ok) {
+                    const error = new Error(data?.error?.message || data?.error || ('HTTP ' + res.status));
+                    error.status = res.status;
+                    throw error;
                 }
+                return data;
+            } finally {
+                clearTimeout(timer);
             }
-            else if (view === 'admin-panel') {
-                if (!isAdminLoggedIn()) {
-                    document.getElementById('view-admin-login')?.classList.add('active');
-                } else {
-                    document.getElementById('view-admin-panel')?.classList.add('active');
-                    renderAdminPanel();
-                }
+        }
+
+        async function authRequest(action, email, password) {
+            if (!/^AIza/.test(FIREBASE_API_KEY)) throw new Error('NO_API_KEY');
+            const data = await fetchJson(`https://identitytoolkit.googleapis.com/v1/accounts:${action}?key=${FIREBASE_API_KEY}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, returnSecureToken: true })
+            });
+            return { uid: data.localId, idToken: data.idToken, refreshToken: data.refreshToken, expiresAt: Date.now() + (Number(data.expiresIn) - 60) * 1000 };
+        }
+
+        function authMessage(err) {
+            const code = String(err?.message || '');
+            if (code === 'NO_API_KEY') return 'সাইটে Firebase Web API Key এখনো বসানো হয়নি।';
+            if (code.startsWith('EMAIL_EXISTS')) return 'এই মোবাইল নম্বর দিয়ে আগেই রেজিস্ট্রেশন করা আছে।';
+            if (/INVALID_LOGIN_CREDENTIALS|EMAIL_NOT_FOUND|INVALID_PASSWORD/.test(code)) return 'লগইন তথ্য সঠিক নয়।';
+            if (code.startsWith('TOO_MANY_ATTEMPTS')) return 'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।';
+            if (code.startsWith('WEAK_PASSWORD')) return 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।';
+            return NET_ERROR;
+        }
+
+        // মেয়াদ শেষ হলে টোকেন নতুন করে নেওয়া হয়
+        async function tokenFor(role) {
+            const session = role === 'admin' ? getAdmin() : getLoggedMistri();
+            if (!session) throw new Error('NOT_LOGGED_IN');
+            if (Date.now() < session.expiresAt) return session.idToken;
+            const data = await fetchJson(`https://securetoken.googleapis.com/v1/token?key=${FIREBASE_API_KEY}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(session.refreshToken)}`
+            });
+            Object.assign(session, { idToken: data.id_token, refreshToken: data.refresh_token, expiresAt: Date.now() + (Number(data.expires_in) - 60) * 1000 });
+            if (role === 'admin') setAdmin(session); else setLoggedMistri(session);
+            return session.idToken;
+        }
+
+        // ---------- Firebase ডেটা ----------
+        let dbMistris = [];
+        let dbJobs = [];
+        let myProfile = null;
+
+        function dbUrl(path, token, params = {}) {
+            const query = new URLSearchParams(params);
+            if (token) query.set('auth', token);
+            return `${FIREBASE_DB_URL}/${path}.json?${query}`;
+        }
+        const dbGet = (path, token, params) => fetchJson(dbUrl(path, token, params));
+
+        // শুধু নির্দিষ্ট ঘরগুলো বদলায়, পুরো তালিকা কখনো ওভাররাইট করে না
+        async function dbPatch(changes, token) {
+            try {
+                await fetchJson(dbUrl('', token), {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(changes)
+                });
+                return true;
+            } catch (err) {
+                console.warn('Firebase save failed:', err);
+                showToast([401, 403].includes(err.status) ? 'এই কাজের অনুমতি নেই। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।' : 'তথ্য সেভ হয়নি। আবার চেষ্টা করুন।', 'error');
+                return false;
+            }
+        }
+
+        const byNewest = (a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+        const toList = (data) => Object.entries(data || {}).map(([key, value]) => ({ ...value, id: cleanId(key) })).sort(byNewest);
+        function isActive(m) {
+            return Boolean(m) && (m.status === 'approved' || (m.status === 'suspended' && m.suspendedUntil && Date.now() >= m.suspendedUntil));
+        }
+
+        async function loadAdminData() {
+            try {
+                const token = await tokenFor('admin');
+                const [mistris, jobs, contacts] = await Promise.all([dbGet('mistris', token), dbGet('jobs', token), dbGet('contacts', token)]);
+                dbMistris = toList(mistris).map(m => (m.status === 'suspended' && isActive(m) ? { ...m, status: 'approved' } : m));
+                dbJobs = toList(jobs).map(j => ({ ...j, ...(contacts?.[j.id] || {}) }));
+                return true;
+            } catch (err) {
+                console.warn('Admin load failed:', err);
+                showToast(NET_ERROR, 'error');
+                return false;
+            }
+        }
+
+        // মিস্ত্রি শুধু নতুন কাজ ও নিজের কাজ দেখতে পারে
+        async function loadMistriData() {
+            const session = getLoggedMistri();
+            if (!session) return false;
+            try {
+                const token = await tokenFor('mistri');
+                const profile = await dbGet(`mistris/${session.uid}`, token);
+                myProfile = isActive(profile) ? { ...profile, id: session.uid } : null;
+                if (!myProfile) return true;
+                const [open, mine] = await Promise.all([
+                    dbGet('jobs', token, { orderBy: '"status"', equalTo: '"pending"' }),
+                    dbGet('jobs', token, { orderBy: '"assignedMistriId"', equalTo: `"${session.uid}"` })
+                ]);
+                const myJobs = await Promise.all(toList(mine).map(async j => ({ ...j, ...(await dbGet(`contacts/${j.id}`, token) || {}) })));
+                dbJobs = [...toList(open), ...myJobs].sort(byNewest);
+                return true;
+            } catch (err) {
+                console.warn('Mistri load failed:', err);
+                showToast(NET_ERROR, 'error');
+                return false;
+            }
+        }
+
+        // ---------- নেভিগেশন ও মেনু ----------
+        function showView(id) {
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+            $(id)?.classList.add('active');
+        }
+        function navigateTo(view) {
+            if (view === 'home') showView('view-home');
+            else if (view === 'mistri-signup') { showView('view-mistri-auth'); switchAuthTab('signup'); }
+            else if (view === 'mistri-login') { showView('view-mistri-auth'); switchAuthTab('login'); }
+            else if (view === 'mistri-dashboard') {
+                if (!getLoggedMistri()) return navigateTo('mistri-login');
+                showView('view-mistri-dashboard');
+                renderMistriDashboard();
+            } else if (view === 'admin-panel') {
+                if (!isAdminLoggedIn()) showView('view-admin-login');
+                else { showView('view-admin-panel'); renderAdminPanel(); }
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
         function scrollToSection(id) {
             navigateTo('home');
-            setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 100);
+            setTimeout(() => $(id)?.scrollIntoView({ behavior: 'smooth' }), 100);
         }
-
         function toggleMobileMenu() {
-            document.getElementById('mobile-menu')?.classList.toggle('hidden');
-            const icon = document.getElementById('mobile-menu-icon');
-            if (icon) {
-                icon.classList.toggle('fa-bars');
-                icon.classList.toggle('fa-xmark');
-            }
+            $('mobile-menu').classList.toggle('hidden');
+            $('mobile-menu-icon').classList.toggle('fa-bars');
+            $('mobile-menu-icon').classList.toggle('fa-xmark');
         }
-
         function toggleHelpSupport(isOpen) {
-            const panel = document.getElementById('help-support-panel');
-            if (!panel) return;
-            if (isOpen) { panel.classList.remove('hidden'); panel.classList.add('grid'); }
-            else { panel.classList.add('hidden'); panel.classList.remove('grid'); }
+            $('help-support-panel').classList.toggle('hidden', !isOpen);
+            $('help-support-panel').classList.toggle('grid', isOpen);
         }
-
         function toggleShareRefer(isOpen) {
-            const panel = document.getElementById('share-refer-panel');
-            if (!panel) return;
-            const input = document.getElementById('refer-site-link');
-            if (input) input.value = SHARE_REFER_URL;
-            if (isOpen) panel.classList.remove('hidden');
-            else panel.classList.add('hidden');
+            $('share-refer-panel').classList.toggle('hidden', !isOpen);
         }
 
-        async function copyReferLink() {
-            const input = document.getElementById('refer-site-link');
-            const value = input ? input.value : SHARE_REFER_URL;
+        // ---------- শেয়ার ----------
+        async function copyText(text) {
             try {
-                if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
-                    await navigator.clipboard.writeText(value);
-                } else if (input) {
-                    input.select();
-                    input.setSelectionRange(0, 99999);
-                    document.execCommand('copy');
-                }
-                showToast('রেফার লিংক কপি হয়েছে!', 'success');
-            } catch (err) {
-                showToast('লিংক কপি করতে সমস্যা হয়েছে।', 'error');
+                await navigator.clipboard.writeText(text);
+            } catch (_) {
+                const tmp = document.createElement('input');
+                tmp.value = text;
+                document.body.appendChild(tmp);
+                tmp.select();
+                const ok = document.execCommand('copy');
+                tmp.remove();
+                if (!ok) return false;
             }
+            return true;
         }
-
+        async function copyReferLink() {
+            const ok = await copyText(SHARE_REFER_URL);
+            showToast(ok ? 'রেফার লিংক কপি হয়েছে!' : 'লিংক কপি করতে সমস্যা হয়েছে।', ok ? 'success' : 'error');
+        }
+        async function copyCommissionNumber(num) {
+            const ok = await copyText(num);
+            showToast(ok ? `কমিশন নম্বর ${num} কপি হয়েছে!` : `নম্বর: ${num}`, ok ? 'success' : 'info');
+        }
         function shareWebsiteNative() {
-            if (navigator.share) {
-                navigator.share({
-                    title: 'my home service',
-                    text: 'বাসাবাড়ির যেকোনো মিস্ত্রি ও টেকনিশিয়ান পেতে ভিজিট করুন my home service!',
-                    url: SHARE_REFER_URL
-                }).catch(() => {});
-            } else {
-                copyReferLink();
-            }
+            if (navigator.share) navigator.share({ title: 'my home service', text: SHARE_TEXT, url: SHARE_REFER_URL }).catch(() => {});
+            else copyReferLink();
         }
 
         function switchAuthTab(tab) {
-            const sBtn = document.getElementById('tab-btn-signup'), lBtn = document.getElementById('tab-btn-login');
-            const sForm = document.getElementById('auth-form-signup'), lForm = document.getElementById('auth-form-login');
-            if (!sBtn || !lBtn || !sForm || !lForm) return;
-            if (tab === 'signup') {
-                sBtn.className = 'py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white';
-                lBtn.className = 'py-2.5 rounded-xl text-sm font-semibold text-slate-400';
-                sForm.classList.remove('hidden'); lForm.classList.add('hidden');
-            } else {
-                lBtn.className = 'py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white';
-                sBtn.className = 'py-2.5 rounded-xl text-sm font-semibold text-slate-400';
-                lForm.classList.remove('hidden'); sForm.classList.add('hidden');
-            }
+            const signup = tab === 'signup';
+            const on = 'py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white';
+            const off = 'py-2.5 rounded-xl text-sm font-semibold text-slate-400';
+            $('tab-btn-signup').className = signup ? on : off;
+            $('tab-btn-login').className = signup ? off : on;
+            $('auth-form-signup').classList.toggle('hidden', !signup);
+            $('auth-form-login').classList.toggle('hidden', signup);
         }
 
         function updateHeaderAuthUI() {
-            const d = document.getElementById('header-auth-desktop'), m = document.getElementById('header-auth-mobile');
-            if (!d || !m) return;
+            const d = $('header-auth-desktop'), m = $('header-auth-mobile');
             if (getLoggedMistri()) {
                 d.innerHTML = `<button type="button" onclick="navigateTo('mistri-dashboard')" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold text-white">ড্যাশবোর্ড</button>`;
-                m.classList.remove('hidden');
                 m.innerHTML = `<button type="button" onclick="navigateTo('mistri-dashboard'); toggleMobileMenu();" class="w-full btn-primary py-2.5 rounded-xl text-center text-sm font-semibold text-white">ড্যাশবোর্ড</button>`;
+                m.classList.remove('hidden');
             } else {
-                d.innerHTML = `<button type="button" onclick="navigateTo('mistri-signup')" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold text-white">👷 মিস্ত্রি/টেকনিশিয়ান হিসেবে যোগ দিন</button>`;
-                m.classList.add('hidden');
+                d.innerHTML = `<button type="button" onclick="navigateTo('mistri-signup')" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold text-white">মিস্ত্রি হিসেবে যোগ দিন</button>`;
                 m.innerHTML = '';
+                m.classList.add('hidden');
             }
         }
 
+        function logoutAdmin() {
+            setAdmin(null);
+            showToast('Admin লগআউট সম্পন্ন হয়েছে।', 'info');
+            navigateTo('home');
+        }
+        function logoutMistri() {
+            setLoggedMistri(null);
+            showToast('লগআউট সম্পন্ন হয়েছে।', 'info');
+            navigateTo('home');
+        }
+
+        // ---------- ছবি আপলোড ----------
         let pendingUploads = { profile: null, nidFront: null, nidBack: null };
 
-        // ছবি কম্প্রেস করে ছোট Base64 বানানো (Firebase/localStorage দ্রুত ও নিরাপদ রাখতে)
-        function compressImageToDataUrl(file, maxDim = 900, quality = 0.72) {
+        function compressImageToDataUrl(file, maxDim) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onerror = () => reject(new Error('File read failed'));
                 reader.onload = (ev) => {
                     const img = new Image();
-                    img.onerror = () => resolve(ev.target.result);
+                    img.onerror = () => reject(new Error('Invalid image'));
                     img.onload = () => {
-                        try {
-                            let w = img.width || maxDim;
-                            let h = img.height || maxDim;
-                            if (w > h && w > maxDim) {
-                                h = Math.round((h * maxDim) / w);
-                                w = maxDim;
-                            } else if (h >= w && h > maxDim) {
-                                w = Math.round((w * maxDim) / h);
-                                h = maxDim;
-                            }
-                            const canvas = document.createElement('canvas');
-                            canvas.width = w;
-                            canvas.height = h;
-                            const ctx = canvas.getContext('2d');
-                            if (!ctx) return resolve(ev.target.result);
-                            ctx.drawImage(img, 0, 0, w, h);
-                            resolve(canvas.toDataURL('image/jpeg', quality));
-                        } catch (_) {
-                            resolve(ev.target.result);
-                        }
+                        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', 0.72));
                     };
                     img.src = ev.target.result;
                 };
@@ -1031,111 +915,96 @@
         }
 
         async function previewUploadImage(event, key) {
-            const file = event.target.files?.[0];
-            const box = document.getElementById(`${key}-preview-box`);
-            const img = document.getElementById(`${key}-preview-img`);
-            if (!file) { pendingUploads[key] = null; box?.classList.add('hidden'); return; }
-            if (!file.type.startsWith('image/')) { showToast('শুধুমাত্র ছবির ফাইল (JPG/PNG) দিন।', 'error'); event.target.value = ''; return; }
-            if (file.size > 6 * 1024 * 1024) { showToast('ছবির সাইজ ৬ MB-এর কম হতে হবে।', 'warning'); event.target.value = ''; return; }
+            const input = event.target;
+            const file = input.files?.[0];
+            const box = $(`${key}-preview-box`);
+            pendingUploads[key] = null;
+            box.classList.add('hidden');
+            if (!file) return;
+            if (!file.type.startsWith('image/')) { input.value = ''; return showToast('শুধুমাত্র ছবির ফাইল (JPG/PNG) দিন।', 'error'); }
+            if (file.size > 6 * 1024 * 1024) { input.value = ''; return showToast('ছবির সাইজ ৬ MB-এর কম হতে হবে।', 'warning'); }
             try {
-                const compressed = await compressImageToDataUrl(file, key === 'profile' ? 600 : 900, 0.72);
-                pendingUploads[key] = compressed;
-                if (img) img.src = compressed;
-                box?.classList.remove('hidden');
+                pendingUploads[key] = await compressImageToDataUrl(file, key === 'profile' ? 600 : 900);
+                $(`${key}-preview-img`).src = pendingUploads[key];
+                box.classList.remove('hidden');
             } catch (err) {
-                console.warn('Image preview error:', err);
-                showToast('ছবি প্রসেস করতে সমস্যা হয়েছে।', 'error');
+                console.warn('Image error:', err);
+                input.value = '';
+                showToast('ছবি প্রসেস করতে সমস্যা হয়েছে।', 'error');
             }
         }
 
-        function logoutAdmin() {
-            setAdminLoggedIn(false);
-            showToast('Admin লগআউট সম্পন্ন হয়েছে।', 'info');
-            navigateTo('home');
-        }
-
-        function logoutMistri() {
-            setLoggedMistri(null);
-            showToast('লগআউট সম্পন্ন হয়েছে।', 'info');
-            navigateTo('home');
-        }
-
+        // ---------- মিস্ত্রি ড্যাশবোর্ড ----------
         async function renderMistriDashboard() {
-            await loadFromFirebase();
-            const m = getLoggedMistri(); if (!m) return;
-            document.getElementById('dash-name').textContent = m.name;
-            document.getElementById('dash-worktype').textContent = m.workType;
-            document.getElementById('dash-phone').textContent = m.phone;
-            const jobs = getJobs();
-            const avail = jobs.filter(j => j.status === 'pending');
-            const mine = jobs.filter(j => j.assignedMistriId === m.id);
-            const unconfirmedJob = mine.find(j => j.commissionStatus !== 'confirmed');
+            if (!await loadMistriData()) return;
+            if (!getLoggedMistri()) return;
+            const m = myProfile;
+            if (!m) {
+                setLoggedMistri(null);
+                navigateTo('mistri-login');
+                return showToast('আপনার অ্যাকাউন্টটি এখন সক্রিয় নয়।', 'warning');
+            }
+            $('dash-name').textContent = m.name;
+            $('dash-worktype').textContent = m.workType;
+            $('dash-phone').textContent = m.phone;
+            const avail = dbJobs.filter(j => j.status === 'pending');
+            const mine = dbJobs.filter(j => j.assignedMistriId === m.id);
+            const unconfirmed = mine.find(j => j.commissionStatus !== 'confirmed');
 
-            document.getElementById('dash-available-jobs').innerHTML = avail.length ? avail.map(j => `
-                <div class="glass-card rounded-2xl p-5 border ${unconfirmedJob ? 'border-red-500/35 opacity-80' : 'border-amber-500/25'}">
+            $('dash-available-jobs').innerHTML = avail.length ? avail.map(j => `
+                <div class="glass-card rounded-2xl p-5 border ${unconfirmed ? 'border-red-500/35 opacity-80' : 'border-amber-500/25'}">
                     <div class="text-xs font-bold text-cyan-300 mb-1">${j.id}</div>
-                    <h4 class="font-bold text-white">${j.category}</h4>
-                    <p class="text-sm text-slate-300 mt-1">${j.details}</p>
-                    ${unconfirmedJob
+                    <h4 class="font-bold text-white">${esc(j.category)}</h4>
+                    <p class="text-sm text-slate-300 mt-1">${esc(j.details)}</p>
+                    ${unconfirmed
                         ? `<div class="mt-3 p-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-xs font-semibold">
-                            <i class="fa-solid fa-lock mr-1"></i> আগের কাজ (${unconfirmedJob.id})-এর কমিশন Admin কনফার্ম না করা পর্যন্ত নতুন কাজ গ্রহণ করা যাবে না।
+                            <i class="fa-solid fa-lock mr-1"></i> আগের কাজ (${unconfirmed.id})-এর কমিশন Admin কনফার্ম না করা পর্যন্ত নতুন কাজ গ্রহণ করা যাবে না।
                            </div>`
                         : `<button type="button" onclick="acceptJob('${j.id}')" class="btn-primary w-full mt-3 py-2 rounded-xl text-sm font-semibold text-white">কাজ গ্রহণ করুন</button>`
                     }
                 </div>`).join('') : `<div class="glass-card rounded-2xl p-5 text-center text-slate-400 text-sm">নতুন কোনো কাজ নেই।</div>`;
 
-            document.getElementById('dash-my-jobs').innerHTML = mine.length ? mine.map(j => {
-                const partsVal = Number(j.partsCost) || 0;
-                const laborVal = Number(j.laborCost) || 0;
-                const commissionVal = (j.siteCommission === undefined || j.siteCommission === null || j.siteCommission === '')
-                    ? 30
-                    : Math.max(30, Number(j.siteCommission) || 30);
-                const total = partsVal + laborVal + commissionVal;
-                const cleanPhone = String(j.customerPhone || '').replace(/[^0-9]/g, '').replace(/^88/, '');
-                const isCommissionLocked = j.commissionStatus === 'confirmed';
-                return `<div class="glass-card rounded-2xl p-5 border ${isCommissionLocked ? 'border-emerald-500/35' : 'border-cyan-500/35'}">
+            $('dash-my-jobs').innerHTML = mine.length ? mine.map(j => {
+                const commission = commissionOf(j);
+                const locked = j.commissionStatus === 'confirmed';
+                const trxInfo = `${esc(j.commissionMethod)} (TrxID: <span class="font-mono text-white">${esc(j.commissionTrxId)}</span>)`;
+                return `<div class="glass-card rounded-2xl p-5 border ${locked ? 'border-emerald-500/35' : 'border-cyan-500/35'}">
                     <div class="flex justify-between mb-2">
                         <span class="text-xs font-bold text-cyan-300">${j.id}</span>
                         <div class="flex items-center gap-1.5">
                             <select onchange="updateJobStatus('${j.id}', this.value)" class="text-xs rounded bg-slate-900 text-white px-2 py-1 border border-blue-500/30">
-                                <option value="accepted" ${j.status==='accepted'?'selected':''}>গৃহীত</option>
-                                <option value="in_progress" ${j.status==='in_progress'?'selected':''}>চলমান</option>
-                                <option value="completed" ${j.status==='completed'?'selected':''}>সম্পন্ন</option>
+                                ${['accepted', 'in_progress', 'completed'].map(s => `<option value="${s}" ${j.status === s ? 'selected' : ''}>${STATUS_LABEL[s]}</option>`).join('')}
                             </select>
-                            ${!isCommissionLocked
-                                ? `<button type="button" onclick="cancelAcceptedJob('${j.id}')" class="px-2 py-1 rounded bg-red-500/20 hover:bg-red-500/35 border border-red-500/40 text-red-200 text-xs transition">
-                                    বাতিল
-                                   </button>`
-                                : `<span class="px-2 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
-                                    <i class="fa-solid fa-lock mr-1"></i>লকড
-                                   </span>`
+                            ${locked
+                                ? `<span class="px-2 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold"><i class="fa-solid fa-lock mr-1"></i>লকড</span>`
+                                : `<button type="button" onclick="cancelAcceptedJob('${j.id}')" class="px-2 py-1 rounded bg-red-500/20 hover:bg-red-500/35 border border-red-500/40 text-red-200 text-xs transition">বাতিল</button>`
                             }
                         </div>
                     </div>
-                    <h4 class="font-bold text-white">${j.category}</h4>
-                    <p class="text-xs text-slate-300 mt-1">${j.details}</p>
+                    <h4 class="font-bold text-white">${esc(j.category)}</h4>
+                    <p class="text-xs text-slate-300 mt-1">${esc(j.details)}</p>
                     <div class="mt-2 p-2.5 rounded-xl bg-emerald-500/10 text-xs text-emerald-200 flex flex-wrap items-center justify-between gap-2">
-                        <span>গ্রাহক: ${j.customerName} | মোবাইল: ${j.customerPhone} | ঠিকানা: ${j.address}</span>
-                        <a href="https://wa.me/88${cleanPhone}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600/30 border border-emerald-400/40 text-emerald-200 font-semibold hover:bg-emerald-600/40 transition"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp</a>
+                        <span>গ্রাহক: ${esc(j.customerName)} | মোবাইল: ${esc(j.customerPhone)} | ঠিকানা: ${esc(j.address)}</span>
+                        <a href="https://wa.me/88${normalizePhone(j.customerPhone)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600/30 border border-emerald-400/40 text-emerald-200 font-semibold hover:bg-emerald-600/40 transition"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp</a>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">
                         <div>
                             <label class="block text-[11px] text-slate-400 mb-0.5">মালামাল (৳)</label>
-                            <input type="number" id="parts-${j.id}" min="0" value="${partsVal}" placeholder="মালামাল" class="w-full px-2 py-1 rounded bg-slate-900 text-xs text-white border border-blue-500/30">
+                            <input type="number" id="parts-${j.id}" min="0" value="${Number(j.partsCost) || 0}" class="w-full px-2 py-1 rounded bg-slate-900 text-xs text-white border border-blue-500/30">
                         </div>
                         <div>
                             <label class="block text-[11px] text-slate-400 mb-0.5">মজুরি (৳)</label>
-                            <input type="number" id="labor-${j.id}" min="0" value="${laborVal}" placeholder="মজুরি" class="w-full px-2 py-1 rounded bg-slate-900 text-xs text-white border border-blue-500/30">
+                            <input type="number" id="labor-${j.id}" min="0" value="${Number(j.laborCost) || 0}" class="w-full px-2 py-1 rounded bg-slate-900 text-xs text-white border border-blue-500/30">
                         </div>
                         <div>
                             <label class="block text-[11px] text-amber-300 mb-0.5">সাইট কমিশন (মিনিমাম ৳৩০)</label>
-                            <input type="number" id="commission-${j.id}" min="30" step="1" value="${commissionVal}" placeholder="কমিশন (min 30)" class="w-full px-2 py-1 rounded bg-slate-900 text-xs text-amber-200 border border-amber-500/40">
+                            <input type="number" id="commission-${j.id}" min="30" step="1" value="${commission}" ${locked ? 'disabled' : ''} class="w-full px-2 py-1 rounded bg-slate-900 text-xs text-amber-200 border border-amber-500/40">
                         </div>
                     </div>
                     <div class="flex justify-between items-center mt-2.5">
                         <div class="text-xs text-slate-300">
-                            <span class="text-sm font-bold text-cyan-300">মোট: ৳ ${total}</span>
-                            <span class="text-[11px] text-amber-300 ml-1">(কমিশন: ৳ ${commissionVal})</span>
+                            <span class="text-sm font-bold text-cyan-300">মোট: ৳ ${totalOf(j)}</span>
+                            <span class="text-[11px] text-amber-300 ml-1">(কমিশন: ৳ ${commission})</span>
                         </div>
                         <button type="button" onclick="saveJobBill('${j.id}')" class="px-3 py-1 rounded bg-blue-600 hover:bg-blue-500 text-xs text-white transition">সেভ</button>
                     </div>
@@ -1145,647 +1014,466 @@
                             <span class="text-white font-mono">01772020168</span>
                         </div>
                         <div class="text-slate-300 flex flex-wrap items-center justify-between gap-2">
-                            <span>প্রদেয় কমিশন: <strong class="text-amber-200">৳ ${commissionVal}</strong></span>
+                            <span>প্রদেয় কমিশন: <strong class="text-amber-200">৳ ${commission}</strong></span>
                             <button type="button" onclick="copyCommissionNumber('01772020168')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-semibold transition">
                                 <i class="fa-regular fa-copy mr-1"></i>নম্বর কপি
                             </button>
                         </div>
                         <div class="text-[11px] text-slate-400">Send Money করুন <span class="text-cyan-300 font-mono">01772020168</span> নম্বরে (রেফারেন্সে টিকিট আইডি <span class="text-white font-semibold">${j.id}</span> দিন)।</div>
-                        ${isCommissionLocked
-                            ? `<div class="mt-2 p-2 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-semibold flex items-center gap-1.5">
-                                <i class="fa-solid fa-circle-check"></i> ✅ কমিশন পরিশোধিত (Confirmed) — ${j.commissionMethod || ''} ${j.commissionTrxId ? `(TrxID: ${j.commissionTrxId})` : ''}
-                               </div>`
-                            : j.commissionStatus === 'submitted'
-                                ? `<div class="mt-2 p-2 rounded-lg bg-blue-500/20 border border-blue-400/40 text-blue-200 font-medium space-y-2">
-                                    <div>⏳ যাচাইয়ের অপেক্ষায় (Pending Verification) — ${j.commissionMethod || ''} (TrxID: <span class="font-mono text-white">${j.commissionTrxId || ''}</span>)</div>
-                                    <button type="button" onclick="reopenCommissionForm('${j.id}')" class="px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-blue-400/40 text-cyan-200 text-[11px] font-semibold transition">
-                                        TrxID পরিবর্তন / আবার জমা দিন
-                                    </button>
-                                   </div>`
-                                : ''
+                        ${locked
+                            ? `<div class="mt-2 p-2 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i> কমিশন পরিশোধিত (Confirmed) ${j.commissionTrxId ? '— ' + trxInfo : ''}</div>`
+                            : `${j.commissionStatus === 'submitted'
+                                ? `<div class="mt-2 p-2 rounded-lg bg-blue-500/20 border border-blue-400/40 text-blue-200 font-medium">যাচাইয়ের অপেক্ষায় — ${trxInfo}<br>ভুল হলে নিচে সঠিক TrxID দিয়ে আবার জমা দিন।</div>`
+                                : ''}
+                            <div class="mt-2 pt-2 border-t border-amber-500/25 space-y-2">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <select id="comm-method-${j.id}" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-amber-500/35 text-xs text-white">
+                                        <option value="bKash" ${j.commissionMethod === 'bKash' ? 'selected' : ''}>বিকাশ (bKash)</option>
+                                        <option value="Nagad" ${j.commissionMethod === 'Nagad' ? 'selected' : ''}>নগদ (Nagad)</option>
+                                        <option value="Rocket" ${j.commissionMethod === 'Rocket' ? 'selected' : ''}>রকেট (Rocket)</option>
+                                    </select>
+                                    <input type="text" id="comm-trx-${j.id}" value="${esc(j.commissionTrxId)}" placeholder="Transaction ID (TrxID) লিখুন" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-amber-500/35 text-xs text-white">
+                                </div>
+                                <button type="button" onclick="submitCommissionPayment('${j.id}')" class="w-full py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
+                                    <i class="fa-solid fa-paper-plane mr-1"></i> কমিশন জমা দিন (TrxID পাঠান)
+                                </button>
+                            </div>`
                         }
-                        <div class="mt-2 pt-2 border-t border-amber-500/25 space-y-2">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <select id="comm-method-${j.id}" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-amber-500/35 text-xs text-white">
-                                    <option value="bKash" ${j.commissionMethod === 'bKash' ? 'selected' : ''}>বিকাশ (bKash)</option>
-                                    <option value="Nagad" ${j.commissionMethod === 'Nagad' ? 'selected' : ''}>নগদ (Nagad)</option>
-                                    <option value="Rocket" ${j.commissionMethod === 'Rocket' ? 'selected' : ''}>রকেট (Rocket)</option>
-                                </select>
-                                <input type="text" id="comm-trx-${j.id}" value="${j.commissionTrxId || ''}" placeholder="Transaction ID (TrxID) লিখুন" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-amber-500/35 text-xs text-white">
-                            </div>
-                            <button type="button" onclick="submitCommissionPayment('${j.id}')" class="w-full py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
-                                <i class="fa-solid fa-paper-plane mr-1"></i> ${isCommissionLocked ? 'নতুন কমিশন / TrxID জমা দিন' : 'কমিশন জমা দিন (TrxID পাঠান)'}
-                            </button>
-                        </div>
                     </div>
                 </div>`;
             }).join('') : `<div class="glass-card rounded-2xl p-5 text-center text-slate-400 text-sm">আপনার কোনো গৃহীত কাজ নেই।</div>`;
         }
 
+        // মিস্ত্রির নিজের কাজ বদলানোর সাধারণ ফাংশন
+        async function changeMyJob(id, change, message, type = 'success') {
+            if (!await loadMistriData()) return;
+            const job = myProfile && dbJobs.find(j => j.id === id && j.assignedMistriId === myProfile.id);
+            if (!job) return renderMistriDashboard();
+            const fields = change(job);
+            if (!fields) return;
+            const changes = {};
+            Object.entries(fields).forEach(([key, value]) => { changes[`jobs/${id}/${key}`] = value; });
+            const token = await tokenFor('mistri');
+            // কাজ বাতিল করলে "চলমান কাজ" লকও খুলে দিতে হয়
+            if (fields.assignedMistriId === null && await dbGet(`activeJob/${myProfile.id}`, token) === id) {
+                changes[`activeJob/${myProfile.id}`] = null;
+            }
+            if (!await dbPatch(changes, token)) return;
+            showToast(message, type);
+            renderMistriDashboard();
+        }
+
         function submitCommissionPayment(id) {
-            const m = getLoggedMistri();
-            if (!m) return;
-            const jobs = getJobs();
-            const j = jobs.find(x => x.id === id && x.assignedMistriId === m.id);
-            if (!j) return;
-            const method = document.getElementById(`comm-method-${id}`)?.value || 'bKash';
-            const trxId = (document.getElementById(`comm-trx-${id}`)?.value || '').trim();
-            if (!trxId) {
-                return showToast('দয়া করে Transaction ID (TrxID) লিখুন!', 'warning');
-            }
-            j.commissionMethod = method;
-            j.commissionTrxId = trxId;
-            j.commissionStatus = 'submitted';
-            j.commissionSubmittedAt = new Date().toISOString();
-            saveJobs(jobs);
-            showToast(`কাজ ${id}-এর কমিশন তথ্য (${method}: ${trxId}) জমা হয়েছে! Admin যাচাই করে কনফার্ম করবেন।`, 'success');
-            renderMistriDashboard();
+            const method = val(`comm-method-${id}`) || 'bKash';
+            const trxId = val(`comm-trx-${id}`).slice(0, 60);
+            if (!trxId) return showToast('দয়া করে Transaction ID (TrxID) লিখুন!', 'warning');
+            changeMyJob(id, j => j.commissionStatus !== 'confirmed' && { commissionMethod: method, commissionTrxId: trxId, commissionStatus: 'submitted', commissionSubmittedAt: new Date().toISOString() },
+                `কাজ ${id}-এর কমিশন তথ্য জমা হয়েছে! Admin যাচাই করে কনফার্ম করবেন।`);
         }
 
-        function reopenCommissionForm(id) {
-            const m = getLoggedMistri();
-            if (!m) return;
-            const jobs = getJobs();
-            const j = jobs.find(x => x.id === id && x.assignedMistriId === m.id);
-            if (!j) return;
-            j.commissionStatus = 'unpaid';
-            saveJobs(jobs);
-            showToast(`কাজ ${id}-এর TrxID ফর্ম আবার চালু হয়েছে।`, 'info');
-            renderMistriDashboard();
-        }
-
-        function copyCommissionNumber(num) {
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
-                    navigator.clipboard.writeText(num);
-                } else {
-                    const tmp = document.createElement('input');
-                    tmp.value = num;
-                    document.body.appendChild(tmp);
-                    tmp.select();
-                    document.execCommand('copy');
-                    tmp.remove();
-                }
-                showToast(`কমিশন নম্বর ${num} কপি হয়েছে!`, 'success');
-            } catch (_) {
-                showToast(`নম্বর: ${num}`, 'info');
-            }
-        }
-
-        function acceptJob(id) {
-            const m = getLoggedMistri();
+        async function acceptJob(id) {
+            if (!await loadMistriData()) return;
+            const m = myProfile;
             if (!m) return showToast('আগে মিস্ত্রি হিসেবে লগইন করুন!', 'warning');
-            const jobs = getJobs();
-            const unconfirmed = jobs.find(j => j.assignedMistriId === m.id && j.commissionStatus !== 'confirmed');
-            if (unconfirmed) {
-                return showToast(`আগের কাজ (${unconfirmed.id})-এর কমিশন Admin কনফার্ম না করা পর্যন্ত নতুন কাজ গ্রহণ করা যাবে না!`, 'error');
-            }
-            const job = jobs.find(j => j.id === id && j.status === 'pending');
-            if (!job) return showToast('কাজটি আর উপলব্ধ নেই।', 'warning');
-            job.status = 'accepted';
-            job.assignedMistriId = m.id;
-            if (job.siteCommission === undefined || job.siteCommission === null || job.siteCommission === '') {
-                job.siteCommission = 30;
-            }
-            saveJobs(jobs);
-            showToast(`কাজ ${id} গ্রহণ করা হয়েছে!`, 'success');
+            const unconfirmed = dbJobs.find(j => j.assignedMistriId === m.id && j.commissionStatus !== 'confirmed');
+            if (unconfirmed) return showToast(`আগের কাজ (${unconfirmed.id})-এর কমিশন Admin কনফার্ম না করা পর্যন্ত নতুন কাজ গ্রহণ করা যাবে না!`, 'error');
+            if (!dbJobs.some(j => j.id === id && j.status === 'pending')) { showToast('কাজটি আর উপলব্ধ নেই।', 'warning'); return renderMistriDashboard(); }
+            const ok = await dbPatch({
+                [`jobs/${id}/status`]: 'accepted',
+                [`jobs/${id}/assignedMistriId`]: m.id,
+                [`jobs/${id}/mistriName`]: m.name,
+                [`activeJob/${m.id}`]: id
+            }, await tokenFor('mistri'));
+            if (ok) showToast(`কাজ ${id} গ্রহণ করা হয়েছে!`);
             renderMistriDashboard();
         }
 
         function cancelAcceptedJob(id) {
-            const m = getLoggedMistri();
-            if (!m) return;
-            const jobs = getJobs();
-            const job = jobs.find(j => j.id === id && j.assignedMistriId === m.id);
-            if (!job) return;
-            if (job.commissionStatus === 'confirmed') {
-                return showToast('কমিশন কনফার্মড কাজ বাতিল করা যাবে না!', 'error');
-            }
-            job.status = 'pending';
-            job.assignedMistriId = null;
-            saveJobs(jobs);
-            showToast(`কাজ ${id} বাতিল করে আবার উন্মুক্ত করা হয়েছে।`, 'info');
-            renderMistriDashboard();
+            changeMyJob(id, j => j.commissionStatus !== 'confirmed' && {
+                status: 'pending', assignedMistriId: null, mistriName: null, partsCost: 0, laborCost: 0, siteCommission: 30,
+                commissionStatus: 'unpaid', commissionMethod: null, commissionTrxId: null, commissionSubmittedAt: null, commissionConfirmedAt: null
+            }, `কাজ ${id} বাতিল করে আবার উন্মুক্ত করা হয়েছে।`, 'info');
         }
 
         function updateJobStatus(id, newStatus) {
-            const m = getLoggedMistri();
-            if (!m) return;
-            const jobs = getJobs();
-            const job = jobs.find(j => j.id === id && j.assignedMistriId === m.id);
-            if (!job) return;
-            job.status = newStatus;
-            saveJobs(jobs);
-            showToast(`কাজ ${id}-এর স্ট্যাটাস আপডেট হয়েছে।`, 'success');
-            renderMistriDashboard();
+            changeMyJob(id, () => ({ status: newStatus }), `কাজ ${id}-এর স্ট্যাটাস আপডেট হয়েছে।`);
         }
 
         function saveJobBill(id) {
-            const m = getLoggedMistri();
-            if (!m) return;
-            const jobs = getJobs();
-            const job = jobs.find(j => j.id === id && j.assignedMistriId === m.id);
-            if (!job) return;
-            const parts = Math.max(0, Number(normalizeDigits(document.getElementById(`parts-${id}`)?.value || 0)) || 0);
-            const labor = Math.max(0, Number(normalizeDigits(document.getElementById(`labor-${id}`)?.value || 0)) || 0);
-            const rawComm = Number(normalizeDigits(document.getElementById(`commission-${id}`)?.value || 30)) || 30;
-            const commission = Math.max(30, rawComm);
-            job.partsCost = parts;
-            job.laborCost = labor;
-            job.siteCommission = commission;
-            saveJobs(jobs);
-            showToast(`কাজ ${id}-এর বিল ও কমিশন (৳${commission}) সেভ হয়েছে!`, 'success');
-            renderMistriDashboard();
+            const num = (field) => Number(normalizeDigits(val(`${field}-${id}`))) || 0;
+            const parts = Math.max(0, num('parts'));
+            const labor = Math.max(0, num('labor'));
+            const commission = Math.max(30, num('commission'));
+            changeMyJob(id, j => ({ partsCost: parts, laborCost: labor, ...(j.commissionStatus !== 'confirmed' && { siteCommission: commission }) }),
+                `কাজ ${id}-এর বিল সেভ হয়েছে!`);
+        }
+
+        // ---------- ফর্ম জমা ----------
+        // অনুমান করা যায় না এমন টিকিট আইডি
+        function newTicketId() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            return 'JOB-' + [...crypto.getRandomValues(new Uint8Array(8))].map(n => chars[n % chars.length]).join('');
         }
 
         async function handleCustomerJobSubmit(event) {
             event.preventDefault();
-            const name = (document.getElementById('cust-name')?.value || '').trim();
-            const phone = (document.getElementById('cust-phone')?.value || '').trim();
-            const category = (document.getElementById('cust-category')?.value || '').trim();
-            const address = (document.getElementById('cust-address')?.value || '').trim();
-            const details = (document.getElementById('cust-details')?.value || '').trim();
-            if (!name || !phone || !category || !address || !details) {
-                return showToast('সবগুলো প্রয়োজনীয় তথ্য পূরণ করুন।', 'warning');
+            const form = event.target;
+            const button = form.querySelector('[type="submit"]');
+            const contact = { customerName: val('cust-name'), customerPhone: val('cust-phone'), address: val('cust-address') };
+            const category = val('cust-category'), details = val('cust-details');
+            if (Object.values(contact).some(v => !v) || !category || !details) return showToast('সবগুলো প্রয়োজনীয় তথ্য পূরণ করুন।', 'warning');
+            button.disabled = true;
+            try {
+                const id = newTicketId();
+                const ok = await dbPatch({
+                    [`jobs/${id}`]: {
+                        category, details, status: 'pending', partsCost: 0, laborCost: 0, siteCommission: 30,
+                        commissionStatus: 'unpaid', createdAt: new Date().toISOString()
+                    },
+                    [`contacts/${id}`]: contact
+                });
+                if (!ok) return;
+                form.reset();
+                $('confirm-ticket-id').textContent = id;
+                $('job-confirmation-box').classList.remove('hidden');
+                showToast(`বুকিং সফল! টিকিট আইডি: ${id}`);
+            } finally {
+                button.disabled = false;
             }
-            const jobId = 'JOB-' + Math.floor(1000 + Math.random() * 9000);
-            const newJob = {
-                id: jobId,
-                customerName: name,
-                customerPhone: phone,
-                category,
-                address,
-                details,
-                status: 'pending',
-                assignedMistriId: null,
-                partsCost: 0,
-                laborCost: 0,
-                siteCommission: 30,
-                commissionStatus: 'unpaid',
-                createdAt: new Date().toISOString()
-            };
-            const jobs = getJobs();
-            jobs.unshift(newJob);
-            saveJobs(jobs);
-            event.target.reset();
-            const box = document.getElementById('job-confirmation-box');
-            const idEl = document.getElementById('confirm-ticket-id');
-            if (idEl) idEl.textContent = jobId;
-            if (box) box.classList.remove('hidden');
-            showToast(`বুকিং সফল! টিকিট আইডি: ${jobId}`, 'success');
         }
 
         async function handleMistriSignup(event) {
             event.preventDefault();
-            const name = (document.getElementById('ms-name')?.value || '').trim();
-            const phoneRaw = (document.getElementById('ms-phone')?.value || '').trim();
-            const phone = normalizePhone(phoneRaw);
-            const address = (document.getElementById('ms-address')?.value || '').trim();
-            const workType = (document.getElementById('ms-worktype')?.value || '').trim();
-            const password = (document.getElementById('ms-password')?.value || '').trim();
-            if (!name || !phone || !address || !workType || password.length < 4) {
-                return showToast('সব তথ্য সঠিকভাবে পূরণ করুন (পাসওয়ার্ড কমপক্ষে ৪ অক্ষর)।', 'warning');
+            const form = event.target;
+            const button = form.querySelector('[type="submit"]');
+            const name = val('ms-name'), address = val('ms-address'), workType = val('ms-worktype'), password = val('ms-password');
+            const phone = normalizePhone(val('ms-phone'));
+            if (!name || !address || !workType || !/^01\d{9}$/.test(phone) || password.length < 6) {
+                return showToast('সব তথ্য সঠিকভাবে পূরণ করুন (১১ সংখ্যার মোবাইল নম্বর, পাসওয়ার্ড কমপক্ষে ৬ অক্ষর)।', 'warning');
             }
             if (!pendingUploads.profile || !pendingUploads.nidFront || !pendingUploads.nidBack) {
-                return showToast('নিজের ছবি ও NID কার্ডের সামনের/পিছনের উভয় ছবি আপলোড করুন।', 'warning');
+                return showToast('নিজের ছবি ও NID কার্ডের সামনের/পিছনের উভয় ছবি আপলোড করুন।', 'warning');
             }
-            const mistris = getMistris();
-            if (mistris.some(m => normalizePhone(m.phone) === phone)) {
-                return showToast('এই মোবাইল নম্বর দিয়ে আগেই রেজিস্ট্রেশন করা আছে।', 'error');
+            button.disabled = true;
+            try {
+                let account;
+                try {
+                    account = await authRequest('signUp', phone + PHONE_DOMAIN, password);
+                } catch (err) {
+                    if (!String(err.message).startsWith('EMAIL_EXISTS')) return showToast(authMessage(err), 'error');
+                    // আগেরবার অর্ধেক পথে থেমে গেলে একই পাসওয়ার্ড দিয়ে শেষ করা যায়
+                    try { account = await authRequest('signInWithPassword', phone + PHONE_DOMAIN, password); }
+                    catch (_) { return showToast(authMessage(err), 'error'); }
+                    if (await dbGet(`mistris/${account.uid}`, account.idToken)) return showToast(authMessage(err), 'error');
+                }
+                const ok = await dbPatch({
+                    [`mistris/${account.uid}`]: { name, phone, address, workType, status: 'pending', createdAt: new Date().toISOString() },
+                    [`mistriDocs/${account.uid}`]: { profileImage: pendingUploads.profile, nidFrontImage: pendingUploads.nidFront, nidBackImage: pendingUploads.nidBack }
+                }, account.idToken);
+                if (!ok) return;
+                pendingUploads = { profile: null, nidFront: null, nidBack: null };
+                form.reset();
+                ['profile', 'nidFront', 'nidBack'].forEach(k => $(`${k}-preview-box`).classList.add('hidden'));
+                showToast('রেজিস্ট্রেশন জমা হয়েছে! Admin অনুমোদনের পর লগইন করতে পারবেন।');
+                switchAuthTab('login');
+            } catch (err) {
+                console.warn('Signup failed:', err);
+                showToast(NET_ERROR, 'error');
+            } finally {
+                button.disabled = false;
             }
-            const newMistri = {
-                id: 'MST-' + Date.now(),
-                name,
-                phone: phoneRaw,
-                address,
-                workType,
-                password,
-                status: 'pending',
-                suspendedUntil: null,
-                profileImage: pendingUploads.profile,
-                nidFrontImage: pendingUploads.nidFront,
-                nidBackImage: pendingUploads.nidBack,
-                createdAt: new Date().toISOString()
-            };
-            mistris.unshift(newMistri);
-            saveMistris(mistris);
-            pendingUploads = { profile: null, nidFront: null, nidBack: null };
-            event.target.reset();
-            ['profile', 'nidFront', 'nidBack'].forEach(k => document.getElementById(`${k}-preview-box`)?.classList.add('hidden'));
-            showToast('রেজিস্ট্রেশন জমা হয়েছে! Admin অনুমোদনের পর লগইন করতে পারবেন।', 'success');
-            switchAuthTab('login');
         }
 
         async function handleMistriLogin(event) {
             event.preventDefault();
-            const phoneInput = (document.getElementById('ml-phone')?.value || '').trim();
-            const passInput = (document.getElementById('ml-password')?.value || '').trim();
-            const normPhone = normalizePhone(phoneInput);
-            const feedback = document.getElementById('login-feedback');
-
-            const showLoginErr = (msg) => {
-                if (feedback) {
-                    feedback.className = 'mb-4 p-3 rounded-xl text-sm bg-red-500/15 border border-red-500/40 text-red-200';
-                    feedback.textContent = msg;
-                    feedback.classList.remove('hidden');
-                }
+            const form = event.target;
+            const phone = normalizePhone(val('ml-phone'));
+            const password = val('ml-password');
+            const feedback = $('login-feedback');
+            const fail = (msg) => {
+                feedback.className = 'mb-4 p-3 rounded-xl text-sm bg-red-500/15 border border-red-500/40 text-red-200';
+                feedback.textContent = msg;
                 showToast(msg, 'error');
             };
-
-            if (normPhone === ADMIN_LOGIN_PHONE && passInput === ADMIN_PASSCODE) {
-                setAdminLoggedIn(true);
-                showToast('Admin প্যানেলে স্বাগতম!', 'success');
-                navigateTo('admin-panel');
-                return;
+            try {
+                const account = await authRequest('signInWithPassword', phone + PHONE_DOMAIN, password);
+                const m = await dbGet(`mistris/${account.uid}`, account.idToken);
+                if (!m) return fail('এই অ্যাকাউন্টের রেজিস্ট্রেশন পাওয়া যায়নি। আবার রেজিস্ট্রেশন করুন।');
+                if (!isActive(m)) return fail(m.status === 'suspended' ? 'আপনার অ্যাকাউন্ট সাময়িকভাবে সাসপেন্ড করা হয়েছে।' : 'আপনার অ্যাকাউন্টটি এখনো Admin থেকে অনুমোদিত হয়নি।');
+                feedback.classList.add('hidden');
+                form.reset();
+                setLoggedMistri(account);
+                showToast(`স্বাগতম, ${m.name}!`);
+                navigateTo('mistri-dashboard');
+            } catch (err) {
+                fail(authMessage(err));
             }
-
-            await loadFromFirebase();
-            const mistris = getMistris();
-            const mistri = mistris.find(m => normalizePhone(m.phone) === normPhone && String(m.password) === passInput);
-            if (!mistri) {
-                return showLoginErr('মোবাইল নম্বর বা পাসওয়ার্ড সঠিক নয়।');
-            }
-            if (mistri.status === 'suspended' && (!mistri.suspendedUntil || Date.now() < mistri.suspendedUntil)) {
-                return showLoginErr('আপনার অ্যাকাউন্ট সাময়িকভাবে সাসপেন্ড করা হয়েছে।');
-            }
-            if (mistri.status !== 'approved') {
-                return showLoginErr('আপনার অ্যাকাউন্টটি এখনো Admin থেকে অনুমোদিত হয়নি।');
-            }
-            if (feedback) feedback.classList.add('hidden');
-            setLoggedMistri(mistri);
-            showToast(`স্বাগতম, ${mistri.name}!`, 'success');
-            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
-            document.getElementById('view-mistri-dashboard')?.classList.add('active');
-            renderMistriDashboard();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function handleAdminLogin(event) {
+        async function handleAdminLogin(event) {
             event.preventDefault();
-            const email = (document.getElementById('admin-user')?.value || '').trim().toLowerCase();
-            const pass = (document.getElementById('admin-pass')?.value || '').trim();
-            const fb = document.getElementById('admin-login-feedback');
-            if (email === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASSCODE) {
-                if (fb) fb.classList.add('hidden');
-                setAdminLoggedIn(true);
-                showToast('Admin লগইন সফল!', 'success');
+            const form = event.target;
+            const fb = $('admin-login-feedback');
+            try {
+                const account = await authRequest('signInWithPassword', val('admin-user'), val('admin-pass'));
+                // Admin কিনা তা ডেটাবেসের admins তালিকা থেকে যাচাই হয়
+                if (await dbGet(`admins/${account.uid}`, account.idToken) !== true) throw new Error('INVALID_LOGIN_CREDENTIALS');
+                fb.classList.add('hidden');
+                form.reset();
+                setAdmin(account);
+                showToast('Admin লগইন সফল!');
                 navigateTo('admin-panel');
-            } else {
-                if (fb) {
-                    fb.textContent = 'ভুল জিমেইল বা পাসওয়ার্ড!';
-                    fb.classList.remove('hidden');
-                }
-                showToast('ভুল জিমেইল বা পাসওয়ার্ড!', 'error');
+            } catch (err) {
+                fb.textContent = authMessage(err);
+                fb.classList.remove('hidden');
+                showToast(authMessage(err), 'error');
             }
         }
 
+        // ---------- Admin প্যানেল ----------
         async function renderAdminPanel() {
-            await loadFromFirebase();
-            const mistris = getMistris();
-            const jobs = getJobs();
+            if (!await loadAdminData()) return;
+            const stat = (value, label, color) => `<div class="p-3 rounded-xl bg-slate-900/80 border border-blue-500/25 text-center"><div class="text-lg font-bold ${color}">${value}</div><div class="text-[11px] text-slate-400">${label}</div></div>`;
+            const countM = (s) => dbMistris.filter(m => m.status === s).length;
+            const countJ = (...s) => dbJobs.filter(j => s.includes(j.status)).length;
 
-            const statsEl = document.getElementById('admin-stats');
-            if (statsEl) {
-                statsEl.innerHTML = `
-                    <div class="glass-card rounded-2xl p-4 text-center"><div class="text-2xl font-bold text-white">${mistris.length}</div><div class="text-xs text-slate-400">মোট মিস্ত্রি</div></div>
-                    <div class="glass-card rounded-2xl p-4 text-center"><div class="text-2xl font-bold text-amber-300">${mistris.filter(m=>m.status==='pending').length}</div><div class="text-xs text-slate-400">অপেক্ষমাণ</div></div>
-                    <div class="glass-card rounded-2xl p-4 text-center"><div class="text-2xl font-bold text-emerald-300">${mistris.filter(m=>m.status==='approved').length}</div><div class="text-xs text-slate-400">অনুমোদিত</div></div>`;
-            }
+            $('admin-stats').innerHTML =
+                stat(dbMistris.length, 'মোট মিস্ত্রি', 'text-white') +
+                stat(countM('pending'), 'অপেক্ষমাণ', 'text-amber-300') +
+                stat(countM('approved'), 'অনুমোদিত', 'text-emerald-300');
 
-            const mistriListEl = document.getElementById('admin-mistri-list');
-            if (mistriListEl) {
-                mistriListEl.innerHTML = mistris.length ? mistris.map(m => {
-              const isSuspended = m.status === 'suspended' && (!m.suspendedUntil || Date.now() < m.suspendedUntil);
-                    const dueJobs = jobs.filter(j => j.assignedMistriId === m.id && j.status === 'completed' && j.commissionStatus !== 'confirmed');
-                    const dueAmount = dueJobs.reduce((sum, j) => {
-                        const c = (j.siteCommission === undefined || j.siteCommission === null || j.siteCommission === '') ? 30 : Math.max(30, Number(j.siteCommission) || 30);
-                        return sum + c;
-                    }, 0);
-                    return `
-                    <div class="p-4 rounded-xl bg-slate-900/75 border border-blue-500/20 space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <div class="font-bold text-white">${m.name} <span class="text-xs text-cyan-300">(${m.workType})</span></div>
-                                <div class="text-xs text-slate-400">মোবাইল: ${m.phone} • ঠিকানা: ${m.address || 'N/A'}</div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                ${dueAmount > 0 ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-500/20 border border-red-500/40 text-red-300">কমিশন বকেয়া: ৳ ${dueAmount}</span>` : ''}
-                                <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${m.status === 'approved' ? 'bg-emerald-500/20 text-emerald-300' : isSuspended ? 'bg-red-500/20 text-red-300' : 'bg-amber-500/20 text-amber-300'}">${m.status === 'approved' ? 'অনুমোদিত' : isSuspended ? 'সাসপেন্ড' : 'অপেক্ষমাণ'}</span>
-                            </div>
+            $('admin-mistri-list').innerHTML = dbMistris.length ? dbMistris.map(m => {
+                const approved = m.status === 'approved';
+                const suspended = m.status === 'suspended';
+                const due = dbJobs
+                    .filter(j => j.assignedMistriId === m.id && j.status === 'completed' && j.commissionStatus !== 'confirmed')
+                    .reduce((sum, j) => sum + commissionOf(j), 0);
+                return `
+                <div class="p-4 rounded-xl bg-slate-900/75 border border-blue-500/20 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-white">${esc(m.name)} <span class="text-xs text-cyan-300">(${esc(m.workType)})</span></div>
+                            <div class="text-xs text-slate-400">মোবাইল: ${esc(m.phone)} • ঠিকানা: ${esc(m.address || 'N/A')}</div>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 text-xs">
-                            <span class="text-slate-400">পাসওয়ার্ড: <strong id="admin-pass-${m.id}" data-password="${m.password || ''}" data-visible="false" class="font-mono text-cyan-200">••••••</strong></span>
-                            <button type="button" onclick="toggleAdminMistriPassword('${m.id}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">দেখুন</button>
-                            <button type="button" onclick="resetAdminMistriPassword('${m.id}')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 transition">রিসেট</button>
-                            <button type="button" onclick="toggleMistriNid('${m.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 transition"><i class="fa-solid fa-id-card mr-1"></i>ছবি ও NID</button>
-                            ${m.status !== 'approved' ? `<button type="button" onclick="approveMistri('${m.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">অনুমোদন</button>` : ''}
-                            ${!isSuspended
-                                ? `<button type="button" onclick="suspendMistri('${m.id}', 7)" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 transition">৭ দিন সাসপেন্ড</button>`
-                                : `<button type="button" onclick="approveMistri('${m.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 transition">আন-সাসপেন্ড</button>`
-                            }
-                            <button type="button" onclick="deleteMistri('${m.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-400/40 text-red-200 transition">ডিলিট</button>
+                        <div class="flex items-center gap-2">
+                            ${due > 0 ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-500/20 border border-red-500/40 text-red-300">কমিশন বকেয়া: ৳ ${due}</span>` : ''}
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${approved ? 'bg-emerald-500/20 text-emerald-300' : suspended ? 'bg-red-500/20 text-red-300' : 'bg-amber-500/20 text-amber-300'}">${approved ? 'অনুমোদিত' : suspended ? 'সাসপেন্ড' : 'অপেক্ষমাণ'}</span>
                         </div>
-                    </div>`;
-                }).join('') : `<div class="text-center text-slate-400 text-sm py-6">এখনো কোনো মিস্ত্রি রেজিস্ট্রেশন করেনি।</div>`;
-            }
-
-            const jobStatsEl = document.getElementById('admin-jobs-stats');
-            if (jobStatsEl) {
-                const pendingCount = jobs.filter(j => j.status === 'pending').length;
-                const activeCount = jobs.filter(j => j.status === 'accepted' || j.status === 'in_progress').length;
-                const doneCount = jobs.filter(j => j.status === 'completed').length;
-                const dueCommTotal = jobs
-                    .filter(j => j.commissionStatus !== 'confirmed')
-                    .reduce((sum, j) => sum + ((j.siteCommission === undefined || j.siteCommission === null || j.siteCommission === '') ? 30 : Math.max(30, Number(j.siteCommission) || 30)), 0);
-                jobStatsEl.innerHTML = `
-                    <div class="p-3 rounded-xl bg-slate-900/80 border border-amber-500/25 text-center"><div class="text-lg font-bold text-amber-300">${pendingCount}</div><div class="text-[11px] text-slate-400">অপেক্ষমাণ কাজ</div></div>
-                    <div class="p-3 rounded-xl bg-slate-900/80 border border-cyan-500/25 text-center"><div class="text-lg font-bold text-cyan-300">${activeCount}</div><div class="text-[11px] text-slate-400">চলমান কাজ</div></div>
-                    <div class="p-3 rounded-xl bg-slate-900/80 border border-emerald-500/25 text-center"><div class="text-lg font-bold text-emerald-300">${doneCount}</div><div class="text-[11px] text-slate-400">সম্পন্ন কাজ</div></div>
-                    <div class="p-3 rounded-xl bg-slate-900/80 border border-red-500/25 text-center"><div class="text-lg font-bold text-red-300">৳ ${dueCommTotal}</div><div class="text-[11px] text-slate-400">অকনফার্মড কমিশন</div></div>`;
-            }
-
-            const jobsListEl = document.getElementById('admin-jobs-list');
-            if (jobsListEl) {
-                const statusLabel = { pending: 'অপেক্ষমাণ', accepted: 'গৃহীত', in_progress: 'চলমান', completed: 'সম্পন্ন' };
-                jobsListEl.innerHTML = jobs.length ? jobs.map(j => {
-                    const mistri = mistris.find(m => m.id === j.assignedMistriId);
-                    const commVal = (j.siteCommission === undefined || j.siteCommission === null || j.siteCommission === '') ? 30 : Math.max(30, Number(j.siteCommission) || 30);
-                    const totalBill = (Number(j.partsCost) || 0) + (Number(j.laborCost) || 0) + commVal;
-                    const isConfirmed = j.commissionStatus === 'confirmed';
-                    return `
-                    <div class="p-4 rounded-xl bg-slate-900/80 border ${isConfirmed ? 'border-emerald-500/30' : 'border-blue-500/25'} space-y-2.5">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <span class="text-xs font-bold text-cyan-300">${j.id}</span>
-                                <span class="text-sm font-bold text-white ml-2">${j.category}</span>
-                                <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] bg-blue-500/20 text-blue-200">${statusLabel[j.status] || j.status}</span>
-                            </div>
-                            <div class="text-xs text-slate-300">মোট বিল: <strong class="text-cyan-300">৳ ${totalBill}</strong> • কমিশন: <strong class="text-amber-300">৳ ${commVal}</strong></div>
-                        </div>
-                        <div class="text-xs text-slate-300">গ্রাহক: ${j.customerName} (${j.customerPhone}) • ঠিকানা: ${j.address} • মিস্ত্রি: <strong class="text-emerald-300">${mistri ? mistri.name : 'এখনো নেয়নি'}</strong></div>
-                        <div class="text-xs text-slate-400">${j.details}</div>
-                        ${j.commissionTrxId
-                            ? `<div class="p-2 rounded-lg ${isConfirmed ? 'bg-emerald-500/15 text-emerald-200' : 'bg-amber-500/15 text-amber-200'} text-xs font-medium">
-                                ${isConfirmed ? '✅ কমিশন কনফার্মড' : '⏳ TrxID জমা হয়েছে'}: <strong>${j.commissionMethod || 'bKash'}</strong> — <span class="font-mono">${j.commissionTrxId}</span>
-                               </div>`
-                            : ''
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <button type="button" onclick="toggleMistriNid('${m.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 transition"><i class="fa-solid fa-id-card mr-1"></i>ছবি ও NID</button>
+                        ${approved
+                            ? `<button type="button" onclick="suspendMistri('${m.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 transition">৭ দিন সাসপেন্ড</button>`
+                            : `<button type="button" onclick="approveMistri('${m.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition">${suspended ? 'আন-সাসপেন্ড' : 'অনুমোদন'}</button>`
                         }
-                        <div class="flex flex-wrap items-center gap-2 pt-1">
-                            ${!isConfirmed
-                                ? `<button type="button" onclick="confirmJobCommission('${j.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition"><i class="fa-solid fa-check mr-1"></i>কমিশন কনফার্ম</button>`
-                                : `<button type="button" onclick="unconfirmJobCommission('${j.id}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition">কনফার্ম বাতিল</button>`
-                            }
-                            <button type="button" onclick="deleteJob('${j.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-400/40 text-red-200 text-xs transition">অর্ডার ডিলিট</button>
+                        <button type="button" onclick="deleteMistri('${m.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-400/40 text-red-200 transition">ডিলিট</button>
+                    </div>
+                </div>`;
+            }).join('') : `<div class="text-center text-slate-400 text-sm py-6">এখনো কোনো মিস্ত্রি রেজিস্ট্রেশন করেনি।</div>`;
+
+            const dueTotal = dbJobs.filter(j => j.commissionStatus !== 'confirmed').reduce((sum, j) => sum + commissionOf(j), 0);
+            $('admin-jobs-stats').innerHTML =
+                stat(countJ('pending'), 'অপেক্ষমাণ কাজ', 'text-amber-300') +
+                stat(countJ('accepted', 'in_progress'), 'চলমান কাজ', 'text-cyan-300') +
+                stat(countJ('completed'), 'সম্পন্ন কাজ', 'text-emerald-300') +
+                stat('৳ ' + dueTotal, 'অকনফার্মড কমিশন', 'text-red-300');
+
+            $('admin-jobs-list').innerHTML = dbJobs.length ? dbJobs.map(j => {
+                const mistri = dbMistris.find(m => m.id === j.assignedMistriId);
+                const confirmed = j.commissionStatus === 'confirmed';
+                return `
+                <div class="p-4 rounded-xl bg-slate-900/80 border ${confirmed ? 'border-emerald-500/30' : 'border-blue-500/25'} space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-bold text-cyan-300">${j.id}</span>
+                            <span class="text-sm font-bold text-white ml-2">${esc(j.category)}</span>
+                            <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] bg-blue-500/20 text-blue-200">${esc(STATUS_LABEL[j.status] || j.status)}</span>
                         </div>
-                    </div>`;
-                }).join('') : `<div class="text-center text-slate-400 text-sm py-6">কোনো কাজের অর্ডার নেই।</div>`;
-            }
+                        <div class="text-xs text-slate-300">মোট বিল: <strong class="text-cyan-300">৳ ${totalOf(j)}</strong> • কমিশন: <strong class="text-amber-300">৳ ${commissionOf(j)}</strong></div>
+                    </div>
+                    <div class="text-xs text-slate-300">গ্রাহক: ${esc(j.customerName)} (${esc(j.customerPhone)}) • ঠিকানা: ${esc(j.address)} • মিস্ত্রি: <strong class="text-emerald-300">${mistri ? esc(mistri.name) : 'এখনো নেয়নি'}</strong></div>
+                    <div class="text-xs text-slate-400">${esc(j.details)}</div>
+                    ${j.commissionTrxId
+                        ? `<div class="p-2 rounded-lg ${confirmed ? 'bg-emerald-500/15 text-emerald-200' : 'bg-amber-500/15 text-amber-200'} text-xs font-medium">
+                            ${confirmed ? 'কমিশন কনফার্মড' : 'TrxID জমা হয়েছে'}: <strong>${esc(j.commissionMethod || 'bKash')}</strong> — <span class="font-mono">${esc(j.commissionTrxId)}</span>
+                           </div>`
+                        : ''
+                    }
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        ${confirmed
+                            ? `<button type="button" onclick="unconfirmJobCommission('${j.id}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition">কনফার্ম বাতিল</button>`
+                            : `<button type="button" onclick="confirmJobCommission('${j.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition"><i class="fa-solid fa-check mr-1"></i>কমিশন কনফার্ম</button>`
+                        }
+                        <button type="button" onclick="deleteJob('${j.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-400/40 text-red-200 text-xs transition">অর্ডার ডিলিট</button>
+                    </div>
+                </div>`;
+            }).join('') : `<div class="text-center text-slate-400 text-sm py-6">কোনো কাজের অর্ডার নেই।</div>`;
         }
 
+        async function changeRecord(path, fields, message, type = 'success') {
+            const changes = {};
+            Object.entries(fields).forEach(([key, value]) => { changes[`${path}/${key}`] = value; });
+            if (!await dbPatch(changes, await tokenFor('admin'))) return;
+            showToast(message, type);
+            renderAdminPanel();
+        }
+        const mistriName = (id) => dbMistris.find(x => x.id === id)?.name || '';
         function approveMistri(id) {
-            const list = getMistris();
-            const m = list.find(x => x.id === id);
-            if (!m) return;
-            m.status = 'approved';
-            m.suspendedUntil = null;
-            saveMistris(list);
-            showToast(`${m.name} অনুমোদিত হয়েছেন!`, 'success');
-            renderAdminPanel();
+            changeRecord(`mistris/${id}`, { status: 'approved', suspendedUntil: null }, `${mistriName(id)} অনুমোদিত হয়েছেন!`);
         }
-
         function suspendMistri(id, days = 7) {
-            const list = getMistris();
-            const m = list.find(x => x.id === id);
-            if (!m) return;
-            m.status = 'suspended';
-            m.suspendedUntil = Date.now() + days * 24 * 60 * 60 * 1000;
-            saveMistris(list);
-            showToast(`${m.name} ${days} দিনের জন্য সাসপেন্ড করা হয়েছে।`, 'warning');
-            renderAdminPanel();
+            changeRecord(`mistris/${id}`, { status: 'suspended', suspendedUntil: Date.now() + days * 86400000 }, `${mistriName(id)} ${days} দিনের জন্য সাসপেন্ড করা হয়েছে।`, 'warning');
         }
-
         async function deleteMistri(id) {
-            const ok = await askConfirm('আপনি কি নিশ্চিতভাবে এই মিস্ত্রির অ্যাকাউন্ট ডিলিট করতে চান?');
+            if (!await askConfirm('আপনি কি নিশ্চিতভাবে এই মিস্ত্রির অ্যাকাউন্ট ডিলিট করতে চান?')) return;
+            const ok = await dbPatch({ [`mistris/${id}`]: null, [`mistriDocs/${id}`]: null, [`activeJob/${id}`]: null }, await tokenFor('admin'));
             if (!ok) return;
-            const list = getMistris().filter(x => x.id !== id);
-            saveMistris(list);
-            showToast('মিস্ত্রির অ্যাকাউন্ট মুছে ফেলা হয়েছে।', 'info');
+            showToast('মিস্ত্রির অ্যাকাউন্ট মুছে ফেলা হয়েছে।', 'info');
             renderAdminPanel();
         }
-
-        function toggleAdminMistriPassword(id) {
-            const el = document.getElementById(`admin-pass-${id}`);
-            if (!el) return;
-            const visible = el.getAttribute('data-visible') === 'true';
-            if (visible) {
-                el.textContent = '••••••';
-                el.setAttribute('data-visible', 'false');
-            } else {
-                el.textContent = el.getAttribute('data-password') || 'N/A';
-                el.setAttribute('data-visible', 'true');
-            }
-        }
-
-        function resetAdminMistriPassword(id) {
-            const list = getMistris();
-            const m = list.find(x => x.id === id);
+        // NID ছবি শুধু দেখার সময় লোড হয়, এবং শুধু Admin পড়তে পারে
+        async function toggleMistriNid(id) {
+            const m = dbMistris.find(x => x.id === id);
             if (!m) return;
-            const newPass = String(Math.floor(1000 + Math.random() * 9000));
-            m.password = newPass;
-            saveMistris(list);
-            showToast(`${m.name}-এর নতুন পাসওয়ার্ড: ${newPass}`, 'success');
-            renderAdminPanel();
+            let docs;
+            try { docs = await dbGet(`mistriDocs/${id}`, await tokenFor('admin')) || {}; }
+            catch (_) { return showToast(NET_ERROR, 'error'); }
+            $('nid-modal-name').textContent = `${m.name} (${m.phone}) — ${m.workType}`;
+            [['modal-profile', docs.profileImage], ['modal-nid-front', docs.nidFrontImage], ['modal-nid-back', docs.nidBackImage]].forEach(([key, src]) => {
+                const img = $(`${key}-img`);
+                if (src) img.src = src;
+                else img.removeAttribute('src');
+                img.classList.toggle('hidden', !src);
+                $(`${key}-empty`).classList.toggle('hidden', Boolean(src));
+            });
+            $('nid-modal').classList.remove('hidden');
         }
-
-        function toggleMistriNid(id) {
-            const m = getMistris().find(x => x.id === id);
-            const modal = document.getElementById('nid-modal');
-            if (!m || !modal) return;
-            document.getElementById('nid-modal-name').textContent = `${m.name} (${m.phone}) — ${m.workType}`;
-
-            const setImg = (imgId, emptyId, src) => {
-                const img = document.getElementById(imgId);
-                const empty = document.getElementById(emptyId);
-                if (src) {
-                    if (img) { img.src = src; img.classList.remove('hidden'); }
-                    empty?.classList.add('hidden');
-                } else {
-                    img?.classList.add('hidden');
-                    empty?.classList.remove('hidden');
-                }
-            };
-            setImg('modal-profile-img', 'modal-profile-empty', m.profileImage);
-            setImg('modal-nid-front-img', 'modal-nid-front-empty', m.nidFrontImage);
-            setImg('modal-nid-back-img', 'modal-nid-back-empty', m.nidBackImage);
-            modal.classList.remove('hidden');
-        }
-
         function closeNidModal() {
-            document.getElementById('nid-modal')?.classList.add('hidden');
+            $('nid-modal').classList.add('hidden');
         }
 
         function confirmJobCommission(jobId) {
-            const jobs = getJobs();
-            const j = jobs.find(x => x.id === jobId);
-            if (!j) return;
-            j.commissionStatus = 'confirmed';
-            j.commissionConfirmedAt = new Date().toISOString();
-            saveJobs(jobs);
-            showToast(`কাজ ${jobId}-এর কমিশন কনফার্ম হয়েছে!`, 'success');
-            renderAdminPanel();
+            changeRecord(`jobs/${jobId}`, { commissionStatus: 'confirmed', commissionConfirmedAt: new Date().toISOString() }, `কাজ ${jobId}-এর কমিশন কনফার্ম হয়েছে!`);
         }
-
         function unconfirmJobCommission(jobId) {
-            const jobs = getJobs();
-            const j = jobs.find(x => x.id === jobId);
-            if (!j) return;
-            j.commissionStatus = j.commissionTrxId ? 'submitted' : 'unpaid';
-            saveJobs(jobs);
-            showToast(`কাজ ${jobId}-এর কমিশন কনফার্মেশন বাতিল হয়েছে।`, 'info');
-            renderAdminPanel();
+            const job = dbJobs.find(x => x.id === jobId);
+            changeRecord(`jobs/${jobId}`, { commissionStatus: job?.commissionTrxId ? 'submitted' : 'unpaid' }, `কাজ ${jobId}-এর কমিশন কনফার্মেশন বাতিল হয়েছে।`, 'info');
         }
-
         async function deleteJob(jobId) {
-            const ok = await askConfirm(`আপনি কি নিশ্চিতভাবে অর্ডার ${jobId} ডিলিট করতে চান?`);
-            if (!ok) return;
-            const jobs = getJobs().filter(x => x.id !== jobId);
-            saveJobs(jobs);
-            showToast(`অর্ডার ${jobId} মুছে ফেলা হয়েছে।`, 'info');
+            if (!await askConfirm(`আপনি কি নিশ্চিতভাবে অর্ডার ${jobId} ডিলিট করতে চান?`)) return;
+            if (!await dbPatch({ [`jobs/${jobId}`]: null, [`contacts/${jobId}`]: null }, await tokenFor('admin'))) return;
+            showToast(`অর্ডার ${jobId} মুছে ফেলা হয়েছে।`, 'info');
             renderAdminPanel();
         }
 
+        // ---------- ৭-স্টার রেটিং ----------
         let selectedSevenStar = 0;
 
         function setSevenStar(star) {
             selectedSevenStar = star;
-            const labels = {
-                1: '১/৭ — খুব খারাপ',
-                2: '২/৭ — খারাপ',
-                3: '৩/৭ — মোটামুটি',
-                4: '৪/৭ — ভালো',
-                5: '৫/৭ — খুব ভালো',
-                6: '৬/৭ — চমৎকার',
-                7: '৭/৭ — অসাধারণ!'
-            };
+            const labels = ['', 'খুব খারাপ', 'খারাপ', 'মোটামুটি', 'ভালো', 'খুব ভালো', 'চমৎকার', 'অসাধারণ!'];
             for (let i = 1; i <= 7; i++) {
-                const btn = document.getElementById(`star-btn-${i}`);
-                if (!btn) continue;
-                btn.className = `text-2xl sm:text-3xl transition transform hover:scale-110 ${i <= star ? 'text-amber-400' : 'text-slate-600'}`;
+                const btn = $(`star-btn-${i}`);
+                if (btn) btn.className = `text-2xl sm:text-3xl transition transform hover:scale-110 ${i <= star ? 'text-amber-400' : 'text-slate-600'}`;
             }
-            const lbl = document.getElementById('star-rating-label');
-            if (lbl) lbl.textContent = labels[star] || `${star}/7 স্টার`;
+            $('star-rating-label').textContent = `${star}/7 — ${labels[star]}`;
         }
 
         async function lookupJobForRating() {
-            const input = (document.getElementById('rating-ticket-input')?.value || '').trim().toUpperCase();
-            const box = document.getElementById('rating-result-box');
+            const input = val('rating-ticket-input').toUpperCase();
             if (!input) return showToast('টিকিট আইডি লিখুন!', 'warning');
-            await loadFromFirebase();
-            const jobs = getJobs();
-            const mistris = getMistris();
-            const job = jobs.find(j => String(j.id || '').toUpperCase() === input);
-            if (!box) return;
+            const box = $('rating-result-box');
             box.classList.remove('hidden');
+            let job = null;
+            if (/^JOB-[A-Z0-9]{8}$/.test(input)) {
+                try { job = await dbGet(`jobs/${input}`); }
+                catch (_) { return showToast(NET_ERROR, 'error'); }
+            }
             if (!job) {
-                box.innerHTML = `<div class="p-4 rounded-2xl bg-red-500/10 border border-red-500/40 text-red-200 text-sm">এই টিকিট আইডি (${input}) পাওয়া যায়নি।</div>`;
+                box.innerHTML = `<div class="p-4 rounded-2xl bg-red-500/10 border border-red-500/40 text-red-200 text-sm">এই টিকিট আইডি (${esc(input)}) পাওয়া যায়নি।</div>`;
                 return;
             }
-            const mistri = mistris.find(m => m.id === job.assignedMistriId);
-            const commVal = (job.siteCommission === undefined || job.siteCommission === null || job.siteCommission === '') ? 30 : Math.max(30, Number(job.siteCommission) || 30);
-            const total = (Number(job.partsCost) || 0) + (Number(job.laborCost) || 0) + commVal;
-            const statusMap = { pending: 'অপেক্ষমাণ', accepted: 'গৃহীত', in_progress: 'চলমান', completed: 'সম্পন্ন' };
+            job.id = input;
+            const mistri = job.mistriName ? { name: job.mistriName } : null;
+            const title = `<div class="font-bold text-white">${job.id} — ${esc(job.category)}</div>`;
+            const info = `<div class="text-xs text-slate-300">মিস্ত্রি: <strong class="text-cyan-300">${mistri ? esc(mistri.name) : 'অনির্ধারিত'}</strong> • মোট বিল: <strong>৳ ${totalOf(job)}</strong></div>`;
 
             if (job.rating) {
                 box.innerHTML = `
                     <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 space-y-1">
-                        <div class="font-bold text-white">${job.id} — ${job.category}</div>
-                        <div class="text-xs text-slate-300">মিস্ত্রি: <strong class="text-cyan-300">${mistri ? mistri.name : 'অনির্ধারিত'}</strong> • মোট বিল: <strong>৳ ${total}</strong></div>
-                        <div class="text-sm text-amber-300 font-bold pt-1">আপনার রেটিং: ${job.rating}/7 ⭐</div>
-                        ${job.ratingComment ? `<div class="text-xs text-slate-200 italic">"${job.ratingComment}"</div>` : ''}
+                        ${title}${info}
+                        <div class="text-sm text-amber-300 font-bold pt-1">আপনার রেটিং: ${Number(job.rating)}/7 ⭐</div>
+                        ${job.ratingComment ? `<div class="text-xs text-slate-200 italic">"${esc(job.ratingComment)}"</div>` : ''}
                     </div>`;
                 return;
             }
-
             if (job.status !== 'completed') {
                 box.innerHTML = `
                     <div class="p-5 rounded-2xl bg-blue-500/10 border border-blue-500/35 space-y-1">
-                        <div class="font-bold text-white">${job.id} — ${job.category}</div>
-                        <div class="text-xs text-slate-300">মিস্ত্রি: ${mistri ? mistri.name : 'এখনো নেয়নি'} • বর্তমান স্ট্যাটাস: <strong class="text-cyan-300">${statusMap[job.status] || job.status}</strong></div>
+                        ${title}
+                        <div class="text-xs text-slate-300">মিস্ত্রি: ${mistri ? esc(mistri.name) : 'এখনো নেয়নি'} • বর্তমান স্ট্যাটাস: <strong class="text-cyan-300">${esc(STATUS_LABEL[job.status] || job.status)}</strong></div>
                         <p class="text-xs text-amber-300 pt-1"><i class="fa-solid fa-clock mr-1"></i> কাজটি সম্পন্ন (Completed) হলে এখানে ৭-স্টার রেটিং দিতে পারবেন।</p>
                     </div>`;
                 return;
             }
 
             selectedSevenStar = 0;
-            let starsHtml = '';
-            for (let i = 1; i <= 7; i++) {
-                starsHtml += `<button type="button" id="star-btn-${i}" onclick="setSevenStar(${i})" class="text-2xl sm:text-3xl text-slate-600 transition transform hover:scale-110"><i class="fa-solid fa-star"></i></button>`;
-            }
+            const stars = [1, 2, 3, 4, 5, 6, 7].map(i => `<button type="button" id="star-btn-${i}" onclick="setSevenStar(${i})" aria-label="${i} স্টার" class="text-2xl sm:text-3xl text-slate-600 transition transform hover:scale-110"><i class="fa-solid fa-star"></i></button>`).join('');
             box.innerHTML = `
                 <div class="p-5 rounded-2xl bg-slate-900/90 border border-amber-500/35 space-y-4">
+                    <div>${title}${info}</div>
                     <div>
-                        <div class="font-bold text-white">${job.id} — ${job.category}</div>
-                        <div class="text-xs text-slate-300">মিস্ত্রি: <strong class="text-cyan-300">${mistri ? mistri.name : 'অনির্ধারিত'}</strong> • মোট বিল: <strong>৳ ${total}</strong></div>
-                    </div>
-                    <div>
-                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">${starsHtml}</div>
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">${stars}</div>
                         <div id="star-rating-label" class="text-xs text-amber-300 mt-1.5 font-medium">১ থেকে ৭ স্টার নির্বাচন করুন</div>
                     </div>
                     <input type="text" id="rating-comment-input" placeholder="কাজটি কেমন লেগেছে? সংক্ষেপে লিখুন (ঐচ্ছিক)" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-blue-500/30 text-sm text-white focus:outline-none focus:border-amber-400">
-                    <button type="button" onclick="submitJobRating('${job.id}')" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
-                        রেটিং জমা দিন
-                    </button>
+                    <button type="button" onclick="submitJobRating('${job.id}')" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">রেটিং জমা দিন</button>
                 </div>`;
         }
 
-        function submitJobRating(jobId) {
-            if (selectedSevenStar < 1 || selectedSevenStar > 7) {
-                return showToast('দয়া করে ১ থেকে ৭ স্টার নির্বাচন করুন!', 'warning');
-            }
-            const jobs = getJobs();
-            const job = jobs.find(j => j.id === jobId);
-            if (!job) return;
-            job.rating = selectedSevenStar;
-            job.ratingComment = (document.getElementById('rating-comment-input')?.value || '').trim();
-            saveJobs(jobs);
-            showToast(`ধন্যবাদ! আপনি ${selectedSevenStar}/7 স্টার রেটিং দিয়েছেন।`, 'success');
+        async function submitJobRating(jobId) {
+            const star = selectedSevenStar;
+            const comment = val('rating-comment-input');
+            if (star < 1 || star > 7) return showToast('দয়া করে ১ থেকে ৭ স্টার নির্বাচন করুন!', 'warning');
+            const changes = { [`jobs/${jobId}/rating`]: star };
+            if (comment) changes[`jobs/${jobId}/ratingComment`] = comment.slice(0, 300);
+            if (!await dbPatch(changes)) return;
+            showToast(`ধন্যবাদ! আপনি ${star}/7 স্টার রেটিং দিয়েছেন।`);
             lookupJobForRating();
         }
 
-        async function initApp() {
-            try {
-                updateHeaderAuthUI();
-                loadFromFirebase().then(() => updateHeaderAuthUI()).catch(() => {});
-            } catch (err) {
-                console.warn('initApp fallback:', err);
-            }
+        // ---------- অ্যাপ শুরু ----------
+        function initApp() {
+            const options = Object.entries(CATEGORIES).map(([group, items], i) =>
+                `<optgroup label="${GROUP_ICONS[i]} ${group}">${items.map(c => `<option value="${c}">${c}</option>`).join('')}</optgroup>`
+            ).join('');
+            $('cust-category').innerHTML = options;
+            $('ms-worktype').innerHTML = options;
+            $('refer-site-link').value = SHARE_REFER_URL;
+            $('wa-share-link').href = 'https://wa.me/?text=' + encodeURIComponent(`${SHARE_TEXT}: ${SHARE_REFER_URL}`);
+            updateHeaderAuthUI();
         }
         initApp();
 
+        // ---------- অ্যাপ ইনস্টল ----------
         let deferredInstallPrompt = null;
-
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW skip:', err));
             });
         }
-
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredInstallPrompt = e;
         });
-
         async function installWebApp() {
-            if (deferredInstallPrompt) {
-                deferredInstallPrompt.prompt();
-                const { outcome } = await deferredInstallPrompt.userChoice;
-                if (outcome === 'accepted') {
-                    showToast('অ্যাপটি আপনার ফোনের হোম স্ক্রিনে যুক্ত হচ্ছে!', 'success');
-                }
-                deferredInstallPrompt = null;
-            } else {
-                showToast('ব্রাউজারের উপরের ৩-ডট (⋮) মেনু থেকে "Install app" বা "Add to Home screen" চাপুন।', 'info');
+            if (!deferredInstallPrompt) {
+                return showToast('ব্রাউজারের উপরের ৩-ডট (⋮) মেনু থেকে "Install app" বা "Add to Home screen" চাপুন।', 'info');
             }
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+            if (outcome === 'accepted') showToast('অ্যাপটি আপনার ফোনের হোম স্ক্রিনে যুক্ত হচ্ছে!');
+            deferredInstallPrompt = null;
         }
     </script>
 </body>
