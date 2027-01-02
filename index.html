@@ -52,6 +52,10 @@
         .hero { background:var(--blue); color:#fff; border-radius:20px; padding:22px 18px; }
         .hero p { margin:8px 0 18px; color:#e5edff; }
         .hero .btn-light { border-color:#fff; }
+        .pair { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:10px; }
+        .btn-guide { background:var(--blue-d); color:#fff; border-color:#fff; font-size:16px; padding:8px; }
+        .guide h4 { margin:18px 0 8px; color:var(--blue); }
+        .guide ol,.guide ul { margin:0; padding-left:22px; } .guide li { margin-bottom:9px; }
         .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
         .tile { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:96px; border:1px solid var(--line); border-radius:14px; background:#fff; font-size:15px; font-weight:600; padding:8px 4px; line-height:1.3; }
         .tile i { font-style:normal; font-size:32px; line-height:1.1; }
@@ -111,12 +115,14 @@
             <div class="hero">
                 <h2>বাসার যেকোনো কাজে মিস্ত্রি দরকার?</h2>
                 <p>ফর্মটি পূরণ করুন, মিস্ত্রি আপনাকে ফোন করবেন।</p>
-                <div class="stack"><button type="button" class="btn btn-red" onclick="scrollToSection('booking-section')">মিস্ত্রি ডাকুন</button>
-                <button type="button" class="btn btn-light" onclick="goMistri()">আমি মিস্ত্রি, কাজ চাই</button></div>
+                <div class="stack"><div class="pair"><button type="button" class="btn btn-red" onclick="scrollToSection('booking-section')">মিস্ত্রি ডাকুন</button>
+                <button type="button" class="btn btn-guide" onclick="navigateTo('guide-customer')">📖 গ্রাহক বিধি</button></div>
+                <div class="pair"><button type="button" class="btn btn-light" onclick="goMistri()">আমি মিস্ত্রি, কাজ চাই</button>
+                <button type="button" class="btn btn-guide" onclick="navigateTo('guide-mistri')">📖 মিস্ত্রি বিধি</button></div></div>
             </div>
 
             <div class="card"><h3>কী কাজ? চাপ দিন</h3><div class="tiles"><button type="button" class="tile" onclick="pickService('ইলেকট্রিক্যাল টেকনিশিয়ান')"><i>⚡</i>ইলেকট্রিক</button><button type="button" class="tile" onclick="pickService('এসি (AC) টেকনিশিয়ান')"><i>❄️</i>এসি</button><button type="button" class="tile" onclick="pickService('প্লাম্বার / স্যানিটারি মিস্ত্রি')"><i>🚰</i>পানির লাইন</button><button type="button" class="tile" onclick="pickService('রাজমিস্ত্রি')"><i>🧱</i>রাজমিস্ত্রি</button><button type="button" class="tile" onclick="pickService('কাঠমিস্ত্রি')"><i>🪚</i>কাঠমিস্ত্রি</button><button type="button" class="tile" onclick="pickService('রং মিস্ত্রি')"><i>🎨</i>রং</button><button type="button" class="tile" onclick="pickService('ফ্রিজ ও ডিপ ফ্রিজ মেকানিক')"><i>🧊</i>ফ্রিজ</button><button type="button" class="tile" onclick="pickService('টিভি মেকানিক')"><i>📺</i>টিভি</button>
-                <button type="button" class="tile" onclick="pickService('')"><i>➕</i>অন্য কাজ</button></div></div>
+                <button type="button" class="tile" onclick="pickService(OTHER_SERVICE)"><i>➕</i>অন্য কাজ</button></div></div>
 
             <div class="card" id="booking-section">
                 <h3>মিস্ত্রি ডাকার ফর্ম</h3>
@@ -156,6 +162,92 @@
                 <div class="row"><button type="button" class="btn btn-light" onclick="copyReferLink()">লিংক কপি</button><button type="button" class="btn btn-light" onclick="shareWebsiteNative()">শেয়ার</button></div>
                 <a id="wa-share-link" class="btn btn-light" href="#" target="_blank" rel="noopener noreferrer">WhatsApp-এ শেয়ার</a>
             </div>
+        </div></section>
+
+        <section id="view-guide-customer" class="view-section"><div class="stack">
+            <button type="button" class="btn btn-light btn-sm" onclick="navigateTo('home')">← হোমে ফিরে যান</button>
+            <div class="card guide">
+                <h3>গ্রাহক ব্যবহার বিধি: কীভাবে কাজের অর্ডার দিবেন</h3>
+                <p class="muted">অর্ডার দিতে কোনো অ্যাকাউন্ট বা পাসওয়ার্ড লাগে না।</p>
+                <h4>অর্ডার দেওয়ার ধাপ</h4>
+                <ol>
+                    <li>হোম পাতায় <b>মিস্ত্রি ডাকুন</b> বোতামে চাপ দিন। অথবা নিচের কাজের ছবিগুলোর যেকোনো একটিতে চাপ দিন।</li>
+                    <li><b>কাজের ধরন</b> বেছে নিন। তালিকায় আপনার কাজ না থাকলে <b>অন্যান্য প্রয়োজনীয় মেরামত ও সার্ভিস</b> বেছে নিন।</li>
+                    <li><b>সমস্যাটি লিখুন</b>। যেমন: “শোবার ঘরের ফ্যান ঘুরছে না”। যত পরিষ্কার লিখবেন, মিস্ত্রির বুঝতে তত সুবিধা হবে।</li>
+                    <li><b>ঠিকানা</b> লিখুন: বাড়ি নম্বর, রাস্তা, এলাকা ও কাছের পরিচিত জায়গা।</li>
+                    <li>আপনার <b>নাম</b> ও সচল <b>মোবাইল নম্বর</b> দিন।</li>
+                    <li><b>অর্ডার পাঠান</b> বোতামে চাপ দিন।</li>
+                    <li>একটি <b>টিকিট আইডি</b> দেখাবে (যেমন JOB-XXXXXXXX)। কপি করে বা লিখে রাখুন।</li>
+                </ol>
+                <h4>অর্ডার দেওয়ার পরে</h4>
+                <ul>
+                    <li>অনুমোদিত কোনো মিস্ত্রি কাজটি নিলে আপনাকে ফোন করবেন।</li>
+                    <li>কাজ শুরুর আগে মালামাল ও মজুরির দাম কথা বলে ঠিক করে নিন।</li>
+                    <li>কাজ শেষে বিলের টাকা সরাসরি মিস্ত্রিকে দিন।</li>
+                </ul>
+                <h4>অর্ডারের খবর ও রেটিং</h4>
+                <ol>
+                    <li>নিচের <b>আমার অর্ডার</b> বোতামে চাপ দিন।</li>
+                    <li>টিকিট আইডি লিখে <b>অর্ডার খুঁজুন</b> চাপুন। অর্ডারের অবস্থা ও মিস্ত্রির নাম দেখা যাবে।</li>
+                    <li>কাজ <b>সম্পন্ন</b> হলে ১ থেকে ৭ স্টার দিন, চাইলে মতামত লিখুন, তারপর <b>রেটিং জমা দিন</b> চাপুন। রেটিং একবারই দেওয়া যায়।</li>
+                </ol>
+                <h4>মনে রাখবেন</h4>
+                <ul>
+                    <li>টিকিট আইডি অন্য কাউকে দিবেন না।</li>
+                    <li>অর্ডার বাতিল করতে চাইলে বা কোনো অভিযোগ থাকলে <a href="https://wa.me/8801772020168" target="_blank" rel="noopener noreferrer">WhatsApp-এ জানান (01772020168)</a>।</li>
+                </ul>
+            </div>
+            <button type="button" class="btn btn-red" onclick="scrollToSection('booking-section')">এখনই অর্ডার দিন</button>
+        </div></section>
+
+        <section id="view-guide-mistri" class="view-section"><div class="stack">
+            <button type="button" class="btn btn-light btn-sm" onclick="navigateTo('home')">← হোমে ফিরে যান</button>
+            <div class="card guide">
+                <h3>মিস্ত্রি ব্যবহার বিধি: কাজ নেওয়া ও কমিশন দেওয়া</h3>
+                <h4>১. রেজিস্ট্রেশন</h4>
+                <ol>
+                    <li><b>আমি মিস্ত্রি</b> বোতামে চাপ দিয়ে <b>নতুন রেজিস্ট্রেশন</b> খুলুন।</li>
+                    <li>নাম, মোবাইল নম্বর, ঠিকানা, কাজের ধরন ও পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর) দিন।</li>
+                    <li>নিজের ছবি এবং জাতীয় পরিচয়পত্রের (NID) সামনের ও পিছনের ছবি দিন।</li>
+                    <li><b>আবেদন জমা দিন</b> চাপুন। Admin যাচাই করে অনুমোদন দিলে লগইন করতে পারবেন।</li>
+                </ol>
+                <h4>২. কাজ গ্রহণ</h4>
+                <ol>
+                    <li>মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে <b>লগইন</b> করুন।</li>
+                    <li><b>নতুন কাজ</b> অংশে কাজের ধরন ও সমস্যার বিবরণ পড়ুন। নতুন অর্ডার দেখতে <b>রিফ্রেশ</b> চাপুন।</li>
+                    <li>যে কাজটি পারবেন, সেটির <b>কাজটি নিন</b> বোতামে চাপ দিন।</li>
+                    <li><b>আমার কাজ</b> অংশে গ্রাহকের নাম, ঠিকানা ও নম্বর দেখা যাবে। <b>ফোন করুন</b> বা <b>WhatsApp</b> চাপে যোগাযোগ করুন।</li>
+                </ol>
+                <h4>৩. কাজ করা ও বিল লেখা</h4>
+                <ol>
+                    <li>কাজ শুরু করলে <b>চলমান</b> চাপুন।</li>
+                    <li>কাজ শেষ হলে <b>সম্পন্ন</b> চাপুন।</li>
+                    <li><b>বিল লিখুন</b> অংশ খুলে মালামাল, মজুরি ও সাইট কমিশন লিখে <b>বিল সেভ করুন</b> চাপুন।</li>
+                    <li>বিলের টাকা গ্রাহকের কাছ থেকে বুঝে নিন।</li>
+                </ol>
+                <h4>৪. কমিশন দেওয়া</h4>
+                <ol>
+                    <li>প্রতিটি কাজে সাইট কমিশন কমপক্ষে <b>৳৩০</b>।</li>
+                    <li><b>কমিশন দিন</b> অংশ খুলুন।</li>
+                    <li>বিকাশ, নগদ বা রকেট থেকে <b>01772020168</b> নম্বরে <b>Send Money</b> করুন। রেফারেন্সে কাজের টিকিট আইডি লিখুন।</li>
+                    <li>টাকা পাঠানোর পর SMS বা অ্যাপে পাওয়া <b>Transaction ID (TrxID)</b> কপি করুন।</li>
+                    <li>ওয়েবসাইটে ফিরে বিকাশ/নগদ/রকেট বেছে TrxID বসান এবং <b>TrxID জমা দিন</b> চাপুন।</li>
+                    <li>Admin যাচাই করে কনফার্ম করলে <b>কমিশন পরিশোধ হয়েছে</b> দেখাবে। এরপরই নতুন কাজ নিতে পারবেন।</li>
+                </ol>
+                <h4>৫. কাজ বাতিল</h4>
+                <ul>
+                    <li>নেওয়া কাজ নিজে বাতিল করা যায় না।</li>
+                    <li><b>কাজটি বাতিল করতে চান?</b> অংশে কারণ লিখে <b>বাতিলের অনুরোধ পাঠান</b> চাপুন।</li>
+                    <li>Admin অনুমতি দিলে কাজটি বাতিল হবে। অনুমতি না দিলে কাজটি আপনাকেই করতে হবে।</li>
+                </ul>
+                <h4>মনে রাখবেন</h4>
+                <ul>
+                    <li>গ্রাহকের সাথে ভদ্র ব্যবহার করুন এবং কাজের আগে দাম জানিয়ে দিন।</li>
+                    <li>ভুল তথ্য, প্রতারণা বা কমিশন ফাঁকি দিলে অ্যাকাউন্ট সাসপেন্ড বা বাতিল হতে পারে।</li>
+                    <li>সমস্যা হলে <a href="https://wa.me/8801772020168" target="_blank" rel="noopener noreferrer">WhatsApp-এ জানান (01772020168)</a>।</li>
+                </ul>
+            </div>
+            <button type="button" class="btn" onclick="goMistri()">রেজিস্ট্রেশন / লগইন করুন</button>
         </div></section>
 
         <section id="view-mistri-auth" class="view-section"><div class="card">
@@ -247,8 +339,10 @@
             'নির্মাণ, কাঠ ও অবকাঠামো মেরামত': ['রাজমিস্ত্রি', 'কাঠমিস্ত্রি', 'টাইলস ও মোজাইক মিস্ত্রি', 'রং মিস্ত্রি', 'গ্লাস ও থাই অ্যালুমিনিয়াম মিস্ত্রি', 'জিপসাম ও ফলস সিলিং মিস্ত্রি', 'ওয়েল্ডিং / গ্রিল মিস্ত্রি', 'তালা-চাবি মিস্ত্রি'],
             'পানি, গ্যাস ও স্যানিটারি মেরামত': ['প্লাম্বার / স্যানিটারি মিস্ত্রি', 'গ্যাস চুলা ও লাইন মেকানিক', 'মোটর ও পানির পাম্প মেকানিক', 'ওয়াটার পিউরিফায়ার (ফিল্টার) টেকনিশিয়ান'],
             'ইলেকট্রিক্যাল ও ইলেকট্রনিক্স মেরামত': ['ইলেকট্রিক্যাল টেকনিশিয়ান', 'বাসাবাড়িতে ওয়্যারিং টেকনিশিয়ান', 'ফ্যান ও লাইট টেকনিশিয়ান', 'এসি (AC) টেকনিশিয়ান', 'ফ্রিজ ও ডিপ ফ্রিজ মেকানিক', 'ওয়াশিং মেশিন, ওভেন ও গিজার মেকানিক', 'টিভি মেকানিক', 'আইপিএস (IPS) ও ইউপিএস (UPS) টেকনিশিয়ান', 'সোলার প্যানেল টেকনিশিয়ান', 'হোম অ্যাপ্লায়েন্স মেকানিক'],
-            'অন্যান্য প্রয়োজনীয় মেরামত ও সার্ভিসিং': ['ইন্টারনেট কেবল অপারেটর', 'ডিশ লাইন ও সেটআপ বক্স অপারেটর', 'সিসিটিভি (CCTV) টেকনিশিয়ান', 'কম্পিউটার ও ল্যাপটপ টেকনিশিয়ান', 'সেলাই মেশিন মেকানিক', 'সোফা ও তোশক মেরামত মিস্ত্রি']
+            'ইন্টারনেট, কম্পিউটার ও অন্যান্য সার্ভিস': ['ইন্টারনেট কেবল, ডিশ লাইন ও সেটআপ বক্স অপারেটর', 'সিসিটিভি (CCTV) টেকনিশিয়ান', 'কম্পিউটার ও ল্যাপটপ টেকনিশিয়ান', 'সেলাই মেশিন মেকানিক', 'সোফা ও তোশক মেরামত মিস্ত্রি']
         };
+
+        const OTHER_SERVICE = 'অন্যান্য প্রয়োজনীয় মেরামত ও সার্ভিস';
 
         const GROUP_ICONS = ['⚒', '♨', '⚡', '⚙'];
 
@@ -445,6 +539,7 @@
         function navigateTo(view) {
             if (!$('mobile-menu').classList.contains('hidden')) { $('mobile-menu').classList.add('hidden'); $('mobile-menu-icon').textContent = '☰'; }
             if (view === 'home') showView('view-home');
+            else if (view === 'guide-customer' || view === 'guide-mistri') showView('view-' + view);
             else if (view === 'mistri-signup') { showView('view-mistri-auth'); switchAuthTab('signup'); }
             else if (view === 'mistri-login') { showView('view-mistri-auth'); switchAuthTab('login'); }
             else if (view === 'mistri-dashboard') {
@@ -1018,6 +1113,7 @@
         // ---------- অ্যাপ শুরু ----------
         function initApp() {
             const options = Object.entries(CATEGORIES).map(([group, items], i) =>
+                (i === 3 ? `<option value="${OTHER_SERVICE}">${OTHER_SERVICE}</option>` : '') +
                 `<optgroup label="${GROUP_ICONS[i]} ${group}">${items.map(c => `<option value="${c}">${c}</option>`).join('')}</optgroup>`
             ).join('');
             $('cust-category').innerHTML = options;
@@ -1027,6 +1123,9 @@
             updateHeaderAuthUI();
         }
         initApp();
+        // QR কোডের লিংক থেকে এলে সরাসরি সঠিক জায়গা খুলবে
+        if (location.hash === '#mistri') goMistri();
+        else if (location.hash === '#order') scrollToSection('booking-section');
 
         // ---------- অ্যাপ ইনস্টল ----------
         let deferredInstallPrompt = null;
